@@ -6,7 +6,7 @@ import {
 export default function AstrophysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Astrophysics &amp; Stellar Structure</h1>
       <p className="subtitle">
         Stars are self-gravitating balls of plasma in hydrostatic equilibrium, powered by
@@ -36,7 +36,7 @@ export default function AstrophysicsPage() {
       <EqNumbered number="AS.2">dM/dr = 4πr² ρ &nbsp;&nbsp;&nbsp; (mass continuity)</EqNumbered>
 
       <p>
-        These two equations govern the pressure and density profiles. The <strong>virial theorem</strong>
+        These two equations govern the pressure and density profiles. The <strong>virial theorem</strong>{' '}
         for a self-gravitating system states: <InlineMath latex="2K + U_{\text{grav}} = 0" />, so <InlineMath latex="E_{\text{total}} = -K = U_{\text{grav}}/2" />.
         Contracting a star releases gravitational energy, half radiated away, half heating the gas.
       </p>
@@ -131,7 +131,7 @@ export default function AstrophysicsPage() {
       </p>
 
       <p>
-        8 M☉ &lt; M &lt; ~20 M☉: core-collapse supernova → <strong>neutron star</strong>
+        8 M☉ &lt; M &lt; ~20 M☉: core-collapse supernova → <strong>neutron star</strong>{' '}
         (supported by neutron degeneracy + repulsive nuclear force). Density ∼ nuclear:
         ρ ≈ 5×10¹⁷ kg/m³. Tolman-Oppenheimer-Volkoff limit ≈ 2–3 M☉.
       </p>
@@ -161,9 +161,9 @@ export default function AstrophysicsPage() {
       </p>
 
       <p>
-        <strong>Parallax</strong> (up to ∼1 kpc, Gaia satellite): d = 1/p arcsec (parsec).
+        <strong>Parallax</strong> (up to ∼1 kpc, Gaia satellite): d = 1/p arcsec (parsec).{' '}
         <strong>Cepheids</strong>: period-luminosity relation (Leavitt 1912): log L = a log P + b,
-        P = 1–100 days. Used to ∼100 Mpc (HST Key Project, H₀ calibration).
+        P = 1–100 days. Used to ∼100 Mpc (HST Key Project, H₀ calibration).{' '}
         <strong>Type Ia supernovae</strong>: standard candles (<InlineMath latex="M_V \approx -19.3" />), usable to z ∼ 2.
         Used to discover accelerating expansion (dark energy).
       </p>

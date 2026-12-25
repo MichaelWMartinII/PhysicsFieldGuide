@@ -6,7 +6,7 @@ import {
 export default function QFTPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Introduction to Quantum Field Theory</h1>
       <p className="subtitle">
         Quantum field theory (QFT) unifies quantum mechanics with special relativity. Fields
@@ -72,7 +72,7 @@ export default function QFTPage() {
       <EqNumbered number="QF.4" latex="\hat\phi(x) = \int \frac{d^3p}{(2\pi)^3} \frac{1}{\sqrt{2E_p}} \left[\hat a_p\, e^{ip\cdot x} + \hat a^\dagger_p\, e^{-ip\cdot x}\right]" />
 
       <p>
-        where <InlineMath latex="\hat a_p" /> and <InlineMath latex="\hat a^\dagger_p" /> are annihilation and creation operators satisfying
+        where <InlineMath latex="\hat a_p" /> and <InlineMath latex="\hat a^\dagger_p" /> are annihilation and creation operators satisfying{' '}
         <InlineMath latex="[\hat a_p, \hat a^\dagger_q] = (2\pi)^3 \delta^3(\mathbf{p} - \mathbf{q})" />. The vacuum |0⟩ is the state with <InlineMath latex="\hat a_p|0\rangle = 0" /> for all p.
         A single particle of momentum p is: <InlineMath latex="|p\rangle = \sqrt{2E_p}\, \hat a^\dagger_p |0\rangle" />.
       </p>
@@ -99,7 +99,7 @@ export default function QFTPage() {
       <EqNumbered number="QF.5" latex="(i\gamma^\mu \partial_\mu - m)\psi = 0 \qquad \text{(Dirac equation)}" />
 
       <p>
-        where <InlineMath latex="\gamma^\mu" /> are 4×4 gamma matrices satisfying the Clifford algebra
+        where <InlineMath latex="\gamma^\mu" /> are 4×4 gamma matrices satisfying the Clifford algebra{' '}
         <InlineMath latex="\{\gamma^\mu, \gamma^\nu\} = 2g^{\mu\nu} I" />. The Dirac spinor ψ has 4 components —
         two spin states each for particle and antiparticle.
       </p>
@@ -169,13 +169,13 @@ export default function QFTPage() {
 
       <p>
         Loop diagrams in QFT contain integrals over all momenta that diverge in the ultraviolet
-        (high k → ∞). This is not a disaster — it means the theory requires a <strong>cutoff</strong>
+        (high k → ∞). This is not a disaster — it means the theory requires a <strong>cutoff</strong>{' '}
         Λ (the scale where new physics enters), and physical quantities must be expressed in
         terms of measured (renormalized) parameters, not bare (divergent) ones.
       </p>
 
       <p>
-        <strong>Renormalization procedure:</strong>
+        <strong>Renormalization procedure:</strong>{' '}
         (1) Regularize: dim-reg replaces <InlineMath latex="d^4k" /> with <InlineMath latex="d^{4-\varepsilon}k" />, turning ∞ into 1/ε poles.
         (2) Absorb divergences into counterterms: δm, δZ, δe.
         (3) Fix counterterms by renormalization conditions (measured mass, charge at some scale μ).
@@ -214,7 +214,7 @@ export default function QFTPage() {
 
       <p>
         All correlation functions follow by functional differentiation: <InlineMath latex="\langle\phi(x_1)\cdots\phi(x_n)\rangle = (-i)^n \left.\dfrac{\delta^n Z}{\delta J(x_1)\cdots\delta J(x_n)}\right|_{J=0}" />. For a free field, Z is a Gaussian integral —
-        exactly computable. Interactions are treated perturbatively by expanding <InlineMath latex="e^{i\int \mathcal{L}_{\text{int}}}" />
+        exactly computable. Interactions are treated perturbatively by expanding <InlineMath latex="e^{i\int \mathcal{L}_{\text{int}}}" />{' '}
         and applying Wick&apos;s theorem to evaluate the Gaussian integrals — reproducing Feynman diagrams.
       </p>
 

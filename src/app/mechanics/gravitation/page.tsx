@@ -28,7 +28,7 @@ export default function GravitationPage() {
         In 1687, Newton proposed that every pair of massive objects attracts each other with a force
         proportional to their masses and inversely proportional to the square of the distance between them.
         This was a radical unification — the same force that pulls an apple to Earth governs planetary orbits.
-        The step depended on
+        The step depended on{' '}
         <HistoryNote
           trigger="Kepler's extraction of ellipses"
           year="1609"
@@ -63,7 +63,7 @@ export default function GravitationPage() {
         <p>Find Earth&apos;s escape velocity. (M_E = 5.97 × 10²⁴ kg, R_E = 6.37 × 10⁶ m)</p>
         <Step label="Set KE = |PE|:">½mv² = GMm/R → v = √(2GM/R)</Step>
         <Step label="Calculate:">v = √(2 × 6.674×10⁻¹¹ × 5.97×10²⁴ / 6.37×10⁶) = √(125.1×10⁶)</Step>
-        <Step label="Result:"><InlineMath latex="v_{\text{esc}} =" /> <strong style={{color:'#93c5fd'}}>11.2 km/s</strong> ≈ 40,000 km/h</Step>
+        <Step label="Result:"><InlineMath latex="v_{\text{esc}} =" /> <strong style={{ color: 'var(--thm-accent)' }}>11.2 km/s</strong> ≈ 40,000 km/h</Step>
       </WorkedExample>
 
       <h2>7.2 Kepler&apos;s Three Laws</h2>
@@ -87,7 +87,7 @@ export default function GravitationPage() {
       <Theorem number="7.2" title="Kepler's Second Law — Equal Areas">
         A line segment joining a planet and the Sun sweeps out equal areas in equal times.
         This is equivalent to conservation of angular momentum: L = mr²θ̇ = const.
-        Consequence: the planet moves <em>faster</em> near perihelion (closest approach) and
+        Consequence: the planet moves <em>faster</em> near perihelion (closest approach) and{' '}
         <em>slower</em> near aphelion (farthest point).
       </Theorem>
 
@@ -123,7 +123,7 @@ export default function GravitationPage() {
         <Step label="Kepler's 3rd:">T² = 4π²a³/GM_E → a³ = GM_E T²/(4π²)</Step>
         <Step label="Calculate:">a³ = (6.674×10⁻¹¹)(5.97×10²⁴)(86400)² / (4π²) = 7.54×10²² m³</Step>
         <Step label="Solve:">a = (7.54×10²²)^(1/3) = 4.22×10⁷ m = 42,200 km</Step>
-        <Step label="Altitude:">h = a − R_E = 42,200 − 6,370 = <strong style={{color:'#93c5fd'}}>35,830 km</strong> above Earth&apos;s surface</Step>
+        <Step label="Altitude:">h = a − R_E = 42,200 − 6,370 = <strong style={{ color: 'var(--thm-accent)' }}>35,830 km</strong> above Earth&apos;s surface</Step>
       </WorkedExample>
 
       <Definition number="7.2" title="Common Traps">

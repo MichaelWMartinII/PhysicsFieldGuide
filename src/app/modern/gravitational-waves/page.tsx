@@ -6,7 +6,7 @@ import {
 export default function GravitationalWavesPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Gravitational Waves</h1>
       <p className="subtitle">
         Ripples in spacetime curvature propagating at c — predicted by Einstein in 1916,
@@ -28,7 +28,7 @@ export default function GravitationalWavesPage() {
 
       <p>
         In the weak-field limit, write <InlineMath latex="g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}" /> with <InlineMath latex="|h_{\mu\nu}| \ll 1" />.
-        The Einstein equations linearize. In Lorenz (harmonic) gauge <InlineMath latex="\partial^\mu \bar h_{\mu\nu} = 0" />
+        The Einstein equations linearize. In Lorenz (harmonic) gauge <InlineMath latex="\partial^\mu \bar h_{\mu\nu} = 0" />{' '}
         (where <InlineMath latex="\bar h_{\mu\nu} = h_{\mu\nu} - \tfrac{1}{2}\eta_{\mu\nu} h" /> is the trace-reversed perturbation):
       </p>
 
@@ -36,14 +36,14 @@ export default function GravitationalWavesPage() {
 
       <p>
         In vacuum (<InlineMath latex="T_{\mu\nu} = 0" />), this is a wave equation: <InlineMath latex="\Box \bar h_{\mu\nu} = 0" />, giving waves propagating
-        at speed c. Residual gauge freedom → transverse-traceless (TT) gauge:
+        at speed c. Residual gauge freedom → transverse-traceless (TT) gauge:{' '}
         <InlineMath latex="h^{\text{TT}}" /> has only spatial components, <InlineMath latex="h_{ii} = 0" /> (traceless), and <InlineMath latex="k^i h_{ij} = 0" /> (transverse).
         Two independent polarizations: plus (+) and cross (×).
       </p>
 
       <Definition number="GW.1" title="GW Polarizations">
-        A GW propagating in the z-direction in TT gauge:
-        <InlineMath latex="h_{\mu\nu} = h_+ e^+_{\mu\nu}\cos(kz - \omega t) + h_\times e^\times_{\mu\nu}\cos(kz - \omega t + \phi)" />
+        A GW propagating in the z-direction in TT gauge:{' '}
+        <InlineMath latex="h_{\mu\nu} = h_+ e^+_{\mu\nu}\cos(kz - \omega t) + h_\times e^\times_{\mu\nu}\cos(kz - \omega t + \phi)" />{' '}
         where <InlineMath latex="e^+ = \text{diag}(0, 1, -1, 0)/2" /> and <InlineMath latex="e^\times" /> has off-diagonal ±1/2 in xy.
         The plus polarization stretches x while compressing y (and vice versa), oscillating at <InlineMath latex="f_{\text{GW}}" /> (twice the orbital frequency).
         The cross polarization does the same but rotated by 45°.
@@ -67,10 +67,10 @@ export default function GravitationalWavesPage() {
 
       <Theorem number="GW.1" title="Inspiral and Merger">
         A binary system of masses m₁, m₂ (chirp mass <InlineMath latex="\mathcal{M}_c = (m_1 m_2)^{3/5}/(m_1+m_2)^{1/5}" />)
-        loses energy to GWs and spirals inward. The frequency evolves as:
-        <InlineMath latex="\frac{df}{dt} = \frac{96}{5}\pi^{8/3}\left(\frac{G\mathcal{M}_c}{c^3}\right)^{5/3} f^{11/3}" />
-        The strain amplitude:
-        <InlineMath latex="h \sim \frac{4}{r}\left(\frac{G\mathcal{M}_c}{c^2}\right)^{5/3}\left(\frac{\pi f}{c}\right)^{2/3}" />
+        loses energy to GWs and spirals inward. The frequency evolves as:{' '}
+        <InlineMath latex="\frac{df}{dt} = \frac{96}{5}\pi^{8/3}\left(\frac{G\mathcal{M}_c}{c^3}\right)^{5/3} f^{11/3}" />{' '}
+        The strain amplitude:{' '}
+        <InlineMath latex="h \sim \frac{4}{r}\left(\frac{G\mathcal{M}_c}{c^2}\right)^{5/3}\left(\frac{\pi f}{c}\right)^{2/3}" />{' '}
         At merger (Schwarzschild radius contact): <InlineMath latex="f_{\text{ISCO}} \approx \frac{c^3}{6^{3/2}\pi G M_{\text{total}}} \approx 4400\ \text{Hz} \times \frac{M_\odot}{M_{\text{total}}}" />.
       </Theorem>
 
@@ -98,7 +98,7 @@ export default function GravitationalWavesPage() {
         1. <strong>Seismic noise</strong> (below ~10 Hz): ground vibrations. Mitigated by 4-stage pendulum isolation.
         2. <strong>Thermal noise</strong> (10–200 Hz): Brownian motion of mirror coatings and suspensions.
            Fused silica fibers, low-loss coatings (SiO₂/Ta₂O₅), low temperature prototypes.
-        3. <strong>Quantum noise</strong> (above ~100 Hz): photon shot noise. Standard quantum limit:
+        3. <strong>Quantum noise</strong> (above ~100 Hz): photon shot noise. Standard quantum limit:{' '}
            <InlineMath latex="h_{\text{SQL}} = \frac{1}{L}\sqrt{\frac{8\hbar}{m\omega^2}}" /> — trades off shot noise against radiation pressure noise.
            Overcome by squeezed light injection (LIGO O3: ~3 dB of squeezing).
       </p>
@@ -115,7 +115,7 @@ export default function GravitationalWavesPage() {
 
       <p>
         <strong>Binary black holes (BBH)</strong>: most numerous detections (~100+ by O3 end).
-        No EM counterpart (BH mergers don't produce photons).
+        No EM counterpart (BH mergers don't produce photons).{' '}
         <strong>Binary neutron stars (BNS)</strong>: GW170817 (2017) — first BNS detection.
         Simultaneous gamma-ray burst GRB170817A detected 1.7 s after merger by Fermi.
         Multi-messenger observation confirmed: NS mergers = short GRBs + kilonovae (r-process nucleosynthesis — gold, platinum produced).
@@ -130,7 +130,7 @@ export default function GravitationalWavesPage() {
       <p>
         <strong>Pulsar timing arrays</strong> (PTAs): millisecond pulsars as a GW detector.
         Nanohertz GW background (f ~ 1–100 nHz) from supermassive black hole binaries.
-        First evidence (NANOGrav 2023, ~3–4σ) for GW background — new frequency window.
+        First evidence (NANOGrav 2023, ~3–4σ) for GW background — new frequency window.{' '}
         <strong>LISA</strong> (2030s): space-based, 2.5 Mkm arms, millihertz band —
         targets SMBH mergers, extreme mass-ratio inspirals, stochastic GW background from inflation.
       </p>

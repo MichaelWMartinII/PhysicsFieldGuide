@@ -120,9 +120,9 @@ export default function KineticGas() {
 
       // Labels
       ctx.font = '11px system-ui, sans-serif';
-      ctx.fillStyle = '#4a5a7a';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`N = ${N} particles`, abx, by - 6);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`V × ${vScale.toFixed(1)}`, abx + actualBoxW - 30, by + actualBoxH + 14);
     }
 
@@ -134,7 +134,7 @@ export default function KineticGas() {
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
       <div className="mt-4 grid grid-cols-3 gap-3">
-        <div className="rounded border p-3 col-span-2 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+        <div className="rounded border p-3 col-span-2 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
           {[
             { label: 'Temperature T', value: temp, min: 50, max: 1200, step: 50, display: `${temp} K`, set: setTemp },
             { label: 'Volume V (piston)', value: volume, min: 0.4, max: 1.6, step: 0.1, display: `${volume.toFixed(1)}×`, set: setVolume },
@@ -147,7 +147,7 @@ export default function KineticGas() {
             </div>
           ))}
         </div>
-        <div className="rounded border p-3 space-y-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+        <div className="rounded border p-3 space-y-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>Live readout</div>
           <div style={{ fontSize: '0.82rem' }}>
             <div style={{ color: 'var(--muted)', marginBottom: '0.2rem' }}>Pressure</div>
@@ -162,7 +162,7 @@ export default function KineticGas() {
           </div>
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Increase T to speed up particles · Decrease V to raise pressure (Boyle's law)
       </div>
     </div>

@@ -6,7 +6,7 @@ import {
 export default function RenormalizationGroupPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Advanced Topics</div>
+      <div className="chapter-label">Thermodynamics · Advanced Topics</div>
       <h1>The Renormalization Group</h1>
       <p className="subtitle">
         The renormalization group (RG) is a framework for understanding how physics changes
@@ -28,7 +28,7 @@ export default function RenormalizationGroupPage() {
       <h2>RG.1 Scale and Universality</h2>
 
       <p>
-        Near a continuous phase transition (<InlineMath latex="T \to T_c" />), the correlation length diverges:
+        Near a continuous phase transition (<InlineMath latex="T \to T_c" />), the correlation length diverges:{' '}
         <InlineMath latex="\xi \sim |T - T_c|^{-\nu} \to \infty" />. At <InlineMath latex="T_c" />, the system looks the same at all length scales —
         it is <strong>scale invariant</strong>. This is why different systems (magnets, liquids,
         superconductors) show identical critical exponents — the same <strong>universality class</strong>.
@@ -105,7 +105,7 @@ export default function RenormalizationGroupPage() {
       </p>
 
       <p>
-        The <strong>Wilson-Fisher fixed point</strong> at d = 4−ε (ε expansion):
+        The <strong>Wilson-Fisher fixed point</strong> at d = 4−ε (ε expansion):{' '}
         <InlineMath latex="u^* = \dfrac{\varepsilon}{36 K_d} + O(\varepsilon^2)" />. The critical exponents to first order in ε:
       </p>
 

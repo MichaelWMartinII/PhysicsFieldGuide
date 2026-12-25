@@ -7,7 +7,7 @@ import {
 export default function EMWavesPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Upper Division</div>
+      <div className="chapter-label">Electromagnetism · Upper Division</div>
       <h1>Electromagnetic Wave Propagation</h1>
       <p className="subtitle">
         Maxwell&apos;s equations predict self-sustaining oscillations of E and B that travel at c.
@@ -103,7 +103,7 @@ export default function EMWavesPage() {
       <EqNumbered number="W.6" latex="\mathbf{g} = \mathbf{S}/c^2 = \varepsilon_0\,\mathbf{E}\times\mathbf{B} \qquad [\mathrm{kg/(m^2\cdot s)}]" />
 
       <p>
-        When a wave is absorbed by a surface, it deposits momentum, exerting a
+        When a wave is absorbed by a surface, it deposits momentum, exerting a{' '}
         <strong> radiation pressure</strong>:
       </p>
 

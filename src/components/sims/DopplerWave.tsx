@@ -94,7 +94,7 @@ export default function DopplerWave() {
       ctx.fillText(`Source: f₀ = ${frequency} Hz`, 15, 22);
       ctx.fillStyle = '#3d7d5c';
       ctx.fillText(`Observed: f = ${isNaN(fObs) ? 'SHOCK WAVE' : fObs.toFixed(0) + ' Hz'}`, 15, 38);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`vs = ${vs} m/s  |  source speed = ${sourceSpeed} m/s`, 15, H - 12);
 
       if (Math.abs(mach) >= 0.5 && Math.abs(mach) < 1) {
@@ -120,7 +120,7 @@ export default function DopplerWave() {
           { label: 'Source speed', value: sourceSpeed, min: -300, max: 300, step: 10, display: `${sourceSpeed} m/s`, set: setSourceSpeed },
           { label: 'Source frequency', value: frequency, min: 100, max: 1200, step: 50, display: `${frequency} Hz`, set: setFrequency },
         ].map(({ label, value, min, max, step, display, set }) => (
-          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
@@ -128,7 +128,7 @@ export default function DopplerWave() {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Move source toward the observer to compress wavefronts (higher pitch). Approach Mach 1 to see shock wave formation.
       </div>
     </div>

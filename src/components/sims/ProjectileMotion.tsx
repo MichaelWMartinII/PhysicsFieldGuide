@@ -38,7 +38,7 @@ function drawScene(ctx: CanvasRenderingContext2D, s: SimState) {
   }
 
   // Axis labels
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '11px system-ui';
   ctx.fillText('0', GX - 12, GY + 14);
   for (let m = 10; m <= 80; m += 10) {
@@ -213,14 +213,14 @@ export default function ProjectileMotion() {
         <div className="space-y-4 rounded-xl border p-4" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
           <div>
             <div className="flex justify-between text-xs text-slate-400 mb-1">
-              <span>Launch angle</span><span className="text-blue-400 font-medium">{angle}°</span>
+              <span>Launch angle</span><span className="text-blue-300 font-medium">{angle}°</span>
             </div>
             <input type="range" min={1} max={89} value={angle}
               onChange={(e) => { setAngle(+e.target.value); }} />
           </div>
           <div>
             <div className="flex justify-between text-xs text-slate-400 mb-1">
-              <span>Initial speed</span><span className="text-blue-400 font-medium">{v0} m/s</span>
+              <span>Initial speed</span><span className="text-blue-300 font-medium">{v0} m/s</span>
             </div>
             <input type="range" min={5} max={50} value={v0}
               onChange={(e) => { setV0(+e.target.value); }} />
@@ -236,7 +236,7 @@ export default function ProjectileMotion() {
                   style={{
                     background: i === gIdx ? '#1e3a5f' : 'transparent',
                     borderColor: i === gIdx ? '#3b82f6' : 'var(--border)',
-                    color: i === gIdx ? '#60a5fa' : '#64748b',
+                    color: i === gIdx ? '#60a5fa' : 'var(--muted)',
                   }}
                 >
                   {gr.label} ({gr.g})
@@ -255,7 +255,7 @@ export default function ProjectileMotion() {
             <button
               onClick={reset}
               className="px-4 py-2 rounded-lg text-sm transition-colors"
-              style={{ background: 'var(--surface2)', color: '#64748b', border: '1px solid var(--border)' }}
+              style={{ background: 'var(--surface2)', color: 'var(--muted)', border: '1px solid var(--border)' }}
             >
               Reset
             </button>

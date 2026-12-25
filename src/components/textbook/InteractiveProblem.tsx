@@ -85,14 +85,14 @@ export function InteractiveProblem({
   }
 
   return (
-    <div className="tb-problem" style={{ borderLeft: '3px solid var(--border2)' }}>
+    <div className="tb-problem">
       {/* Problem text */}
       <div style={{ display: 'flex', gap: '0.4rem' }}>
         <span className="tb-problem-num">{n}.</span>
         <div style={{ flex: 1 }}>
           <AutoMath>{children}</AutoMath>
           {status === 'correct' && (
-            <span style={{ marginLeft: '0.5rem', fontSize: '0.8rem', color: 'var(--ex-accent)', fontFamily: 'system-ui, sans-serif' }}>
+            <span style={{ marginLeft: '0.5rem', fontSize: '0.9rem', color: 'var(--ex-accent)', fontFamily: 'var(--sans)' }}>
               — correct ({attempts === 1 ? '1 attempt' : `${attempts} attempts`})
             </span>
           )}
@@ -100,14 +100,14 @@ export function InteractiveProblem({
       </div>
 
       {ask && (
-        <p style={{ margin: '0.65rem 0 0', fontSize: '0.88rem', fontFamily: 'system-ui, sans-serif', color: 'var(--text-strong)' }}>
+        <p style={{ margin: '0.65rem 0 0', fontSize: '0.99rem', fontFamily: 'var(--sans)', color: 'var(--text-strong)' }}>
           <strong>Enter:</strong> <AutoMath>{ask}</AutoMath>
         </p>
       )}
 
       {/* Answer row */}
       {status !== 'correct' && status !== 'revealed' && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.65rem', fontFamily: 'system-ui, sans-serif' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.65rem', fontFamily: 'var(--sans)' }}>
           <input
             type="number"
             step="any"
@@ -118,7 +118,7 @@ export function InteractiveProblem({
             placeholder={Math.abs(answer) >= 1e5 || Math.abs(answer) < 1e-2 ? 'like 3.0e8' : 'Answer'}
             style={{
               width: '8rem',
-              fontSize: '0.875rem',
+              fontSize: '0.98rem',
               padding: '0.3rem 0.6rem',
               background: 'var(--surface2)',
               border: `1px solid ${status === 'wrong' ? '#7a4040' : 'var(--border2)'}`,
@@ -127,12 +127,12 @@ export function InteractiveProblem({
               outline: 'none',
             }}
           />
-          <span style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>{unit}</span>
+          <span style={{ fontSize: '0.95rem', color: 'var(--muted)' }}>{unit}</span>
           <button
             onClick={check}
             disabled={!input}
             style={{
-              fontSize: '0.78rem',
+              fontSize: '0.87rem',
               fontWeight: 600,
               padding: '0.3rem 0.8rem',
               background: 'var(--surface3)',
@@ -150,7 +150,7 @@ export function InteractiveProblem({
 
       {/* Feedback */}
       {status === 'wrong' && (
-        <div style={{ marginTop: '0.4rem', fontSize: '0.82rem', color: '#a06060', fontFamily: 'system-ui, sans-serif', fontStyle: 'italic' }}>
+        <div style={{ marginTop: '0.4rem', fontSize: '0.92rem', color: '#a06060', fontFamily: 'var(--sans)', fontStyle: 'italic' }}>
           {parseFloat(input) > answer ? 'Too large — try a smaller value.' : 'Too small — try a larger value.'}
           {attempts > 1 && <span style={{ marginLeft: '0.4rem', color: 'var(--muted)' }}>({attempts} attempts)</span>}
         </div>
@@ -158,14 +158,14 @@ export function InteractiveProblem({
 
       {/* Hint */}
       {hintIdx >= 0 && (
-        <div style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--muted)', fontStyle: 'italic', paddingLeft: '0.75rem', borderLeft: '2px solid var(--border2)', fontFamily: 'system-ui, sans-serif' }}>
+        <div style={{ marginTop: '0.5rem', fontSize: '0.95rem', color: 'var(--muted)', fontStyle: 'italic', paddingLeft: '0.75rem', borderLeft: '2px solid var(--border2)', fontFamily: 'var(--sans)' }}>
           <span style={{ fontStyle: 'normal', fontWeight: 600, color: 'var(--def-accent)', marginRight: '0.35rem' }}>Hint:</span>
           <AutoMath>{hints[hintIdx]}</AutoMath>
         </div>
       )}
 
       {/* Action links */}
-      <div style={{ marginTop: '0.6rem', display: 'flex', gap: '1.25rem', fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem' }}>
+      <div style={{ marginTop: '0.6rem', display: 'flex', gap: '1.25rem', fontFamily: 'var(--sans)', fontSize: '0.84rem' }}>
         {hintIdx < hints.length - 1 && status !== 'correct' && (
           <button
             onClick={() => setHintIdx((i) => Math.min(i + 1, hints.length - 1))}
@@ -188,7 +188,7 @@ export function InteractiveProblem({
             Solution
           </button>
         )}
-        <span style={{ color: 'var(--muted)', opacity: 0.6 }}>{DIFF_LABEL[difficulty]}</span>
+        <span style={{ color: 'var(--muted)' }}>{DIFF_LABEL[difficulty]}</span>
       </div>
 
       {/* Solution */}
@@ -196,11 +196,11 @@ export function InteractiveProblem({
 
       {/* AI chat */}
       {chatOpen && (
-        <div style={{ marginTop: '0.75rem', border: '1px solid var(--border2)', borderRadius: '4px', overflow: 'hidden', fontFamily: 'system-ui, sans-serif' }}>
-          <div style={{ padding: '0.4rem 0.75rem', background: 'var(--surface2)', borderBottom: '1px solid var(--border)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+        <div style={{ marginTop: '0.75rem', border: '1px solid var(--border2)', borderRadius: '4px', overflow: 'hidden', fontFamily: 'var(--sans)' }}>
+          <div style={{ padding: '0.4rem 0.75rem', background: 'var(--surface2)', borderBottom: '1px solid var(--border)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)' }}>
             AI Tutor — Exercise {n}
           </div>
-          <div style={{ padding: '0.75rem', maxHeight: '200px', overflowY: 'auto', fontSize: '0.83rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div style={{ padding: '0.75rem', maxHeight: '200px', overflowY: 'auto', fontSize: '0.93rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             {chatMessages.map((m, i) => (
               <div key={i}>
                 <span style={{ fontWeight: 600, display: 'block', marginBottom: '0.15rem', color: m.role === 'user' ? 'var(--def-accent)' : 'var(--ex-accent)' }}>
@@ -218,12 +218,12 @@ export function InteractiveProblem({
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && sendChat()}
               placeholder="Ask a follow-up…"
-              style={{ flex: 1, fontSize: '0.82rem', padding: '0.3rem 0.6rem', background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: '3px', color: 'var(--text)', outline: 'none' }}
+              style={{ flex: 1, fontSize: '0.92rem', padding: '0.3rem 0.6rem', background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: '3px', color: 'var(--text)', outline: 'none' }}
             />
             <button
               onClick={() => sendChat()}
               disabled={chatLoading || !chatInput.trim()}
-              style={{ fontSize: '0.82rem', padding: '0.3rem 0.7rem', background: 'var(--surface3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: '3px', cursor: 'pointer', opacity: chatLoading || !chatInput.trim() ? 0.4 : 1 }}
+              style={{ fontSize: '0.92rem', padding: '0.3rem 0.7rem', background: 'var(--surface3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: '3px', cursor: 'pointer', opacity: chatLoading || !chatInput.trim() ? 0.4 : 1 }}
             >
               {chatLoading ? '…' : 'Send'}
             </button>

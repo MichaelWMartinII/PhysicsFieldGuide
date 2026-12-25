@@ -166,7 +166,7 @@ export default function RotatingBody() {
 
       // HUD
       ctx.font = '12px system-ui, sans-serif';
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`ω = ${s.omega.toFixed(2)} rad/s`, 14, 22);
       ctx.fillText(`KE = ${ke.toFixed(1)} J`, 14, 40);
       ctx.fillText(`θ = ${((s.theta % (2*Math.PI)) * 180 / Math.PI).toFixed(0)}°`, 14, 58);
@@ -193,7 +193,7 @@ export default function RotatingBody() {
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="rounded border p-4 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+        <div className="rounded border p-4 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
           {[
             { label: 'Angular velocity ω', value: omega, min: -10, max: 10, step: 0.5, display: `${omega} rad/s`, set: setOmega },
             { label: 'Applied torque τ', value: torque, min: -5, max: 5, step: 0.5, display: `${torque} N·m`, set: setTorque },
@@ -206,17 +206,17 @@ export default function RotatingBody() {
             </div>
           ))}
         </div>
-        <div className="rounded border p-4 space-y-1.5" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+        <div className="rounded border p-4 space-y-1.5" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.5rem' }}>Body shape</div>
           {shapes.map((s) => (
             <button key={s} onClick={() => setShape(s)} style={{ width: '100%', textAlign: 'left', padding: '0.35rem 0.65rem', borderRadius: '4px', background: shape === s ? 'var(--surface2)' : 'transparent', border: `1px solid ${shape === s ? 'var(--border2)' : 'var(--border)'}`, color: shape === s ? 'var(--text-heading)' : 'var(--muted)', cursor: 'pointer', fontSize: '0.82rem' }}>
               {MOMENTS[s].label}
-              <span style={{ display: 'block', fontSize: '0.7rem', fontStyle: 'italic', color: shape === s ? 'var(--text)' : 'var(--muted)', opacity: 0.7 }}>{MOMENTS[s].formula}</span>
+              <span style={{ display: 'block', fontSize: '0.7rem', fontStyle: 'italic', color: shape === s ? 'var(--text)' : 'var(--muted)' }}>{MOMENTS[s].formula}</span>
             </button>
           ))}
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Gold arrow = angular velocity direction · Torque accelerates or decelerates rotation
       </div>
     </div>

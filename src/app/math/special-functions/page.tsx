@@ -6,7 +6,7 @@ import {
 export default function SpecialFunctionsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Advanced Topics</div>
+      <div className="chapter-label">Mathematics · Advanced Topics</div>
       <h1>Special Functions in Physics</h1>
       <p className="subtitle">
         Special functions — Bessel functions, Legendre polynomials, spherical harmonics,
@@ -66,8 +66,8 @@ export default function SpecialFunctionsPage() {
       <EqNumbered number="SF.3" latex="Y_l^m(\theta, \phi) = N_{lm}\, P_l^m(\cos\theta)\, e^{im\phi} \qquad (-l \le m \le l)" />
 
       <p>
-        where <InlineMath latex="P_l^m" /> are associated Legendre polynomials. Orthonormality:
-        <InlineMath latex="\int Y_l^{m*}\, Y_{l'}^{m'}\, d\Omega = \delta_{ll'}\, \delta_{mm'}" />. Addition theorem:
+        where <InlineMath latex="P_l^m" /> are associated Legendre polynomials. Orthonormality:{' '}
+        <InlineMath latex="\int Y_l^{m*}\, Y_{l'}^{m'}\, d\Omega = \delta_{ll'}\, \delta_{mm'}" />. Addition theorem:{' '}
         <InlineMath latex="P_l(\cos\gamma) = \dfrac{4\pi}{2l+1} \sum_m Y_l^{m*}(\Omega_1)\, Y_l^m(\Omega_2)" /> where γ is the angle between
         directions Ω₁ and Ω₂.
       </p>
@@ -109,7 +109,7 @@ export default function SpecialFunctionsPage() {
       <h2>SF.4 Hermite Polynomials — Quantum Harmonic Oscillator</h2>
 
       <p>
-        The Schrödinger equation for the harmonic oscillator leads to the
+        The Schrödinger equation for the harmonic oscillator leads to the{' '}
         <strong>Hermite equation</strong>: y&apos;&apos; − 2xy&apos; + 2ny = 0.
         Solutions: <InlineMath latex="H_n(x)" /> (Hermite polynomials):
       </p>
@@ -123,8 +123,8 @@ export default function SpecialFunctionsPage() {
       </p>
 
       <p>
-        The harmonic oscillator eigenfunctions:
-        <InlineMath latex="\psi_n(x) = \dfrac{1}{\sqrt{2^n\, n!}} \left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4} H_n\!\left(\sqrt{\dfrac{m\omega}{\hbar}}\, x\right) e^{-m\omega x^2/(2\hbar)}" />.
+        The harmonic oscillator eigenfunctions:{' '}
+        <span style={{ display: 'block', overflowX: 'auto', padding: '0.5rem 0' }}><InlineMath latex="\psi_n(x) = \dfrac{1}{\sqrt{2^n\, n!}} \left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4} H_n\!\left(\sqrt{\dfrac{m\omega}{\hbar}}\, x\right) e^{-m\omega x^2/(2\hbar)}" /></span>
         These appear in quantum optics (Fock states), molecular spectroscopy, and as basis for
         coherent states: <InlineMath latex="|\alpha\rangle = e^{-|\alpha|^2/2} \sum_n \dfrac{\alpha^n}{\sqrt{n!}} |n\rangle" /> (eigenstates of â).
       </p>
@@ -145,7 +145,7 @@ export default function SpecialFunctionsPage() {
       </p>
 
       <p>
-        The hydrogen radial wavefunctions are confluent hypergeometric functions:
+        The hydrogen radial wavefunctions are confluent hypergeometric functions:{' '}
         <InlineMath latex="R_{nl} \propto L_{n-l-1}^{2l+1}(2r/na_0)" /> — Laguerre polynomials.
       </p>
 

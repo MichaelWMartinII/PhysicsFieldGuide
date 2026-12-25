@@ -7,7 +7,7 @@ import {
 export default function GeometricOpticsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#eab308' }}>Optics · Chapter 19</div>
+      <div className="chapter-label">Optics · Chapter 19</div>
       <h1>Geometric Optics</h1>
       <p className="subtitle">
         When the wavelength of light is much smaller than the optical elements — lenses, mirrors,
@@ -27,7 +27,7 @@ export default function GeometricOpticsPage() {
       <h2>19.1 Reflection</h2>
 
       <p>
-        When light strikes a smooth surface, it reflects. The <strong>law of reflection</strong>
+        When light strikes a smooth surface, it reflects. The <strong>law of reflection</strong>{' '}
         states that the angle of incidence equals the angle of reflection, both measured from the
         normal to the surface:
       </p>

@@ -6,7 +6,7 @@ import {
 export default function SuperconductivityPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Superconductivity & BCS Theory</h1>
       <p className="subtitle">
         Superconductors carry current with zero resistance and expel magnetic fields (Meissner effect).
@@ -74,10 +74,10 @@ export default function SuperconductivityPage() {
       </p>
 
       <Theorem number="SC.1" title="BCS Gap Equation">
-        The superconducting gap Δ satisfies:
-        <InlineMath latex="\dfrac{1}{N(0)V} = \int_0^{\hbar\omega_D} \frac{d\xi}{\sqrt{\xi^2 + \Delta^2}}" />
+        The superconducting gap Δ satisfies:{' '}
+        <InlineMath latex="\dfrac{1}{N(0)V} = \int_0^{\hbar\omega_D} \frac{d\xi}{\sqrt{\xi^2 + \Delta^2}}" />{' '}
         &rarr; <InlineMath latex="\Delta(0) \approx 2\hbar\omega_D\, e^{-1/(N(0)V)}" /> (weak coupling).
-        Temperature dependence: Δ(T) → 0 as T → T_c where
+        Temperature dependence: Δ(T) → 0 as T → T_c where{' '}
         <InlineMath latex="k_B T_c = 1.13\, \hbar\omega_D\, e^{-1/(N(0)V)} = \Delta(0)/1.76" />.
         The ratio 2Δ(0)/(k_B T_c) = 3.52 is a universal BCS prediction.
       </Theorem>
@@ -103,7 +103,7 @@ export default function SuperconductivityPage() {
       <EqNumbered number="SC.3" latex="I = I_c \sin\delta \quad \text{(DC Josephson effect)} \qquad \frac{d\delta}{dt} = \frac{2eV}{\hbar} \quad \text{(AC Josephson effect)}" />
 
       <p>
-        <strong>DC Josephson</strong>: supercurrent flows with no voltage (V = 0). Critical current <InlineMath latex="I_c \propto \Delta" />.
+        <strong>DC Josephson</strong>: supercurrent flows with no voltage (V = 0). Critical current <InlineMath latex="I_c \propto \Delta" />.{' '}
         <strong>AC Josephson</strong>: with DC voltage V, the phase oscillates at 2eV/ℏ — microwave
         radiation at f = 2eV/h ≈ 484 GHz/mV. The Josephson relation defines the
         voltage-frequency ratio 2e/h — used in metrology (voltage standard).
@@ -134,7 +134,7 @@ export default function SuperconductivityPage() {
       <p>
         <strong>Vortex structure</strong> (Abrikosov, 1957): in Type II, each vortex carries
         one flux quantum Φ₀ = h/(2e). Order parameter |Ψ| → 0 at vortex core (radius ξ).
-        Magnetic field decays over λ from the core. The upper critical field
+        Magnetic field decays over λ from the core. The upper critical field{' '}
         <InlineMath latex="H_{c2} = \Phi_0/(2\pi\xi^2)" /> — at <InlineMath latex="H_{c2}" /> vortex cores overlap and superconductivity is destroyed.
         For YBCO: <InlineMath latex="H_{c2} \sim 100" /> T, enabling high-field magnet applications (MRI, LHC).
       </p>

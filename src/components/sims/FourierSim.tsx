@@ -99,7 +99,7 @@ export default function FourierSim() {
 
       // Harmonic bars at right
       const barX = PAD.l + CW + 5;
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
       ctx.fillText('aₙ', barX + 2, PAD.t + 10);
       for (let k = 1; k <= Math.min(nTerms, 9); k++) {
         const bn = getCoeff(k, preset);
@@ -107,21 +107,21 @@ export default function FourierSim() {
         const by = midY - barH / 2;
         ctx.fillStyle = colors[(k - 1) % colors.length];
         ctx.fillRect(barX, by, 10, barH);
-        ctx.fillStyle = '#4a4a4a'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#9a958c'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
         ctx.fillText(`${k}`, barX + 5, midY + barH / 2 + 10);
       }
 
       // Labels
       ctx.fillStyle = '#5b7fa8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`Σ (n=1 to ${nTerms})  bₙ sin(nπx/L)`, PAD.l + 4, PAD.t + 13);
-      ctx.fillStyle = '#2a3a4a';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText('target f(x)', PAD.l + 4, PAD.t + 25);
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('x  (0 to 2π)', PAD.l + CW / 2, H - 6);
 
       // Gibbs annotation at discontinuity
       if ((preset === 'square' || preset === 'sawtooth') && nTerms > 3) {
-        ctx.fillStyle = '#6b6660'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#9a958c'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
         ctx.fillText('Gibbs phenomenon', PAD.l + 8, PAD.t + CH - 5);
       }
     }
@@ -133,7 +133,7 @@ export default function FourierSim() {
   }, []);
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui', fontSize: '0.75rem', padding: '0.25rem 0.7rem',
+    fontFamily: 'var(--sans)', fontSize: '0.75rem', padding: '0.25rem 0.7rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4,
     color: active ? 'var(--text)' : 'var(--muted)', cursor: 'pointer',
@@ -148,12 +148,12 @@ export default function FourierSim() {
             <button key={p} style={tabStyle(preset === p)} onClick={() => setPreset(p)}>{p}</button>
           ))}
         </div>
-        <div className="rounded border p-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div className="rounded border p-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>Terms: {nTerms}</span>
           <input type="range" min={1} max={25} step={1} value={nTerms} onChange={e => setNTerms(+e.target.value)} style={{ width: 120 }} />
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Faint lines = individual harmonics. Blue = sum. Dim gray = target function. Watch Gibbs overshoot at discontinuities.
       </div>
     </div>

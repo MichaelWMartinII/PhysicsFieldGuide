@@ -39,14 +39,14 @@ export function Problem({ n, difficulty = 'easy', solution, children }: {
         <AutoMath>{children}</AutoMath>
       </div>
       <div style={{ marginTop: '0.35rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.72rem', color: 'var(--muted)' }}>
+        <span style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', color: 'var(--muted)' }}>
           {DIFF_LABEL[difficulty]}
         </span>
         <button
           onClick={() => setOpen((v) => !v)}
           style={{
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '0.75rem',
+            fontFamily: 'var(--sans)',
+            fontSize: '0.84rem',
             color: open ? 'var(--ex-accent)' : 'var(--muted)',
             background: 'none',
             border: 'none',

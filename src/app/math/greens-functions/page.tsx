@@ -6,7 +6,7 @@ import {
 export default function GreensFunctionsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Advanced Topics</div>
+      <div className="chapter-label">Mathematics · Advanced Topics</div>
       <h1>Green&apos;s Functions</h1>
       <p className="subtitle">
         The Green&apos;s function is the response of a linear system to a point source — an impulse.
@@ -88,7 +88,7 @@ export default function GreensFunctionsPage() {
       <EqNumbered number="GF.5" latex="G^+(\mathbf{r}, \mathbf{r}') = \frac{e^{ik|\mathbf{r} - \mathbf{r}'|}}{4\pi |\mathbf{r} - \mathbf{r}'|} \qquad \text{(retarded/outgoing Helmholtz Green's function)}" />
 
       <p>
-        At large distance r ≫ r&apos;: <InlineMath latex="G^+ \approx \dfrac{e^{ikr}}{4\pi r}\, e^{-ik\hat{\mathbf{r}}\cdot\mathbf{r}'}" />. This factor <InlineMath latex="e^{-ik\hat{\mathbf{r}}\cdot\mathbf{r}'}" />
+        At large distance r ≫ r&apos;: <InlineMath latex="G^+ \approx \dfrac{e^{ikr}}{4\pi r}\, e^{-ik\hat{\mathbf{r}}\cdot\mathbf{r}'}" />. This factor <InlineMath latex="e^{-ik\hat{\mathbf{r}}\cdot\mathbf{r}'}" />{' '}
         is precisely the far-field factor in the <strong>Born approximation</strong> for quantum
         scattering:
       </p>

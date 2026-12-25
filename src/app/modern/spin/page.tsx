@@ -6,7 +6,7 @@ import {
 export default function SpinPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Quantum Mechanics: Spin &amp; Angular Momentum</h1>
       <p className="subtitle">
         Spin is a purely quantum mechanical property with no classical analogue. It determines
@@ -116,7 +116,7 @@ export default function SpinPage() {
 
       <p>
         Using J = L + S → L·S = (J²−L²−S²)/2 = ℏ²(j(j+1) − l(l+1) − s(s+1))/2. The
-        energy splitting between j = l+½ and j = l−½ states is the
+        energy splitting between j = l+½ and j = l−½ states is the{' '}
         <strong> fine-structure splitting</strong>, of order <InlineMath latex="\alpha^4 m_e c^2" /> (α = 1/137 is the fine
         structure constant). This lifts the degeneracy of the 2p₁/₂ and 2p₃/₂ levels of
         hydrogen by 0.365 cm⁻¹ (the much larger 3p splitting in sodium is the D-line doublet).

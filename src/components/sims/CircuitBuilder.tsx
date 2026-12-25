@@ -44,7 +44,7 @@ export default function CircuitBuilder() {
 
       ctx.fillStyle = color; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
       ctx.fillText(`${label} = ${R}Ω`, x, y - h / 2 - 5);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`${I.toFixed(2)} A`, x, y + h / 2 + 12);
     }
 
@@ -200,7 +200,7 @@ export default function CircuitBuilder() {
   }, []);
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui, sans-serif', fontSize: '0.8rem', padding: '0.3rem 1rem',
+    fontFamily: 'var(--sans)', fontSize: '0.8rem', padding: '0.3rem 1rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4, color: active ? 'var(--text)' : 'var(--muted)',
     cursor: 'pointer',
@@ -220,7 +220,7 @@ export default function CircuitBuilder() {
           { label: 'R₂', value: r2, min: 1, max: 20, step: 1, display: `${r2} Ω`, set: setR2 },
           { label: 'R₃', value: r3, min: 1, max: 20, step: 1, display: `${r3} Ω`, set: setR3 },
         ].map(({ label, value, min, max, step, display, set }) => (
-          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>

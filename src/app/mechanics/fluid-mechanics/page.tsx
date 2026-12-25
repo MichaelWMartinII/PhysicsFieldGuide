@@ -7,7 +7,7 @@ import {
 export default function FluidMechanicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Upper Division</div>
+      <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Fluid Mechanics</h1>
       <p className="subtitle">
         Fluids are continuous media described by field equations — the Navier-Stokes equations
@@ -38,7 +38,7 @@ export default function FluidMechanicsPage() {
       </p>
 
       <p>
-        <strong>Lagrangian:</strong> follow a fluid parcel. The <strong>material derivative</strong>
+        <strong>Lagrangian:</strong> follow a fluid parcel. The <strong>material derivative</strong>{' '}
         (rate of change following the fluid) is:
       </p>
 

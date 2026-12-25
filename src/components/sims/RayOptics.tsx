@@ -79,7 +79,7 @@ export default function RayOptics() {
       }
 
       // Snell's law
-      ctx.fillStyle = '#6b6660'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('n₁ sin θ₁ = n₂ sin θ₂  (Snell\'s Law)', W / 2, H - 12);
     }
 
@@ -128,7 +128,7 @@ export default function RayOptics() {
         ctx.fillStyle = '#9a7d2c'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
         ctx.fillText('F', fx, cy + 16);
       });
-      ctx.fillStyle = '#6b6660'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`f = ${f > 0 ? '+' : ''}${f} px  (${f > 0 ? 'converging' : 'diverging'})`, 20, 22);
 
       // Object at 2x focal length
@@ -211,7 +211,7 @@ export default function RayOptics() {
         ctx.fillText(`image (m=${mag.toFixed(1)}×)`, imgX, cy - imgH - 8);
       }
 
-      ctx.fillStyle = '#6b6660'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`f = ${f} px  (concave mirror)`, 20, 22);
       ctx.fillText('1/do + 1/di = 1/f', 20, 38);
     }
@@ -235,7 +235,7 @@ export default function RayOptics() {
   }, []);
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
+    fontFamily: 'var(--sans)', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4,
     color: active ? 'var(--text)' : 'var(--muted)', cursor: 'pointer',
@@ -252,13 +252,13 @@ export default function RayOptics() {
       <div className="grid grid-cols-2 gap-3">
         {config === 'refraction' && (
           <>
-            <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+            <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
                 <span>Incident angle θ₁</span><span style={{ color: 'var(--text)' }}>{angle}°</span>
               </div>
               <input type="range" min={5} max={85} step={1} value={angle} onChange={e => setAngle(+e.target.value)} />
             </div>
-            <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+            <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
                 <span>Index n₂</span><span style={{ color: 'var(--text)' }}>{n2.toFixed(2)}</span>
               </div>
@@ -267,7 +267,7 @@ export default function RayOptics() {
           </>
         )}
         {(config === 'lens' || config === 'mirror') && (
-          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Focal length f</span><span style={{ color: 'var(--text)' }}>{focalLen > 0 ? '+' : ''}{focalLen} px</span>
             </div>
@@ -275,7 +275,7 @@ export default function RayOptics() {
           </div>
         )}
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         {config === 'refraction' && 'Increase θ₁ past the critical angle to see total internal reflection. Increase n₂ to bend the ray more.'}
         {config === 'lens' && 'Object at 2f produces real, inverted, equal-size image at 2f on the other side.'}
         {config === 'mirror' && '1/do + 1/di = 1/f — move object inside F to get virtual, upright image behind mirror.'}

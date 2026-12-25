@@ -7,7 +7,7 @@ import {
 export default function GasLawsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#8a5c2a' }}>Thermodynamics · Chapter 13</div>
+      <div className="chapter-label">Thermodynamics · Chapter 13</div>
       <h1>Ideal Gas Law</h1>
       <p className="subtitle">PV = nRT connects pressure, volume, temperature, and amount of gas into a single elegant relation — derived from nothing more than counting molecular collisions.</p>
 

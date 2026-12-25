@@ -7,7 +7,7 @@ import {
 export default function SoundPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#10b981' }}>Waves &amp; Oscillations · Chapter 11</div>
+      <div className="chapter-label">Waves &amp; Oscillations · Chapter 11</div>
       <h1>Sound</h1>
       <p className="subtitle">
         Sound is a longitudinal pressure wave in a medium. Its physics spans the piano and the
@@ -87,7 +87,7 @@ export default function SoundPage() {
         When a source of sound moves relative to an observer, the observed frequency differs
         from the emitted frequency. This is the <strong>Doppler effect</strong>: motion toward
         the observer compresses the wavefronts, raising the perceived pitch; motion away
-        stretches them, lowering it.
+        stretches them, lowering it.{' '}
         <HistoryNote
           trigger="Doppler first proposed it for light"
           year="1842"

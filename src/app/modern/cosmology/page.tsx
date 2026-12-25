@@ -6,7 +6,7 @@ import {
 export default function CosmologyPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Cosmology</h1>
       <p className="subtitle">
         Cosmology is the study of the universe as a whole — its origin, structure, evolution,
@@ -63,7 +63,7 @@ export default function CosmologyPage() {
       <EqNumbered number="CO.4" latex="\rho_c = \frac{3H_0^2}{8\pi G} \approx 8.5\times 10^{-27}\ \text{kg/m}^3 \approx 5.1\ \text{protons/m}^3 \quad (H_0 = 67.4\ \text{km/s/Mpc})" />
 
       <p>
-        <strong>Density parameters</strong>: <InlineMath latex="\Omega_i = \rho_i/\rho_c" />. Current values (Planck 2018):
+        <strong>Density parameters</strong>: <InlineMath latex="\Omega_i = \rho_i/\rho_c" />. Current values (Planck 2018):{' '}
         <InlineMath latex="\Omega_m \approx 0.315" /> (matter: 5% baryonic + 27% dark), <InlineMath latex="\Omega_\Lambda \approx 0.685" /> (dark energy), k = 0 (flat).
       </p>
 
@@ -129,7 +129,7 @@ export default function CosmologyPage() {
         <strong>Acoustic peaks</strong>: the primordial plasma was a photon-baryon fluid.
         Pressure waves (sound) oscillated until recombination. Modes caught at maximum
         compression/rarefaction appear as peaks at l ≈ 200, 500, 800... The first peak
-        location θ ∼ 1° determines the curvature: flat universe. The peak heights determine
+        location θ ∼ 1° determines the curvature: flat universe. The peak heights determine{' '}
         <InlineMath latex="\Omega_b" /> (baryons) and <InlineMath latex="\Omega_m" /> (total matter).
       </p>
 

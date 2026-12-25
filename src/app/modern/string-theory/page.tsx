@@ -6,7 +6,7 @@ import {
 export default function StringTheoryPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>String Theory &amp; Beyond the Standard Model</h1>
       <p className="subtitle">
         String theory posits that fundamental particles are one-dimensional vibrating strings.
@@ -33,7 +33,7 @@ export default function StringTheoryPage() {
 
       <p>
         1. <strong>Gravity</strong>: SM does not include quantum gravity. Perturbative quantum
-        gravity (adding gravitons to QFT) is non-renormalizable. The Planck scale
+        gravity (adding gravitons to QFT) is non-renormalizable. The Planck scale{' '}
         <InlineMath latex="E_{\text{Pl}} = \sqrt{\hbar c^5/G} \approx 1.22\times 10^{19}\ \text{GeV}" /> is where quantum gravity effects become O(1).
       </p>
 
@@ -81,7 +81,7 @@ export default function StringTheoryPage() {
       <h2>ST.3 String Theory Basics</h2>
 
       <p>
-        Replace point particles with 1D strings (length <InlineMath latex="\ell_s = \sqrt{\alpha'}" />, with <InlineMath latex="\alpha' \approx (10^{-33}\ \text{cm})^2" />
+        Replace point particles with 1D strings (length <InlineMath latex="\ell_s = \sqrt{\alpha'}" />, with <InlineMath latex="\alpha' \approx (10^{-33}\ \text{cm})^2" />{' '}
         for strings near the Planck scale). A string can vibrate in many modes —
         each vibrational mode is a different particle:
       </p>
@@ -95,7 +95,7 @@ export default function StringTheoryPage() {
       <EqNumbered number="ST.1" latex="M^2 = \frac{N - a}{\alpha'} \qquad \text{(mass spectrum, } N = \text{oscillator excitation, } a = \text{normal-ordering constant)}" />
 
       <p>
-        For bosonic string: a = 1. Massless states (N=1): gauge bosons, graviton. Tachyon (N=0):
+        For bosonic string: a = 1. Massless states (N=1): gauge bosons, graviton. Tachyon (N=0):{' '}
         <InlineMath latex="M^2 < 0" /> — unstable vacuum. Superstring theory eliminates the tachyon via worldsheet supersymmetry.
       </p>
 
@@ -161,7 +161,7 @@ export default function StringTheoryPage() {
 
       <p>
         <strong>Causal dynamical triangulations (CDT)</strong>: quantum gravity via path integral
-        over piecewise-linear spacetimes. Shows 4D spacetime emerges dynamically.
+        over piecewise-linear spacetimes. Shows 4D spacetime emerges dynamically.{' '}
         <strong>Asymptotic safety</strong>: gravity is UV-complete at a non-Gaussian fixed point.
       </p>
 

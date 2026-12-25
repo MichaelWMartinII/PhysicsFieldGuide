@@ -6,7 +6,7 @@ import {
 export default function ComplexAnalysisPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Upper Division</div>
+      <div className="chapter-label">Mathematics · Upper Division</div>
       <h1>Complex Analysis</h1>
       <p className="subtitle">
         Complex analysis is the most powerful tool in a physicist&apos;s mathematical arsenal.
@@ -36,14 +36,14 @@ export default function ComplexAnalysisPage() {
 
       <p>
         Analytic functions are remarkable: they are infinitely differentiable, their real and
-        imaginary parts are both harmonic (∇²u = ∇²v = 0), and they define
+        imaginary parts are both harmonic (∇²u = ∇²v = 0), and they define{' '}
         <strong> conformal maps</strong> — angle-preserving transformations. Conformal maps
         reduce Laplace&apos;s equation in complicated domains to simple ones.
       </p>
 
       <p>
-        Key analytic functions and their singularities:
-        <InlineMath latex="e^z" /> (entire), sin z (entire), 1/z (simple pole at z=0), ln z (branch cut),
+        Key analytic functions and their singularities:{' '}
+        <InlineMath latex="e^z" /> (entire), sin z (entire), 1/z (simple pole at z=0), ln z (branch cut),{' '}
         <InlineMath latex="z^{1/2}" /> (branch point), 1/(z²+1) (poles at ±i).
       </p>
 
@@ -96,21 +96,21 @@ export default function ComplexAnalysisPage() {
       <h2>CA.4 Laurent Series and Asymptotic Expansions</h2>
 
       <p>
-        In an annular region around an isolated singularity z₀, any analytic function has a
+        In an annular region around an isolated singularity z₀, any analytic function has a{' '}
         <strong>Laurent series</strong>:
       </p>
 
       <EqNumbered number="CA.3" latex="f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n \qquad a_{-1} = \operatorname{Res}(f, z_0)" />
 
       <p>
-        The residue is the coefficient of <InlineMath latex="(z - z_0)^{-1}" />. The <strong>principal part</strong>
+        The residue is the coefficient of <InlineMath latex="(z - z_0)^{-1}" />. The <strong>principal part</strong>{' '}
         (negative powers) classifies singularities: finite number of negative powers → pole;
         infinitely many → essential singularity (e.g., <InlineMath latex="e^{1/z}" /> at z=0).
       </p>
 
       <p>
         For large |z|, functions often have useful asymptotic expansions (not necessarily
-        convergent, but useful term-by-term). Example: the Gamma function satisfies
+        convergent, but useful term-by-term). Example: the Gamma function satisfies{' '}
         <strong>Stirling&apos;s approximation</strong>:
       </p>
 

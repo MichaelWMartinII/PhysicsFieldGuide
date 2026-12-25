@@ -242,7 +242,7 @@ export default function EMWaveSim() {
           <button key={p} onClick={() => setPolarization(p)}
             style={{
               padding: '0.4rem 1rem', borderRadius: 6, fontSize: '0.85rem', cursor: 'pointer',
-              background: polarization === p ? '#3b82f6' : 'var(--surface2)',
+              background: polarization === p ? '#1d4e9e' : 'var(--surface2)',
               color: 'var(--text)', border: '1px solid var(--border)',
             }}>
             {p.charAt(0).toUpperCase() + p.slice(1)}

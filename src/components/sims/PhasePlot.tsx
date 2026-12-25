@@ -203,7 +203,7 @@ export default function PhasePlot() {
             style={{
               padding: '0.4rem 1rem', borderRadius: 6, fontSize: '0.85rem', cursor: 'pointer',
               background: system === s ? 'var(--thm-accent, #3b82f6)' : 'var(--surface2)',
-              color: 'var(--text)', border: '1px solid var(--border)',
+              color: system === s ? '#17231d' : 'var(--text)', border: '1px solid var(--border)',
             }}>
             {s === 'harmonic' ? 'Harmonic' : s === 'pendulum' ? 'Pendulum' : 'Double Well'}
           </button>

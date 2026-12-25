@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useChapterPath } from '@/lib/useChapterPath';
+import { ink } from '@/lib/tracks';
 import { curriculum } from '@/lib/curriculum';
 
 const builtTopics = curriculum.flatMap((chapter) =>
@@ -31,7 +32,7 @@ export function ChapterNavigation() {
         <Link href={previous.href} className="chapter-nav-link chapter-nav-prev">
           <span className="chapter-nav-direction">Previous</span>
           <span className="chapter-nav-title">{previous.title}</span>
-          <span className="chapter-nav-track" style={{ color: previous.chapterColor }}>
+          <span className="chapter-nav-track" style={{ color: ink(previous.chapterColor) }}>
             {previous.chapterTitle}
           </span>
         </Link>
@@ -43,7 +44,7 @@ export function ChapterNavigation() {
         <Link href={next.href} className="chapter-nav-link chapter-nav-next">
           <span className="chapter-nav-direction">Next</span>
           <span className="chapter-nav-title">{next.title}</span>
-          <span className="chapter-nav-track" style={{ color: next.chapterColor }}>
+          <span className="chapter-nav-track" style={{ color: ink(next.chapterColor) }}>
             {next.chapterTitle}
           </span>
         </Link>

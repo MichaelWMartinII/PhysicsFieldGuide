@@ -67,7 +67,7 @@ export default function AISidebar() {
         width: 'min(20rem, 100vw)', height: '100%',
         display: 'flex', flexDirection: 'column',
         borderLeft: '1px solid var(--border)', background: 'var(--surface)',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: 'var(--sans)',
         transform: open ? 'translateX(0)' : 'translateX(100%)',
         transition: 'transform 220ms ease',
       }
@@ -75,7 +75,7 @@ export default function AISidebar() {
         width: '18rem', flexShrink: 0, height: '100%',
         display: 'flex', flexDirection: 'column',
         borderLeft: '1px solid var(--border)', background: 'var(--surface)',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: 'var(--sans)',
       };
 
   return (
@@ -91,9 +91,9 @@ export default function AISidebar() {
           zIndex: 110,
           width: '2.25rem', height: '2.25rem', borderRadius: '50%',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '0.75rem', fontFamily: 'system-ui, sans-serif', fontWeight: 700,
+          fontSize: '0.84rem', fontFamily: 'var(--sans)', fontWeight: 700,
           background: 'var(--surface2)', border: '1px solid var(--border2)', color: 'var(--muted)',
-          cursor: 'pointer', letterSpacing: '0.04em',
+          cursor: 'pointer',
           transition: 'right 220ms ease',
         }}
       >
@@ -112,23 +112,23 @@ export default function AISidebar() {
       {(!isMobile ? open : true) && (
         <div style={panelStyle}>
           <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--border)' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)' }}>AI Tutor</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--muted)', marginTop: '0.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{topic}</div>
+            <div style={{ fontSize: '0.87rem', fontWeight: 700, color: 'var(--muted)' }}>AI Tutor</div>
+            <div style={{ fontSize: '0.84rem', color: 'var(--muted)', marginTop: '0.2rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{topic}</div>
           </div>
 
           <div style={{ flex: 1, overflowY: 'auto', padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
             {messages.length === 0 && (
-              <div style={{ fontSize: '0.78rem', color: 'var(--muted)', textAlign: 'center', paddingTop: '2rem', lineHeight: 1.6 }}>
+              <div style={{ fontSize: '0.87rem', color: 'var(--muted)', textAlign: 'center', paddingTop: '2rem', lineHeight: 1.6 }}>
                 Ask anything about the current topic.<br />
                 The tutor knows what page you&apos;re on.
               </div>
             )}
             {messages.map((msg, i) => (
               <div key={i}>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', display: 'block', marginBottom: '0.2rem', color: msg.role === 'user' ? 'var(--def-accent)' : 'var(--ex-accent)' }}>
+                <span style={{ fontSize: '0.84rem', fontWeight: 700, display: 'block', marginBottom: '0.2rem', color: msg.role === 'user' ? 'var(--def-accent)' : 'var(--ex-accent)' }}>
                   {msg.role === 'user' ? 'You' : 'Tutor'}
                 </span>
-                <div style={{ fontSize: '0.83rem', color: 'var(--text)', whiteSpace: 'pre-wrap', lineHeight: 1.65 }}>{msg.content}</div>
+                <div style={{ fontSize: '0.93rem', color: 'var(--text)', whiteSpace: 'pre-wrap', lineHeight: 1.65 }}>{msg.content}</div>
               </div>
             ))}
             <div ref={bottomRef} />
@@ -142,12 +142,12 @@ export default function AISidebar() {
               onKeyDown={(e) => e.key === 'Enter' && send()}
               placeholder="Ask a question…"
               disabled={loading}
-              style={{ flex: 1, fontSize: '0.82rem', padding: '0.35rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: '3px', color: 'var(--text)', outline: 'none' }}
+              style={{ flex: 1, fontSize: '0.92rem', padding: '0.35rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: '3px', color: 'var(--text)', outline: 'none' }}
             />
             <button
               onClick={send}
               disabled={loading || !input.trim()}
-              style={{ fontSize: '0.8rem', padding: '0.35rem 0.65rem', background: 'var(--surface3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: '3px', cursor: 'pointer', opacity: loading || !input.trim() ? 0.4 : 1 }}
+              style={{ fontSize: '0.9rem', padding: '0.35rem 0.65rem', background: 'var(--surface3)', color: 'var(--text)', border: '1px solid var(--border2)', borderRadius: '3px', cursor: 'pointer', opacity: loading || !input.trim() ? 0.4 : 1 }}
             >
               {loading ? '…' : 'Send'}
             </button>

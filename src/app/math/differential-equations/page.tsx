@@ -6,7 +6,7 @@ import {
 export default function DifferentialEquationsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics for Physics · Chapter 26</div>
+      <div className="chapter-label">Mathematics for Physics · Chapter 26</div>
       <h1>Differential Equations</h1>
       <p className="subtitle">
         Physics equations are almost always differential equations — relations between a function
@@ -28,7 +28,7 @@ export default function DifferentialEquationsPage() {
       <p>
         A <strong>differential equation</strong> (DE) is an equation involving an unknown function
         and one or more of its derivatives. The <strong>order</strong> is the highest derivative
-        that appears. An <strong>ordinary</strong> DE (ODE) has one independent variable; a
+        that appears. An <strong>ordinary</strong> DE (ODE) has one independent variable; a{' '}
         <strong>partial</strong> DE (PDE) has multiple.
       </p>
 
@@ -121,7 +121,7 @@ export default function DifferentialEquationsPage() {
       <h2>26.4 Particular Solutions and Resonance</h2>
 
       <p>
-        For a driven oscillator mẍ + bẋ + kx = F₀ cos(ωt), the <strong>particular solution</strong>
+        For a driven oscillator mẍ + bẋ + kx = F₀ cos(ωt), the <strong>particular solution</strong>{' '}
         (steady-state response) has the form <InlineMath latex="x_p = X\cos(\omega t - \delta)" />, where the amplitude is:
       </p>
 

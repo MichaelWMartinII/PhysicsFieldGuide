@@ -172,7 +172,7 @@ export default function ElectricField() {
   return (
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block', cursor: 'crosshair' }} />
-      <div className="mt-3 flex items-center gap-3 flex-wrap" style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.82rem' }}>
+      <div className="mt-3 flex items-center gap-3 flex-wrap" style={{ fontFamily: 'var(--sans)', fontSize: '0.82rem' }}>
         <span style={{ color: 'var(--muted)' }}>Next charge to place:</span>
         <button onClick={() => setNextQ(1)} style={{ padding: '0.25rem 0.75rem', borderRadius: 4, background: nextQ === 1 ? 'var(--surface2)' : 'transparent', border: `1px solid ${nextQ === 1 ? 'var(--def-accent)' : 'var(--border)'}`, color: nextQ === 1 ? 'var(--text)' : 'var(--muted)', cursor: 'pointer' }}>+ Positive</button>
         <button onClick={() => setNextQ(-1)} style={{ padding: '0.25rem 0.75rem', borderRadius: 4, background: nextQ === -1 ? 'var(--surface2)' : 'transparent', border: `1px solid ${nextQ === -1 ? '#a85b5b' : 'var(--border)'}`, color: nextQ === -1 ? 'var(--text)' : 'var(--muted)', cursor: 'pointer' }}>− Negative</button>

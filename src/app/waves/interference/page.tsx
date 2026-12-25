@@ -8,7 +8,7 @@ import {
 export default function InterferencePage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#10b981' }}>Waves &amp; Oscillations · Chapter 10</div>
+      <div className="chapter-label">Waves &amp; Oscillations · Chapter 10</div>
       <h1>Interference &amp; Diffraction</h1>
       <p className="subtitle">
         Waves add together. Where they add constructively, you get bright spots. Where they cancel, darkness.
@@ -52,7 +52,7 @@ export default function InterferencePage() {
 
       <p>
         Two coherent point sources emit identical waves. At any point P in the field, the two waves
-        arrive having traveled different distances r₁ and r₂. The <strong>path difference</strong>
+        arrive having traveled different distances r₁ and r₂. The <strong>path difference</strong>{' '}
         Δr = |r₂ − r₁| determines whether they interfere constructively or destructively.
       </p>
 
@@ -79,7 +79,7 @@ export default function InterferencePage() {
 
       <p>
         Thomas Young&apos;s 1801 experiment showed that light produces an interference pattern, proving
-        its wave nature.
+        its wave nature.{' '}
         <HistoryNote
           trigger="Young's double-slit result"
           year="1801"

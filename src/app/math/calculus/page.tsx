@@ -6,7 +6,7 @@ import {
 export default function CalculusPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics for Physics · Chapter 25</div>
+      <div className="chapter-label">Mathematics for Physics · Chapter 25</div>
       <h1>Calculus Essentials</h1>
       <p className="subtitle">
         Calculus is the mathematics of change and accumulation. Every equation of motion,
@@ -28,7 +28,7 @@ export default function CalculusPage() {
       <p>
         The <strong>derivative</strong> of a function f(x) at a point x measures the instantaneous
         rate of change — the slope of the tangent line. It is defined as the limit of the
-        difference quotient.
+        difference quotient.{' '}
         <HistoryNote
           trigger="Newton and Leibniz built this language"
           year="1660s-1680s"
@@ -52,7 +52,7 @@ export default function CalculusPage() {
       </p>
 
       <Theorem number="25.1" title="Standard Derivatives">
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.9rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 2rem', marginTop: '0.4rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.9rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 2rem', marginTop: '0.4rem' }}>
           {[
             ['d/dx [xⁿ]', 'nxⁿ⁻¹'],
             ['d/dx [eˣ]', 'eˣ'],
@@ -86,7 +86,7 @@ export default function CalculusPage() {
 
       <p>
         The <strong>integral</strong> is the inverse of the derivative and measures accumulation.
-        The definite integral <InlineMath latex="\int_a^b f(x)\,dx" /> gives the area under f(x) from a to b, and by the
+        The definite integral <InlineMath latex="\int_a^b f(x)\,dx" /> gives the area under f(x) from a to b, and by the{' '}
         <strong>Fundamental Theorem of Calculus</strong>:
       </p>
 
@@ -99,7 +99,7 @@ export default function CalculusPage() {
       </p>
 
       <Theorem number="25.2" title="Standard Antiderivatives">
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.9rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 2rem', marginTop: '0.4rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.9rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 2rem', marginTop: '0.4rem' }}>
           {[
             ['∫ xⁿ dx (n≠−1)', 'xⁿ⁺¹/(n+1) + C'],
             ['∫ eˣ dx', 'eˣ + C'],
@@ -164,7 +164,7 @@ export default function CalculusPage() {
       <h2>25.4 Partial Derivatives and Gradients</h2>
 
       <p>
-        When a function depends on multiple variables, the <strong>partial derivative</strong>
+        When a function depends on multiple variables, the <strong>partial derivative</strong>{' '}
         ∂f/∂x treats all other variables as constants. The <strong>gradient</strong> vector
         collects all partial derivatives and points in the direction of steepest increase:
       </p>

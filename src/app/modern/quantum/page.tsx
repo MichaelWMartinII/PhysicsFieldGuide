@@ -8,7 +8,7 @@ import {
 export default function QuantumPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Chapter 22</div>
+      <div className="chapter-label">Modern Physics · Chapter 22</div>
       <h1>Quantum Mechanics</h1>
       <p className="subtitle">
         At the atomic scale, nature is neither wave nor particle but something fundamentally
@@ -51,7 +51,7 @@ export default function QuantumPage() {
         <strong>Atomic spectra.</strong> Hydrogen emits light at only discrete wavelengths —
         a spectrum of sharp lines. Classical orbiting electrons should radiate continuously and
         spiral into the nucleus in nanoseconds. Bohr&apos;s 1913 model imposed quantization by fiat;
-        the explanation had to wait for
+        the explanation had to wait for{' '}
         <HistoryNote
           trigger="Schrödinger"
           year="1926"
@@ -174,7 +174,7 @@ export default function QuantumPage() {
 
       <Theorem number="22.1" title="Quantum Numbers and Ground State Energy">
         The lowest energy state (n=1) has energy E₁ = π²ℏ²/(2mL²) {'>'} 0. A quantum particle
-        can never be at rest at the bottom of a potential well. This <strong>zero-point energy</strong>
+        can never be at rest at the bottom of a potential well. This <strong>zero-point energy</strong>{' '}
         is another consequence of the uncertainty principle: zero momentum would mean Δp = 0,
         requiring Δx = ∞.
       </Theorem>

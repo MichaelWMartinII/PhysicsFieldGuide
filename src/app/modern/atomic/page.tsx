@@ -7,7 +7,7 @@ import {
 export default function AtomicPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Chapter 23</div>
+      <div className="chapter-label">Modern Physics · Chapter 23</div>
       <h1>Atomic Structure</h1>
       <p className="subtitle">
         The hydrogen atom is exactly solvable by quantum mechanics, yielding energy levels,
@@ -102,7 +102,7 @@ export default function AtomicPage() {
 
       <p>
         The orbital shapes are striking: s orbitals are spherical, p orbitals have two lobes
-        along an axis (<InlineMath latex="p_x, p_y, p_z" />), d orbitals have four lobes. The <strong>probability density</strong>
+        along an axis (<InlineMath latex="p_x, p_y, p_z" />), d orbitals have four lobes. The <strong>probability density</strong>{' '}
         |ψ|² gives the region of space where the electron is likely to be found — not a definite
         orbit but a cloud.
       </p>
@@ -139,7 +139,7 @@ export default function AtomicPage() {
         and observed the beam split into exactly two components — not a continuous smear.
         This demonstrated that the angular momentum of the valence electron is quantized with
         only two possible projections: <InlineMath latex="m_s = +\tfrac{1}{2}" /> and <InlineMath latex="m_s = -\tfrac{1}{2}" />. This intrinsic angular
-        momentum — <strong>spin</strong> — has no classical analogue. Its magnitude is
+        momentum — <strong>spin</strong> — has no classical analogue. Its magnitude is{' '}
         <InlineMath latex="|\mathbf{S}| = \hbar\sqrt{s(s+1)} = \tfrac{\sqrt{3}}{2}\hbar" /> for spin-½ particles.
       </p>
 

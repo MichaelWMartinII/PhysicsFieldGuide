@@ -8,7 +8,7 @@ import {
 export default function FourierPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#10b981' }}>Waves &amp; Oscillations · Upper Division</div>
+      <div className="chapter-label">Waves &amp; Oscillations · Upper Division</div>
       <h1>Fourier Analysis</h1>
       <p className="subtitle">
         Any periodic function — however complicated — can be decomposed into a sum of sines and cosines.
@@ -29,7 +29,7 @@ export default function FourierPage() {
 
       <p>
         Let f(x) be a periodic function with period 2L. The <strong>Fourier series</strong> of f is
-        the decomposition into harmonics.
+        the decomposition into harmonics.{' '}
         <HistoryNote
           trigger="Fourier introduced this"
           year="1822"
@@ -73,7 +73,7 @@ export default function FourierPage() {
       <p>
         When a Fourier series approximates a function with a jump discontinuity, the partial sums
         overshoot by approximately 9% of the jump height near the discontinuity — and this overshoot
-        persists no matter how many terms are added; it just becomes narrower. This is the
+        persists no matter how many terms are added; it just becomes narrower. This is the{' '}
         <strong>Gibbs phenomenon</strong>, discovered in 1899.
       </p>
 

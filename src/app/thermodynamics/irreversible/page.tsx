@@ -6,7 +6,7 @@ import {
 export default function IrreversiblePage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Upper Division</div>
+      <div className="chapter-label">Thermodynamics · Upper Division</div>
       <h1>Irreversible Processes &amp; Transport</h1>
       <p className="subtitle">
         Real processes are irreversible — they produce entropy. The phenomenology of entropy
@@ -35,7 +35,7 @@ export default function IrreversiblePage() {
       <EqNumbered number="IR.1" latex="\sigma = \mathbf{J}_q \cdot \nabla\!\left(\frac{1}{T}\right) + \mathbf{J} \cdot \left(-\frac{\nabla \mu}{T}\right) + \cdots \ge 0" />
 
       <p>
-        Here <InlineMath latex="\mathbf{J}_q" /> is heat flux and <InlineMath latex="\mathbf{J}" /> is particle flux. Each term is a product of a <strong>flux</strong>
+        Here <InlineMath latex="\mathbf{J}_q" /> is heat flux and <InlineMath latex="\mathbf{J}" /> is particle flux. Each term is a product of a <strong>flux</strong>{' '}
         and a <strong>thermodynamic force</strong> (gradient of an intensive variable). Entropy
         production reaches zero only when all gradients vanish — equilibrium.
       </p>

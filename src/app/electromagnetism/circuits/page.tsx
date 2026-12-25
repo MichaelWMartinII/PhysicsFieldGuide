@@ -7,7 +7,7 @@ import {
 export default function CircuitsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Chapter 16</div>
+      <div className="chapter-label">Electromagnetism · Chapter 16</div>
       <h1>DC Circuits</h1>
       <p className="subtitle">
         The laws governing steady currents in resistive networks — Ohm&apos;s law and Kirchhoff&apos;s
@@ -42,7 +42,7 @@ export default function CircuitsPage() {
       <p>
         In this chapter every circuit is assumed to have reached a <strong>steady state</strong>:
         currents are constant in time, charge does not pile up at junctions, and capacitors or
-        inductors are not changing the current. That is why the algebraic rules below are enough.
+        inductors are not changing the current. That is why the algebraic rules below are enough.{' '}
         <HistoryNote
           trigger="Ohm's law"
           year="1827"

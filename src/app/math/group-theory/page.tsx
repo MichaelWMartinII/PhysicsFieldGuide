@@ -6,7 +6,7 @@ import {
 export default function GroupTheoryPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Upper Division</div>
+      <div className="chapter-label">Mathematics · Upper Division</div>
       <h1>Group Theory for Physics</h1>
       <p className="subtitle">
         Symmetry is the deepest principle in physics. Group theory is the mathematics of

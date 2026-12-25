@@ -1,45 +1,79 @@
 import Link from 'next/link';
-import { curriculum } from '@/lib/curriculum';
+import type { CSSProperties } from 'react';
+import TrackPlate from '@/components/TrackPlate';
+import { ink, tracks } from '@/lib/tracks';
 
-const BUILT_COUNT = curriculum.reduce((s, c) => s + c.topics.filter(t => t.built).length, 0);
-const TOTAL_COUNT = curriculum.reduce((s, c) => s + c.topics.length, 0);
+const chapters = tracks.flatMap((t) => t.levels.flatMap((l) => l.topics));
+const built = chapters.filter((t) => t.built).length;
 
 export default function Home() {
   return (
-    <div className="home-page">
-
-      {/* Preface */}
-      <div className="book-title-page">
-        <div className="book-kicker">
-          Interactive textbook
+    <>
+      <header className="cover">
+        <TrackPlate id="modern" />
+        <div className="cover-inner">
+          <h1>Physics<small>A Field Guide</small></h1>
+          <p>
+            An interactive textbook about matter, motion, energy, light, and the people who figured out how to read them.
+          </p>
+          <div className="cover-actions">
+            <Link href="/mechanics/measurement" className="cover-start">Begin with Chapter 1</Link>
+            <Link href="/roadmap">View the full roadmap</Link>
+          </div>
         </div>
-        <h1 className="book-title">
-          Physics: A Field Guide
-        </h1>
-        <p className="book-subtitle">
-          An interactive textbook about matter, motion, energy, light, and the people who figured out how to read them.
-        </p>
-        <div className="book-rule" />
+      </header>
 
+      <div className="home-page">
+        <div className="home-intro">
         <p>
           This is a full physics curriculum, structured as a field guide and technical textbook, designed to carry a student
           with no prior exposure through the same material covered in a research-level graduate physics education.
           It is not a summary or a survey. The chapters are meant to be read carefully, worked through, tested, and understood.
         </p>
+        </div>
 
+        <h2 className="home-contents">
+          Contents <span>{built === chapters.length ? `${built} chapters` : `${built} of ${chapters.length} chapters written`}</span>
+        </h2>
+
+        {tracks.map((track) => (
+          <section key={track.id} className="home-track" style={{ '--track': track.color, '--track-ink': ink(track.color) } as CSSProperties}>
+            <div className="home-plate">
+              <h3>{track.title}</h3>
+              <TrackPlate id={track.id} />
+            </div>
+            <div className="home-levels">
+              {track.levels.map((level) => (
+                <div key={level.label}>
+                  <h4>{level.label}</h4>
+                  <ul>
+                    {level.topics.map((topic) => (
+                      <li key={topic.id}>
+                        {topic.built ? <Link href={topic.href}>{topic.title}</Link> : <b>{topic.title} (planned)</b>}
+                        <span>{topic.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <div className="home-intro home-about">
+          <h2>About this guide</h2>
         <p>
-          The curriculum is organized into seven tracks: <strong style={{ color: 'var(--text-strong)' }}>Classical Mechanics</strong>,{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Waves &amp; Oscillations</strong>,{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Thermodynamics</strong>,{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Electromagnetism</strong>,{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Optics</strong>,{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Modern Physics</strong>, and{' '}
-          <strong style={{ color: 'var(--text-strong)' }}>Mathematics for Physics</strong>. Each track spans five
+          The curriculum is organized into seven tracks: <strong>Classical Mechanics</strong>,{' '}
+          <strong>Waves &amp; Oscillations</strong>,{' '}
+          <strong>Thermodynamics</strong>,{' '}
+          <strong>Electromagnetism</strong>,{' '}
+          <strong>Optics</strong>,{' '}
+          <strong>Modern Physics</strong>, and{' '}
+          <strong>Mathematics for Physics</strong>. Each track spans five
           levels of depth — from a high school introduction through graduate coursework and frontier research topics.
           The full scope is laid out in the{' '}
-          <Link href="/roadmap" style={{ color: 'var(--def-accent)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>curriculum roadmap</Link>.
+          <Link href="/roadmap">curriculum roadmap</Link>.
         </p>
-
         <p>
           What makes physics different from other sciences is that it seeks the smallest possible number
           of fundamental principles from which everything else follows by logical necessity. Newton&apos;s
@@ -50,7 +84,6 @@ export default function Home() {
           construct a model of a physical system, how to extract predictions from it mathematically, and
           how to confront those predictions against experiment.
         </p>
-
         <p>
           Each chapter contains formal definitions, theorems, worked examples, and short field notes about
           how the ideas were discovered. Where a concept benefits from visualization, a live interactive
@@ -58,83 +91,8 @@ export default function Home() {
           with progressive hints. An AI tutor knows what chapter you are reading and can
           answer questions or work through problems with you. It runs on my own machine, so it is sometimes offline.
         </p>
-
-        <div className="book-actions">
-          <Link href="/mechanics/measurement" style={{
-            display: 'inline-block', padding: '0.55rem 1.4rem', borderRadius: '4px',
-            background: 'var(--surface2)', border: '1px solid var(--border2)',
-            color: 'var(--text-heading)', textDecoration: 'none',
-            fontFamily: 'system-ui, sans-serif', fontSize: '0.85rem', fontWeight: 600,
-          }}>
-            Begin with Chapter 1 →
-          </Link>
-          <Link href="/roadmap" style={{
-            display: 'inline-block', padding: '0.55rem 1.4rem', borderRadius: '4px',
-            background: 'transparent', border: '1px solid var(--border)',
-            color: 'var(--muted)', textDecoration: 'none',
-            fontFamily: 'system-ui, sans-serif', fontSize: '0.85rem',
-          }}>
-            View full roadmap
-          </Link>
         </div>
       </div>
-
-      {/* Contents */}
-      <div>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.13em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '1.5rem' }}>
-          Table of Contents &nbsp;·&nbsp;
-          <span style={{ color: 'var(--ex-accent)', fontWeight: 500 }}>{BUILT_COUNT} of {TOTAL_COUNT} chapters complete</span>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-          {curriculum.map((track, ti) => (
-            <div key={track.id}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem', paddingBottom: '0.4rem', borderBottom: '1px solid var(--border)' }}>
-                <div style={{ width: 3, height: 18, borderRadius: 2, background: track.color, flexShrink: 0 }} />
-                <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-                  {track.title}
-                </span>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>
-                {track.topics.map((topic, i) => (
-                  <div key={topic.id} style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-                    <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem', color: 'var(--border2)', minWidth: '1.5rem', textAlign: 'right', flexShrink: 0 }}>
-                      {ti === 0 && i === 0 ? '1.' : ''}
-                    </span>
-                    {topic.built ? (
-                      <Link href={topic.href} className="toc-link" style={{ color: 'var(--text)', textDecoration: 'none', fontSize: '0.95rem', flex: 1, padding: '0.2rem 0' }}>
-                        {topic.title}
-                        {topic.description && (
-                          <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem', color: 'var(--muted)', marginLeft: '0.75rem' }}>
-                            {topic.description}
-                          </span>
-                        )}
-                      </Link>
-                    ) : (
-                      <span style={{ color: 'var(--muted)', fontSize: '0.95rem', flex: 1, padding: '0.2rem 0', opacity: 0.5 }}>
-                        {topic.title}
-                        {topic.description && (
-                          <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem', marginLeft: '0.75rem' }}>
-                            {topic.description}
-                          </span>
-                        )}
-                      </span>
-                    )}
-                    {!topic.built && (
-                      <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.65rem', color: 'var(--border2)', flexShrink: 0 }}>in progress</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border)', fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-          Each chapter includes simulations, worked examples, interactive exercises, and an AI tutor when it is online.
-          Use the sidebar button (bottom-right) to open the tutor at any time.
-        </div>
-      </div>
-    </div>
+    </>
   );
 }

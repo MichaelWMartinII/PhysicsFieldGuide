@@ -6,7 +6,7 @@ import {
 export default function NeutrinoPhysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Neutrino Physics & Flavor Oscillations</h1>
       <p className="subtitle">
         Neutrinos are the most abundant matter particles in the universe yet barely interact.
@@ -29,7 +29,7 @@ export default function NeutrinoPhysicsPage() {
 
       <p>
         The SM has three massless left-handed neutrinos: <InlineMath latex="\nu_e, \nu_\mu, \nu_\tau" /> (one per lepton family).
-        Neutrinos interact only via the weak force (W±, Z) — cross section
+        Neutrinos interact only via the weak force (W±, Z) — cross section{' '}
         <InlineMath latex="\sigma \sim G_F^2 s/\pi \approx 10^{-45}\ \text{cm}^2" /> at 1 MeV (10⁷ times smaller than electromagnetic).
         Mean free path in water: <InlineMath latex="\lambda = 1/(n\sigma) \sim 10^{18}\ \text{km}" /> — the Earth is transparent to low-energy neutrinos.
       </p>
@@ -46,7 +46,7 @@ export default function NeutrinoPhysicsPage() {
       <h2>NU.2 Neutrino Oscillations</h2>
 
       <p>
-        If neutrino mass eigenstates |ν₁⟩, |ν₂⟩, |ν₃⟩ differ from flavor eigenstates
+        If neutrino mass eigenstates |ν₁⟩, |ν₂⟩, |ν₃⟩ differ from flavor eigenstates{' '}
         <InlineMath latex="|\nu_e\rangle, |\nu_\mu\rangle, |\nu_\tau\rangle" />, mixing occurs via the PMNS matrix U:
       </p>
 
@@ -66,8 +66,8 @@ export default function NeutrinoPhysicsPage() {
       <Theorem number="NU.1" title="MSW Effect">
         In matter, the effective potential for ν_e differs from ν_μ,τ due to coherent
         forward scattering: V_CC = √2 G_F n_e (charged current), V_NC = −G_F n_n/√2.
-        The effective Hamiltonian in the flavor basis:
-        <InlineMath latex="H_{\text{eff}} = \frac{\Delta m^2}{4E}\begin{pmatrix} -\cos 2\theta + A & \sin 2\theta \\ \sin 2\theta & \cos 2\theta - A \end{pmatrix}" />
+        The effective Hamiltonian in the flavor basis:{' '}
+        <InlineMath latex="H_{\text{eff}} = \frac{\Delta m^2}{4E}\begin{pmatrix} -\cos 2\theta + A & \sin 2\theta \\ \sin 2\theta & \cos 2\theta - A \end{pmatrix}" />{' '}
         where A = 2√2 G_F n_e E / Δm². Resonance condition A = cos2θ:
         maximal mixing even for small vacuum θ. This MSW (Mikheyev-Smirnov-Wolfenstein) effect
         explains why solar ν_e are converted to ν_μ/ν_τ inside the Sun.
@@ -91,7 +91,7 @@ export default function NeutrinoPhysicsPage() {
       </p>
 
       <p>
-        <strong>Dirac mass</strong>: add right-handed <InlineMath latex="\nu_R" /> (sterile). Yukawa coupling y: <InlineMath latex="m_D = yv/\sqrt{2}" />
+        <strong>Dirac mass</strong>: add right-handed <InlineMath latex="\nu_R" /> (sterile). Yukawa coupling y: <InlineMath latex="m_D = yv/\sqrt{2}" />{' '}
         (v = Higgs VEV = 246 GeV). To get <InlineMath latex="m_\nu \sim 0.1" /> eV: y ~ 4×10⁻¹³ — unnaturally small.
       </p>
 
@@ -120,7 +120,7 @@ export default function NeutrinoPhysicsPage() {
 
       <p>
         <strong>Solar neutrinos</strong>: pp chain dominates (<InlineMath latex="pp \to d + e^+ + \nu_e" />, E &lt; 0.42 MeV);
-        ⁸B neutrinos (E ~ 14 MeV) detected by SNO. Total flux: ~6×10¹⁰ cm⁻²s⁻¹.
+        ⁸B neutrinos (E ~ 14 MeV) detected by SNO. Total flux: ~6×10¹⁰ cm⁻²s⁻¹.{' '}
         <strong>Reactor antineutrinos</strong> (<InlineMath latex="\bar\nu_e" />): from β-decay of fission products.
         KamLAND: 180 km average baseline, measured θ₁₂ and <InlineMath latex="\Delta m^2_{12}" />.
         Daya Bay, RENO: short baseline (1-2 km), measured θ₁₃ = 8.5° (2012).
@@ -129,7 +129,7 @@ export default function NeutrinoPhysicsPage() {
       <p>
         <strong>IceCube</strong>: cubic-kilometer detector at South Pole. Cherenkov light from ν interactions.
         TeV-PeV astrophysical neutrinos detected (2013): diffuse flux consistent with <InlineMath latex="E^{-2.5}" /> spectrum.
-        First sources: Seyfert galaxy NGC 1068 (2022), blazar TXS 0506+056.
+        First sources: Seyfert galaxy NGC 1068 (2022), blazar TXS 0506+056.{' '}
         <strong>DUNE</strong>: long-baseline experiment (Fermilab to Homestake, 1300 km).
         Goals: CP violation in neutrino sector (<InlineMath latex="\delta_{CP}" />), mass ordering, proton decay.
       </p>

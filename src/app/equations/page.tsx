@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { equations, SECTION_ORDER, type PhysicsEquation } from '@/lib/equations';
+import { ink } from '@/lib/tracks';
 import { InlineMath } from '@/components/textbook/Equation';
 
 const SECTION_LABELS: Record<string, string> = {
@@ -58,13 +59,13 @@ export default function EquationsPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       {/* Header */}
       <div className="page-header" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.3rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)', marginBottom: '0.3rem' }}>
           Reference
         </div>
-        <h1 style={{ margin: '0 0 0.4rem', fontSize: '1.7rem', fontWeight: 700, color: 'var(--text-heading)', fontFamily: 'Georgia, serif' }}>
+        <h1 style={{ margin: '0 0 0.4rem', fontSize: '1.7rem', fontWeight: 700, color: 'var(--text-heading)', fontFamily: 'var(--serif)' }}>
           Equation Sheet
         </h1>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--muted)', fontFamily: 'system-ui, sans-serif' }}>
+        <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--muted)', fontFamily: 'var(--sans)' }}>
           Key equations from every chapter — searchable and grouped by subject.
         </p>
 
@@ -76,8 +77,8 @@ export default function EquationsPage() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             style={{
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '0.85rem',
+              fontFamily: 'var(--sans)',
+              fontSize: '0.95rem',
               padding: '0.45rem 0.8rem',
               borderRadius: '6px',
               border: '1px solid var(--border2)',
@@ -106,19 +107,17 @@ export default function EquationsPage() {
       {/* Equation list */}
       <div className="page-body">
         {grouped.length === 0 && (
-          <p style={{ fontFamily: 'Georgia, serif', color: 'var(--muted)', fontStyle: 'italic', marginTop: '2rem' }}>
+          <p style={{ fontFamily: 'var(--serif)', color: 'var(--muted)', fontStyle: 'italic', marginTop: '2rem' }}>
             No equations match your search.
           </p>
         )}
         {grouped.map(({ id, eqs }) => (
           <section key={id} style={{ marginBottom: '2.5rem' }}>
             <h2 style={{
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '0.68rem',
+              fontFamily: 'var(--sans)',
+              fontSize: '0.84rem',
               fontWeight: 800,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: SECTION_COLORS[id],
+              color: ink(SECTION_COLORS[id]),
               marginBottom: '0.75rem',
               paddingBottom: '0.4rem',
               borderBottom: `1px solid ${SECTION_COLORS[id]}33`,
@@ -146,7 +145,7 @@ function EquationCard({ eq }: { eq: PhysicsEquation }) {
       flexDirection: 'column',
       gap: '0.5rem',
     }}>
-      <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-heading)' }}>
+      <div style={{ fontFamily: 'var(--sans)', fontSize: '0.87rem', fontWeight: 600, color: 'var(--text-heading)' }}>
         {eq.name}
       </div>
       <div style={{
@@ -158,7 +157,7 @@ function EquationCard({ eq }: { eq: PhysicsEquation }) {
       }}>
         <InlineMath latex={eq.latex} />
       </div>
-      <div style={{ fontFamily: 'Georgia, serif', fontSize: '0.79rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+      <div style={{ fontFamily: 'var(--serif)', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.6 }}>
         <Description text={eq.descriptionTex ?? eq.description} />
       </div>
     </div>
@@ -184,9 +183,9 @@ function SectionChip({ id, label, active, color, onClick }: { id: string; label:
         borderRadius: '20px',
         border: `1px solid ${active ? color : 'var(--border)'}`,
         background: active ? `${color}22` : 'transparent',
-        color: active ? color : 'var(--muted)',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '0.72rem',
+        color: active ? ink(color) : 'var(--muted)',
+        fontFamily: 'var(--sans)',
+        fontSize: '0.84rem',
         fontWeight: active ? 700 : 400,
         cursor: 'pointer',
         transition: 'all 0.12s',

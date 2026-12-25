@@ -6,7 +6,7 @@ import {
 export default function PhasesPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Upper Division</div>
+      <div className="chapter-label">Thermodynamics · Upper Division</div>
       <h1>Phase Transitions</h1>
       <p className="subtitle">
         Phase transitions — melting, boiling, ferromagnetism, superconductivity — are collective
@@ -30,7 +30,7 @@ export default function PhasesPage() {
         A <strong>phase diagram</strong> maps the equilibrium phase of a substance in the (T, P)
         plane. The boundaries between phases are <strong>coexistence curves</strong> where two
         phases can exist simultaneously. Three curves meet at the <strong>triple point</strong>
-        — the unique (T, P) where all three phases coexist. The liquid–gas curve ends at the
+        — the unique (T, P) where all three phases coexist. The liquid–gas curve ends at the{' '}
         <strong>critical point</strong> (<InlineMath latex="T_c, P_c" />) beyond which liquid and gas become indistinguishable.
       </p>
 
@@ -47,20 +47,20 @@ export default function PhasesPage() {
       <h2>P.2 The Clausius–Clapeyron Equation</h2>
 
       <p>
-        Along a coexistence curve, two phases α and β have equal Gibbs free energy:
+        Along a coexistence curve, two phases α and β have equal Gibbs free energy:{' '}
         <InlineMath latex="G_\alpha(T, P) = G_\beta(T, P)" />. Differentiating this equality with respect to T along the curve:
       </p>
 
       <EqNumbered number="P.1" latex="\frac{dP}{dT}=\frac{L}{T\Delta V} \qquad \text{(Clausius-Clapeyron)}" />
 
       <p>
-        Here L is the <strong>latent heat</strong> (heat absorbed per mole at the transition) and
+        Here L is the <strong>latent heat</strong> (heat absorbed per mole at the transition) and{' '}
         <InlineMath latex="\Delta V = V_\beta - V_\alpha" /> is the molar volume change. This equation determines the slope of every
         coexistence curve:
       </p>
 
       <p>
-        <strong>Liquid–gas:</strong> ΔV ≈ RT/P (ideal gas), so dP/dT = LP/(RT²), giving
+        <strong>Liquid–gas:</strong> ΔV ≈ RT/P (ideal gas), so dP/dT = LP/(RT²), giving{' '}
         <InlineMath latex="P = P_0\, e^{-L/RT}" /> — the vapor pressure increases exponentially with temperature.
       </p>
 
@@ -101,7 +101,7 @@ export default function PhasesPage() {
       </Definition>
 
       <p>
-        At a second-order transition, the system develops an <strong>order parameter</strong>
+        At a second-order transition, the system develops an <strong>order parameter</strong>{' '}
         that grows continuously from zero. For a ferromagnet, this is the spontaneous
         magnetization M; for a superconductor, the amplitude of the Cooper pair wavefunction.
       </p>
@@ -117,7 +117,7 @@ export default function PhasesPage() {
 
       <p>
         where <InlineMath latex="a(T) = a_0 (T - T_c)" /> changes sign at the critical temperature <InlineMath latex="T_c" />. For <InlineMath latex="T > T_c" />,
-        the minimum is at φ = 0 (disordered phase). For <InlineMath latex="T < T_c" />, two minima appear at
+        the minimum is at φ = 0 (disordered phase). For <InlineMath latex="T < T_c" />, two minima appear at{' '}
         <InlineMath latex="\phi = \pm\sqrt{-a/2b}" /> — spontaneous symmetry breaking.
       </p>
 

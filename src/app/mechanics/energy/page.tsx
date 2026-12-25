@@ -35,7 +35,7 @@ export default function EnergyPage() {
       <p>
         For a variable force, work is the integral of force over displacement. This leads directly to
         one of the most important results in mechanics. Historically, this way of thinking took shape through
-        engines, mills, heat, and careful measurements like
+        engines, mills, heat, and careful measurements like{' '}
         <HistoryNote
           trigger="Joule's paddle-wheel experiments"
           year="1840s"

@@ -6,7 +6,7 @@ import {
 export default function GeneralRelativityPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>General Relativity</h1>
       <p className="subtitle">
         Einstein&apos;s general theory of relativity identifies gravity with the curvature of

@@ -6,7 +6,7 @@ import {
 export default function ManyBodyPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Many-Body Quantum Physics</h1>
       <p className="subtitle">
         Interacting quantum systems of many particles exhibit emergent phenomena —
@@ -33,7 +33,7 @@ export default function ManyBodyPage() {
       </p>
 
       <p>
-        <strong>Bosons</strong>: <InlineMath latex="[b_k, b^\dagger_{k'}] = \delta_{kk'}" />, <InlineMath latex="[b_k, b_{k'}] = 0" />.
+        <strong>Bosons</strong>: <InlineMath latex="[b_k, b^\dagger_{k'}] = \delta_{kk'}" />, <InlineMath latex="[b_k, b_{k'}] = 0" />.{' '}
         <strong>Fermions</strong>: <InlineMath latex="\{c_k, c^\dagger_{k'}\} = \delta_{kk'}" />, <InlineMath latex="\{c_k, c_{k'}\} = 0" /> (anticommutators).
         The Pauli exclusion principle is automatic: <InlineMath latex="(c^\dagger_k)^2 = 0" /> (can&apos;t create two fermions in same state).
       </p>
@@ -85,7 +85,7 @@ export default function ManyBodyPage() {
       <p>
         The <strong>self-energy</strong> Σ(k, ω) encodes all interaction effects.
         The spectral function <InlineMath latex="A(k, \omega) = -\frac{1}{\pi}\,\text{Im}\, G(k, \omega + i\eta)" /> gives the probability of
-        creating an excitation with momentum k and energy ω. For a Fermi liquid:
+        creating an excitation with momentum k and energy ω. For a Fermi liquid:{' '}
         <InlineMath latex="A(k, \omega) = Z_k\, \delta(\omega - \varepsilon_k^*)" /> + incoherent background, where <InlineMath latex="Z_k" /> is the quasiparticle weight.
       </p>
 
@@ -143,7 +143,7 @@ export default function ManyBodyPage() {
 
       <p>
         <strong>Fractional quantum Hall effect</strong> (FQHE): at ν = 1/3 (and other fractions),
-        the ground state is the Laughlin wavefunction <InlineMath latex="\Psi = \prod_{i<j} (z_i - z_j)^m e^{-\sum_k |z_k|^2/4\ell^2}" />
+        the ground state is the Laughlin wavefunction <InlineMath latex="\Psi = \prod_{i<j} (z_i - z_j)^m e^{-\sum_k |z_k|^2/4\ell^2}" />{' '}
         (m = 3 for ν=1/3). Excitations carry fractional charge e/3 and obey fractional statistics
         (anyons). Topological order — no local order parameter.
       </p>

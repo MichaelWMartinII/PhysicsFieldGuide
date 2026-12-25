@@ -6,7 +6,7 @@ import {
 export default function PerturbationPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Perturbation Theory</h1>
       <p className="subtitle">
         Most quantum systems cannot be solved exactly. Perturbation theory gives corrections

@@ -6,7 +6,7 @@ import {
 export default function MaxwellPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Upper Division</div>
+      <div className="chapter-label">Electromagnetism · Upper Division</div>
       <h1>Maxwell&apos;s Equations</h1>
       <p className="subtitle">
         Four equations. Every electromagnetic phenomenon ever observed — radio waves, light,
@@ -45,7 +45,7 @@ export default function MaxwellPage() {
       </HistoryNote>
 
       <Theorem number="M.1" title="Maxwell's Equations (Integral Form, in vacuum)">
-        <div style={{ fontFamily: 'Georgia, serif', fontSize: '0.95rem', lineHeight: 2 }}>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: '0.95rem', lineHeight: 2 }}>
           <div><strong>I. Gauss&apos;s law:</strong> &nbsp; <InlineMath latex="\oint \mathbf{E}\cdot d\mathbf{A} = Q_{\text{enc}}/\varepsilon_0" /> &nbsp;&nbsp; (electric field from charges)</div>
           <div><strong>II. Gauss&apos;s law for magnetism:</strong> &nbsp; <InlineMath latex="\oint \mathbf{B}\cdot d\mathbf{A} = 0" /> &nbsp;&nbsp; (no magnetic monopoles)</div>
           <div><strong>III. Faraday&apos;s law:</strong> &nbsp; <InlineMath latex="\oint \mathbf{E}\cdot d\mathbf{l} = -\dfrac{d\Phi_B}{dt}" /> &nbsp;&nbsp; (changing B creates E)</div>

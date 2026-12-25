@@ -6,7 +6,7 @@ import {
 export default function LasersPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#eab308' }}>Optics · Upper Division</div>
+      <div className="chapter-label">Optics · Upper Division</div>
       <h1>Lasers and Coherent Light</h1>
       <p className="subtitle">
         The laser — Light Amplification by Stimulated Emission of Radiation — is the quintessential

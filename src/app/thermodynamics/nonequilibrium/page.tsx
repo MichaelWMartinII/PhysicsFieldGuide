@@ -6,7 +6,7 @@ import {
 export default function NonequilibriumPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Advanced Topics</div>
+      <div className="chapter-label">Thermodynamics · Advanced Topics</div>
       <h1>Nonequilibrium Statistical Mechanics</h1>
       <p className="subtitle">
         Most of nature operates far from equilibrium — living cells, driven chemical systems,
@@ -43,7 +43,7 @@ export default function NonequilibriumPage() {
       <EqNumbered number="NE.2" latex="\left(\frac{\partial f}{\partial t}\right)_{\text{coll}} = \int d^3v_1\, d\Omega\, \sigma(\Omega)\, |\mathbf{v} - \mathbf{v}_1| \left[f(\mathbf{v}')f(\mathbf{v}_1') - f(\mathbf{v})f(\mathbf{v}_1)\right]" />
 
       <p>
-        where v&apos; and v₁&apos; are post-collision velocities. The Boltzmann equation assumes
+        where v&apos; and v₁&apos; are post-collision velocities. The Boltzmann equation assumes{' '}
         <strong>molecular chaos</strong> (Stosszahlansatz): pre-collision velocities are
         uncorrelated.
       </p>
@@ -71,7 +71,7 @@ export default function NonequilibriumPage() {
 
       <p>
         where γ is the friction coefficient. The first term is drift (down the potential gradient);
-        the second is diffusion (<InlineMath latex="D = k_B T/(m\gamma)" /> — Einstein relation). Steady-state solution:
+        the second is diffusion (<InlineMath latex="D = k_B T/(m\gamma)" /> — Einstein relation). Steady-state solution:{' '}
         <InlineMath latex="P_{\text{eq}}(x) \propto e^{-V(x)/(k_B T)}" /> (Boltzmann distribution).
       </p>
 
@@ -135,8 +135,8 @@ export default function NonequilibriumPage() {
       </p>
 
       <p>
-        <strong>Trajectory entropy</strong>: <InlineMath latex="s(t) = -k_B \ln P(x(t), t)" />.
-        <strong>Medium entropy</strong>: <InlineMath latex="\delta s_{\text{med}} = -\delta Q/T" /> (heat exchanged with bath).
+        <strong>Trajectory entropy</strong>: <InlineMath latex="s(t) = -k_B \ln P(x(t), t)" />.{' '}
+        <strong>Medium entropy</strong>: <InlineMath latex="\delta s_{\text{med}} = -\delta Q/T" /> (heat exchanged with bath).{' '}
         <strong>Total entropy production</strong>: <InlineMath latex="\Delta s_{\text{tot}} = \Delta s + \Delta s_{\text{med}} \ge 0" /> (along any trajectory).
       </p>
 

@@ -6,7 +6,7 @@ import {
 export default function TopologicalPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Topological Phases of Matter</h1>
       <p className="subtitle">
         Topology — the mathematics of shapes and connectivity — enters condensed matter physics
@@ -43,7 +43,7 @@ export default function TopologicalPage() {
 
       <p>
         The integrand <InlineMath latex="\mathbf{A}_k = i\langle u_k|\nabla_k|u_k\rangle" /> is the <strong>Berry connection</strong> (analogous
-        to the vector potential A in electromagnetism). The associated curvature is the
+        to the vector potential A in electromagnetism). The associated curvature is the{' '}
         <strong>Berry curvature</strong>: <InlineMath latex="\boldsymbol{\Omega}_k = \nabla_k \times \mathbf{A}_k" /> (analogous to the magnetic field B).
       </p>
 

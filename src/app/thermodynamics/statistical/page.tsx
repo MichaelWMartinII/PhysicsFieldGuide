@@ -6,7 +6,7 @@ import {
 export default function StatisticalPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Upper Division</div>
+      <div className="chapter-label">Thermodynamics · Upper Division</div>
       <h1>Statistical Mechanics</h1>
       <p className="subtitle">
         Statistical mechanics derives thermodynamics from first principles by counting
@@ -72,7 +72,7 @@ export default function StatisticalPage() {
 
       <p>
         Consider a small system in contact with a large thermal reservoir at temperature T.
-        The probability that the system occupies a microstate with energy E is the
+        The probability that the system occupies a microstate with energy E is the{' '}
         <strong>Boltzmann distribution</strong>:
       </p>
 

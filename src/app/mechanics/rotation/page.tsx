@@ -26,8 +26,8 @@ export default function RotationPage() {
 
       <p>
         When a rigid body rotates, every point traces a circular arc. Rather than tracking individual points, we
-        describe the entire body with three scalar quantities: <strong>angular position</strong> θ (radians),
-        <strong> angular velocity</strong> ω = dθ/dt (rad/s), and <strong>angular acceleration</strong> α = dω/dt (rad/s²).
+        describe the entire body with three scalar quantities: <strong>angular position</strong> θ (radians),{' '}
+        <strong> angular velocity</strong> ω = dθ/dt (rad/s), and <strong>angular acceleration</strong> α = dω/dt (rad/s²).{' '}
         <HistoryNote
           trigger="Euler"
           year="1750s"
@@ -119,7 +119,7 @@ export default function RotationPage() {
       <h2>6.4 Angular Momentum and Conservation</h2>
 
       <p>
-        Just as linear momentum p = mv is conserved when no external force acts, <strong>angular momentum</strong>
+        Just as linear momentum p = mv is conserved when no external force acts, <strong>angular momentum</strong>{' '}
         L = Iω is conserved when no external torque acts. This is one of the most powerful conservation laws
         in physics — it governs everything from spinning tops to collapsing stars.
       </p>

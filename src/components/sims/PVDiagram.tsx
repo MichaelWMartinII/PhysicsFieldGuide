@@ -57,7 +57,7 @@ export default function PVDiagram() {
       ctx.beginPath(); ctx.moveTo(PAD.l, PAD.t + CH); ctx.lineTo(PAD.l + CW, PAD.t + CH); ctx.stroke();
 
       // Axis labels
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '11px system-ui, sans-serif';
+      ctx.fillStyle = '#9a958c'; ctx.font = '11px system-ui, sans-serif';
       ctx.textAlign = 'center'; ctx.fillText('Volume V', PAD.l + CW / 2, H - 8);
       ctx.save(); ctx.translate(14, PAD.t + CH / 2); ctx.rotate(-Math.PI / 2);
       ctx.fillText('Pressure P', 0, 0); ctx.restore();
@@ -117,8 +117,8 @@ export default function PVDiagram() {
       corners.forEach(({ V, P, label }) => {
         const [x, y] = toCanvas(V, P, Vmin, Vmax, Pmin, Pmax);
         ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = '#6b6660'; ctx.fill();
-        ctx.fillStyle = '#6b6660'; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#9a958c'; ctx.fill();
+        ctx.fillStyle = '#9a958c'; ctx.font = '11px system-ui'; ctx.textAlign = 'left';
         ctx.fillText(label, x + 5, y - 5);
       });
 
@@ -126,7 +126,7 @@ export default function PVDiagram() {
       const eff = ((Th - Tc) / Th * 100).toFixed(1);
       ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#5b7fa8';
       ctx.fillText(`η = 1 − Tc/Th = ${eff}%`, PAD.l + 8, PAD.t + 16);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`Th = ${Th} K  Tc = ${Tc} K`, PAD.l + 8, PAD.t + 30);
 
       // Segment labels at midpoints
@@ -160,7 +160,7 @@ export default function PVDiagram() {
           { label: 'Hot reservoir Th', value: Th, min: 400, max: 1200, step: 50, display: `${Th} K`, set: setTh },
           { label: 'Cold reservoir Tc', value: Tc, min: 100, max: 500, step: 50, display: `${Tc} K`, set: setTc },
         ].map(({ label, value, min, max, step, display, set }) => (
-          <div key={label} className="col-span-1 rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+          <div key={label} className="col-span-1 rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
@@ -168,12 +168,12 @@ export default function PVDiagram() {
           </div>
         ))}
         <div className="rounded border p-3 flex items-center justify-center" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
-          <button onClick={() => setRunning(r => !r)} style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.82rem', padding: '0.3rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 4, color: 'var(--text)', cursor: 'pointer' }}>
+          <button onClick={() => setRunning(r => !r)} style={{ fontFamily: 'var(--sans)', fontSize: '0.82rem', padding: '0.3rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 4, color: 'var(--text)', cursor: 'pointer' }}>
             {running ? '⏸ Pause' : '▶ Play'}
           </button>
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Shaded area = net work output per cycle · Efficiency increases as Th rises or Tc falls
       </div>
     </div>

@@ -8,7 +8,7 @@ import {
 export default function InductionPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Chapter 18</div>
+      <div className="chapter-label">Electromagnetism · Chapter 18</div>
       <h1>Electromagnetic Induction</h1>
       <p className="subtitle">
         A changing magnetic flux generates an electric field. This single principle — Faraday&apos;s
@@ -40,7 +40,7 @@ export default function InductionPage() {
       </HistoryNote>
 
       <p>
-        Before stating Faraday&apos;s law, we need the concept of <strong>magnetic flux</strong>
+        Before stating Faraday&apos;s law, we need the concept of <strong>magnetic flux</strong>{' '}
         through a surface. Flux is the total amount of magnetic field threading through an area,
         accounting for the angle between <InlineMath latex="\mathbf{B}" /> and the surface:
       </p>
@@ -49,7 +49,7 @@ export default function InductionPage() {
 
       <p>
         The SI unit of magnetic flux is the <strong>weber</strong> (<InlineMath latex="\mathrm{Wb} = \mathrm{T\,m^2}" />). Flux is maximum
-        when <InlineMath latex="\mathbf{B}" /> is perpendicular to the surface (<InlineMath latex="\theta = 0^\circ" />, area faces the field) and zero when <InlineMath latex="\mathbf{B}" />
+        when <InlineMath latex="\mathbf{B}" /> is perpendicular to the surface (<InlineMath latex="\theta = 0^\circ" />, area faces the field) and zero when <InlineMath latex="\mathbf{B}" />{' '}
         is parallel to the surface (<InlineMath latex="\theta = 90^\circ" />, field skims the area).
       </p>
 
@@ -96,7 +96,7 @@ export default function InductionPage() {
 
       <p>
         This is the operating principle of the electric generator: a coil of wire rotates in
-        a magnetic field, its area projected onto the field direction varies as <InlineMath latex="\cos(\omega t)" />, so
+        a magnetic field, its area projected onto the field direction varies as <InlineMath latex="\cos(\omega t)" />, so{' '}
         <InlineMath latex="\Phi_B = NBA\cos(\omega t)" />, and <InlineMath latex="\varepsilon = NBA\omega\sin(\omega t)" />. The output is sinusoidal alternating current
         (AC) — which is why the power grid runs on AC.
       </p>

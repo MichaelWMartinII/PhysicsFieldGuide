@@ -6,7 +6,7 @@ import {
 export default function NonlinearOpticsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#eab308' }}>Optics · Advanced Topics</div>
+      <div className="chapter-label">Optics · Advanced Topics</div>
       <h1>Nonlinear Optics</h1>
       <p className="subtitle">
         When light is intense enough, the optical response of a medium becomes nonlinear —
@@ -57,13 +57,13 @@ export default function NonlinearOpticsPage() {
       <p>
         <strong>Phase matching</strong>: efficient SHG requires the fundamental and second-harmonic
         waves to stay in phase. Phase mismatch: <InlineMath latex="\Delta k = k_{2\omega} - 2k_\omega = 2\omega(n_{2\omega} - n_\omega)/c" />.
-        Without phase matching: <InlineMath latex="I_{2\omega} \propto L^2\,\mathrm{sinc}^2(\Delta k L/2)" /> — oscillates, maximum at <InlineMath latex="L = \pi/\Delta k" />
+        Without phase matching: <InlineMath latex="I_{2\omega} \propto L^2\,\mathrm{sinc}^2(\Delta k L/2)" /> — oscillates, maximum at <InlineMath latex="L = \pi/\Delta k" />{' '}
         (coherence length <InlineMath latex="L_c" /> ~ 10 μm in typical crystals).
       </p>
 
       <p>
         <strong>Birefringent phase matching</strong>: use the ordinary and extraordinary rays
-        of a birefringent crystal. Type I: <InlineMath latex="n_e(2\omega) = n_o(\omega)" /> by choosing the crystal angle.
+        of a birefringent crystal. Type I: <InlineMath latex="n_e(2\omega) = n_o(\omega)" /> by choosing the crystal angle.{' '}
         <strong>Quasi-phase-matching</strong> (QPM): periodically poled crystal (PPLN: Periodically
         Poled Lithium Niobate) with period <InlineMath latex="\Lambda = 2L_c" /> reverses χ⁽²⁾ every coherence length.
         Allows phase matching at any wavelength by choosing Λ. Conversion efficiencies &gt; 50%.
@@ -120,7 +120,7 @@ export default function NonlinearOpticsPage() {
       <EqNumbered number="NL.4" latex="\frac{\partial A}{\partial z} + \frac{i\beta_2}{2}\frac{\partial^2 A}{\partial t^2} - i\gamma|A|^2 A = 0 \qquad \text{(nonlinear Schrödinger equation, fiber)}" />
 
       <p>
-        The NLS equation is exactly solvable (inverse scattering). Soliton solution:
+        The NLS equation is exactly solvable (inverse scattering). Soliton solution:{' '}
         <InlineMath latex="A(z,t) = \sqrt{P_0}\,\operatorname{sech}(t/T_0)\,e^{i\gamma P_0 z/2}" />. Modern submarine fiber-optic cables use
         soliton-like pulses and dispersion-managed transmission for Tbit/s data rates.
       </p>

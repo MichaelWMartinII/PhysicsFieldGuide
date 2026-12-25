@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import 'katex/dist/katex.min.css';
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 import './globals.css';
 import CurriculumNav from '@/components/CurriculumNav';
 import AISidebar from '@/components/AISidebar';
+import ChapterFrame from '@/components/ChapterFrame';
+import { themeScript } from '@/lib/theme';
 import SearchShortcut from '@/components/SearchShortcut';
 import { ChapterFieldNote, ChapterNavigation } from '@/components/textbook';
 
@@ -18,11 +23,12 @@ export const viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="h-full flex overflow-hidden" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <CurriculumNav />
         <main className="flex-1 overflow-y-auto min-w-0">
-          {children}
+          <ChapterFrame>{children}</ChapterFrame>
           <ChapterFieldNote />
           <ChapterNavigation />
         </main>

@@ -43,7 +43,7 @@ export default function KinematicsPage() {
       <p>
         Kinematics is the branch of mechanics that describes motion in terms of position, velocity, and acceleration
         — without reference to the forces that cause that motion. Before Newton can tell us <em>why</em> something
-        accelerates, kinematics gives us the language to describe <em>how</em> it moves. That separation is why
+        accelerates, kinematics gives us the language to describe <em>how</em> it moves. That separation is why{' '}
         <HistoryNote
           trigger="Galileo's inclined planes"
           year="1638"

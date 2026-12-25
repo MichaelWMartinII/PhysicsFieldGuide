@@ -1,5 +1,6 @@
 'use client';
 
+import { ink } from '@/lib/tracks';
 import { useState } from 'react';
 import Link from 'next/link';
 import { constants, CATEGORY_LABELS, CATEGORY_COLORS, type ConstantCategory } from '@/lib/constants';
@@ -28,13 +29,13 @@ export default function ConstantsPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       {/* Header */}
       <div className="page-header" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.3rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)', marginBottom: '0.3rem' }}>
           Reference
         </div>
-        <h1 style={{ margin: '0 0 0.4rem', fontSize: '1.7rem', fontWeight: 700, color: 'var(--text-heading)', fontFamily: 'Georgia, serif' }}>
+        <h1 style={{ margin: '0 0 0.4rem', fontSize: '1.7rem', fontWeight: 700, color: 'var(--text-heading)', fontFamily: 'var(--serif)' }}>
           Physical Constants
         </h1>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--muted)', fontFamily: 'system-ui, sans-serif', maxWidth: '56ch', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--muted)', fontFamily: 'var(--sans)', maxWidth: '56ch', lineHeight: 1.5 }}>
           CODATA 2018 recommended values. Constants marked <em>exact</em> were fixed by the 2019 SI redefinition.
         </p>
 
@@ -72,13 +73,12 @@ function FilterButton({ label, active, color, onClick }: { label: string; active
         borderRadius: '20px',
         border: `1px solid ${active ? color : 'var(--border)'}`,
         background: active ? `${color}22` : 'transparent',
-        color: active ? color : 'var(--muted)',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '0.74rem',
+        color: active ? ink(color) : 'var(--muted)',
+        fontFamily: 'var(--sans)',
+        fontSize: '0.84rem',
         fontWeight: active ? 700 : 400,
         cursor: 'pointer',
         transition: 'all 0.12s',
-        letterSpacing: '0.02em',
       }}
     >
       {label}
@@ -92,7 +92,6 @@ function ConstantCard({ constant: c }: { constant: (typeof constants)[0] }) {
     <div style={{
       background: 'var(--surface)',
       border: '1px solid var(--border)',
-      borderLeft: `3px solid ${color}`,
       borderRadius: '0 8px 8px 0',
       padding: '1.1rem 1.15rem 1.25rem',
       display: 'flex',
@@ -100,37 +99,37 @@ function ConstantCard({ constant: c }: { constant: (typeof constants)[0] }) {
       gap: '0',
     }}>
       {/* Category label */}
-      <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase', color, marginBottom: '0.6rem' }}>
+      <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: ink(color), marginBottom: '0.6rem' }}>
         {CATEGORY_LABELS[c.category]}
       </div>
 
       {/* Symbol + name */}
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem', marginBottom: '0.2rem' }}>
-        <span style={{ fontFamily: 'Georgia, serif', fontSize: '1.9rem', fontWeight: 700, color, lineHeight: 1 }}>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: '1.9rem', fontWeight: 700, color: ink(color), lineHeight: 1 }}>
           <InlineMath latex={SYMBOL_LATEX[c.symbol] ?? plainTextToLatex(c.symbol)} />
         </span>
-        <span style={{ fontFamily: 'Georgia, serif', fontSize: '0.95rem', color: 'var(--text-heading)', lineHeight: 1.3 }}>
+        <span style={{ fontFamily: 'var(--serif)', fontSize: '1.06rem', color: 'var(--text-heading)', lineHeight: 1.3 }}>
           {c.name}
         </span>
       </div>
 
       {/* Value */}
-      <div style={{ fontFamily: 'monospace', fontSize: '0.88rem', color: 'var(--text-strong)', marginBottom: '0.08rem', letterSpacing: '0.01em' }}>
+      <div style={{ fontFamily: 'monospace', fontSize: '0.99rem', color: 'var(--text-strong)', marginBottom: '0.08rem', letterSpacing: '0.01em' }}>
         {c.value}
         {c.units !== 'dimensionless' && (
-          <span style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', color: 'var(--muted)', marginLeft: '0.35rem' }}>
+          <span style={{ fontFamily: 'var(--sans)', fontSize: '0.87rem', color: 'var(--muted)', marginLeft: '0.35rem' }}>
             {c.units}
           </span>
         )}
       </div>
 
       {/* Uncertainty */}
-      <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.7rem', color: 'var(--muted)', marginBottom: '0.9rem' }}>
+      <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', color: 'var(--muted)', marginBottom: '0.9rem' }}>
         uncertainty: {c.uncertainty}
       </div>
 
       {/* Story */}
-      <p style={{ fontFamily: 'Georgia, serif', fontSize: '0.84rem', color: 'var(--text)', lineHeight: 1.7, margin: 0, marginBottom: c.related && c.related.length > 0 ? '0.9rem' : 0 }}>
+      <p style={{ fontFamily: 'var(--serif)', fontSize: '0.94rem', color: 'var(--text)', lineHeight: 1.7, margin: 0, marginBottom: c.related && c.related.length > 0 ? '0.9rem' : 0 }}>
         {c.story}
       </p>
 
@@ -142,9 +141,9 @@ function ConstantCard({ constant: c }: { constant: (typeof constants)[0] }) {
               key={href}
               href={href}
               style={{
-                fontFamily: 'system-ui, sans-serif',
-                fontSize: '0.68rem',
-                color,
+                fontFamily: 'var(--sans)',
+                fontSize: '0.84rem',
+                color: ink(color),
                 textDecoration: 'none',
                 border: `1px solid ${color}44`,
                 borderRadius: '4px',

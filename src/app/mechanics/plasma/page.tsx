@@ -7,7 +7,7 @@ import {
 export default function PlasmaPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Advanced Topics</div>
+      <div className="chapter-label">Classical Mechanics · Advanced Topics</div>
       <h1>Plasma Physics</h1>
       <p className="subtitle">
         Plasma — the fourth state of matter — is an ionized gas of electrons and ions.
@@ -30,7 +30,7 @@ export default function PlasmaPage() {
       <Definition number="PL.1" title="Plasma Conditions">
         An ionized gas becomes a true plasma when three conditions are met:
         <span style={{ display: 'block', marginTop: '0.5rem' }}>
-          1. <strong>Collective behavior dominates:</strong> The Debye length <InlineMath latex="\lambda_D = \sqrt{\varepsilon_0 k_B T/(ne^2)}" />
+          1. <strong>Collective behavior dominates:</strong> The Debye length <InlineMath latex="\lambda_D = \sqrt{\varepsilon_0 k_B T/(ne^2)}" />{' '}
           satisfies <InlineMath latex="\lambda_D \ll L" /> (system size). Within <InlineMath latex="\lambda_D" />, electrostatic shielding occurs.
         </span>
         <span style={{ display: 'block' }}>
@@ -38,7 +38,7 @@ export default function PlasmaPage() {
           holds on scales &gt; λ_D).
         </span>
         <span style={{ display: 'block' }}>
-          3. <strong>Plasma frequency dominates collisions:</strong> ω_p τ ≫ 1, where
+          3. <strong>Plasma frequency dominates collisions:</strong> ω_p τ ≫ 1, where{' '}
           <InlineMath latex="\omega_p = \sqrt{ne^2/(\varepsilon_0 m_e)}" /> and τ is the collision time.
         </span>
       </Definition>

@@ -87,7 +87,7 @@ export default function MeasurementPage() {
       </p>
 
       <Definition number="1.1" title="The Seven SI Base Units">
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '0.5rem', fontSize: '0.9rem', fontFamily: 'system-ui, sans-serif' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '0.5rem', fontSize: '0.9rem', fontFamily: 'var(--sans)' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border2)' }}>
               <th style={{ textAlign: 'left', padding: '0.3rem 0.75rem 0.3rem 0', color: 'var(--muted)', fontWeight: 600 }}>Quantity</th>
@@ -127,7 +127,7 @@ export default function MeasurementPage() {
       </p>
 
       <Definition number="1.2" title="SI Prefixes">
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.88rem', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.3rem 0', marginTop: '0.4rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.88rem', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.3rem 0', marginTop: '0.4rem' }}>
           {[
             ['pico (p)', '10⁻¹²'], ['nano (n)', '10⁻⁹'], ['micro (μ)', '10⁻⁶'], ['milli (m)', '10⁻³'],
             ['centi (c)', '10⁻²'], ['kilo (k)', '10³'], ['mega (M)', '10⁶'], ['giga (G)', '10⁹'],

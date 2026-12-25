@@ -7,7 +7,7 @@ import {
 export default function ComputationalPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Advanced Topics</div>
+      <div className="chapter-label">Classical Mechanics · Advanced Topics</div>
       <h1>Computational Physics</h1>
       <p className="subtitle">
         Computational physics bridges theory and experiment — solving equations that cannot
@@ -70,14 +70,14 @@ export default function ComputationalPage() {
 
       <p>
         <strong>1D Heat equation</strong> ∂u/∂t = D ∂²u/∂x²:
-        Explicit FTCS: <InlineMath latex="u_{i,n+1} = u_{i,n} + r\,(u_{i-1,n} - 2u_{i,n} + u_{i+1,n})" />
+        Explicit FTCS: <InlineMath latex="u_{i,n+1} = u_{i,n} + r\,(u_{i-1,n} - 2u_{i,n} + u_{i+1,n})" />{' '}
         where r = DΔt/Δx². Stability requires r ≤ 1/2 (von Neumann analysis).
         Implicit Crank-Nicolson: r ≤ ∞ (unconditionally stable, second order in both t and x).
       </p>
 
       <p>
         <strong>Wave equation</strong> ∂²u/∂t² = c² ∂²u/∂x²:
-        FTCS explicit: <InlineMath latex="u_{i,n+1} = 2u_{i,n} - u_{i,n-1} + s^2(u_{i+1,n} - 2u_{i,n} + u_{i-1,n})" />
+        FTCS explicit: <InlineMath latex="u_{i,n+1} = 2u_{i,n} - u_{i,n-1} + s^2(u_{i+1,n} - 2u_{i,n} + u_{i-1,n})" />{' '}
         where s = cΔt/Δx (CFL number). Stability requires s ≤ 1 (Courant-Friedrichs-Lewy condition).
       </p>
 
@@ -136,7 +136,7 @@ export default function ComputationalPage() {
 
       <p>
         <strong>Thermostats</strong> control temperature by coupling to a heat bath:
-        Nosé-Hoover (NVT ensemble), Langevin dynamics (adds friction and random force).
+        Nosé-Hoover (NVT ensemble), Langevin dynamics (adds friction and random force).{' '}
         <strong>Barostats</strong> control pressure (NPT). Most biological simulations use NPT.
       </p>
 

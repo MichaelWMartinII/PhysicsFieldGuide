@@ -7,7 +7,7 @@ import {
 export default function MagnetismPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Chapter 17</div>
+      <div className="chapter-label">Electromagnetism · Chapter 17</div>
       <h1>Magnetic Fields</h1>
       <p className="subtitle">
         A moving charge creates a magnetic field, and a magnetic field exerts a force on moving
@@ -64,7 +64,7 @@ export default function MagnetismPage() {
         <span style={{ display: 'block', textAlign: 'center', marginTop: '0.5rem', fontStyle: 'italic' }}>
           <InlineMath latex="|q|vB = \frac{mv^2}{r}" /> &nbsp;&nbsp; → &nbsp;&nbsp; <InlineMath latex="r = \frac{mv}{|q|B}" />
         </span>
-        This radius <InlineMath latex="r" /> is the <strong>cyclotron radius</strong> (or Larmor radius). The period
+        This radius <InlineMath latex="r" /> is the <strong>cyclotron radius</strong> (or Larmor radius). The period{' '}
         <InlineMath latex="T = 2\pi m/(|q|B)" /> is independent of velocity — the basis of the cyclotron particle accelerator.
       </Definition>
 

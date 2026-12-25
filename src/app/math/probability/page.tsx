@@ -6,7 +6,7 @@ import {
 export default function ProbabilityPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Upper Division</div>
+      <div className="chapter-label">Mathematics · Upper Division</div>
       <h1>Probability &amp; Statistics for Physics</h1>
       <p className="subtitle">
         Physics is inherently probabilistic at the quantum level and practical level alike.
@@ -62,7 +62,7 @@ export default function ProbabilityPage() {
       <EqNumbered number="PR.1" latex="\sigma_z^2 = \left(\frac{\partial f}{\partial x}\right)^2 \sigma_x^2 + \left(\frac{\partial f}{\partial y}\right)^2 \sigma_y^2 + 2\,\frac{\partial f}{\partial x}\frac{\partial f}{\partial y}\, \sigma_{xy} \qquad \text{(error propagation)}" />
 
       <p>
-        For independent measurements (<InlineMath latex="\sigma_{xy} = 0" />): <InlineMath latex="\sigma_z^2 = \sum_i (\partial f/\partial x_i)^2 \sigma_i^2" />. For z = x·y:
+        For independent measurements (<InlineMath latex="\sigma_{xy} = 0" />): <InlineMath latex="\sigma_z^2 = \sum_i (\partial f/\partial x_i)^2 \sigma_i^2" />. For z = x·y:{' '}
         <InlineMath latex="(\sigma_z/z)^2 = (\sigma_x/x)^2 + (\sigma_y/y)^2" /> (relative errors add in quadrature).
       </p>
 
@@ -88,7 +88,7 @@ export default function ProbabilityPage() {
       <EqNumbered number="PR.2" latex="P(\theta \mid \text{data}) \propto P(\text{data} \mid \theta) \times P(\theta) \qquad \text{(Bayes' theorem)}" />
 
       <p>
-        Here P(θ) is the <strong>prior</strong> (belief before seeing data), P(data|θ) is the
+        Here P(θ) is the <strong>prior</strong> (belief before seeing data), P(data|θ) is the{' '}
         <strong>likelihood</strong> (probability of observing the data given parameter θ),
         and P(θ|data) is the <strong>posterior</strong> (updated belief). Bayesian methods
         are especially powerful when:
@@ -102,7 +102,7 @@ export default function ProbabilityPage() {
       <h2>PR.4 The χ² Distribution and Goodness of Fit</h2>
 
       <p>
-        For fitting a model with k free parameters to n data points, the
+        For fitting a model with k free parameters to n data points, the{' '}
         <strong>chi-squared statistic</strong> is:
       </p>
 

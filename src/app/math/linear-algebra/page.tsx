@@ -6,7 +6,7 @@ import {
 export default function LinearAlgebraPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Upper Division</div>
+      <div className="chapter-label">Mathematics · Upper Division</div>
       <h1>Linear Algebra for Physics</h1>
       <p className="subtitle">
         Matrices, eigenvalues, and inner product spaces are the language of quantum mechanics,
@@ -31,7 +31,7 @@ export default function LinearAlgebraPage() {
         and scalar multiplication satisfying 8 axioms (commutativity, associativity, distributivity,
         identity, inverses). Key examples in physics:
         <span style={{ display: 'block', marginTop: '0.5rem' }}>
-          <strong>ℝⁿ:</strong> column vectors, forces, positions. &nbsp;
+          <strong>ℝⁿ:</strong> column vectors, forces, positions. &nbsp;{' '}
           <strong>ℂⁿ:</strong> quantum states (spinors, finite-dimensional Hilbert spaces).
         </span>
         <span style={{ display: 'block' }}>
@@ -53,7 +53,7 @@ export default function LinearAlgebraPage() {
       <h2>LA.2 Eigenvalues and Eigenvectors</h2>
 
       <p>
-        For a linear operator A: V → V, a nonzero vector v with Av = λv is an
+        For a linear operator A: V → V, a nonzero vector v with Av = λv is an{' '}
         <strong> eigenvector</strong> with <strong>eigenvalue</strong> λ. Eigenvalues satisfy:
       </p>
 

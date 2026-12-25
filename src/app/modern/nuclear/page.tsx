@@ -6,7 +6,7 @@ import {
 export default function NuclearPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Nuclear Physics</h1>
       <p className="subtitle">
         The nucleus is a quantum system of strongly interacting protons and neutrons. Its
@@ -44,7 +44,7 @@ export default function NuclearPage() {
       <p>
         The five terms are: volume (nuclear density uniform), surface (nucleons on surface
         have fewer bonds), Coulomb (proton repulsion), asymmetry (neutron-proton balance from
-        Pauli exclusion), and pairing (even-even nuclei more stable). With <InlineMath latex="a_V \approx 15.8" />,
+        Pauli exclusion), and pairing (even-even nuclei more stable). With <InlineMath latex="a_V \approx 15.8" />,{' '}
         <InlineMath latex="a_S \approx 18.3" />, <InlineMath latex="a_C \approx 0.71" />, <InlineMath latex="a_A \approx 23.2" /> MeV, this formula reproduces B/A ≈ 8 MeV for all
         stable nuclei to within ~1%.
       </p>

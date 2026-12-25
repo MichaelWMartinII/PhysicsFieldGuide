@@ -8,7 +8,7 @@ import {
 export default function HamiltonianPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Upper Division</div>
+      <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Hamiltonian Mechanics</h1>
       <p className="subtitle">
         The Hamiltonian formulation replaces Newton&apos;s second-order equations with a symmetric
@@ -37,7 +37,7 @@ export default function HamiltonianPage() {
 
       <p>
         The <strong>Hamiltonian</strong> is obtained by a Legendre transform that eliminates q̇
-        in favor of p.
+        in favor of p.{' '}
         <HistoryNote
           trigger="Hamilton's move"
           year="1834-1835"

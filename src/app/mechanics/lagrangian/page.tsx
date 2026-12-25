@@ -7,7 +7,7 @@ import {
 export default function LagrangianPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Upper Division</div>
+      <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Lagrangian Mechanics</h1>
       <p className="subtitle">
         Instead of forces, Lagrangian mechanics asks: what path minimizes the action?
@@ -29,7 +29,7 @@ export default function LagrangianPage() {
 
       <p>
         The power of Lagrangian mechanics lies in the freedom to choose any coordinates that
-        describe the system&apos;s configuration — not just Cartesian x, y, z. These are
+        describe the system&apos;s configuration — not just Cartesian x, y, z. These are{' '}
         <strong>generalized coordinates</strong> qᵢ: angles, arc lengths, normal mode amplitudes,
         whatever parametrizes the space of possible configurations.
       </p>
@@ -74,7 +74,7 @@ export default function LagrangianPage() {
 
       <p>
         This is one equation per degree of freedom. Remarkably, it automatically handles
-        constraints — there is no need to compute constraint forces. The equation is also
+        constraints — there is no need to compute constraint forces. The equation is also{' '}
         <strong>covariant</strong>: it takes the same form in any coordinate system.
       </p>
 

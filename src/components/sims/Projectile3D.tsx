@@ -258,7 +258,7 @@ export default function Projectile3D() {
         <button
           onClick={() => { setRunning(false); runningRef.current = false; resetBall(); }}
           className="px-4 py-2 rounded-lg text-sm"
-          style={{ background: 'none', color: '#64748b', border: '1px solid var(--border)' }}
+          style={{ background: 'none', color: 'var(--muted)', border: '1px solid var(--border)' }}
         >
           Reset
         </button>

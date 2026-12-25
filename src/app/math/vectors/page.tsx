@@ -6,7 +6,7 @@ import {
 export default function VectorsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics for Physics · Chapter 24</div>
+      <div className="chapter-label">Mathematics for Physics · Chapter 24</div>
       <h1>Vectors and Scalars</h1>
       <p className="subtitle">
         Physics quantities fall into two categories: scalars, which are fully described by a
@@ -32,7 +32,7 @@ export default function VectorsPage() {
       <p>
         A <strong>vector</strong> is a quantity with both magnitude and direction: displacement,
         velocity, acceleration, force, momentum, electric field. We write vectors in bold (
-        <strong>v</strong>) or with an arrow (v⃗).
+        <strong>v</strong>) or with an arrow (v⃗).{' '}
         <HistoryNote
           trigger="Modern vector notation"
           year="1901"
@@ -146,7 +146,7 @@ export default function VectorsPage() {
 
       <WorkedExample number="24.3" title="Torque as a Cross Product">
         <p>
-          A force <strong>F</strong> = (2î + 3ĵ − k̂) N is applied at position
+          A force <strong>F</strong> = (2î + 3ĵ − k̂) N is applied at position{' '}
           <strong>r</strong> = (î − 2ĵ + 3k̂) m from the pivot. Find the torque.
         </p>
         <Step label="Cross product:">τ = r × F</Step>
@@ -160,7 +160,7 @@ export default function VectorsPage() {
 
       <p>
         In physics, a <strong>vector field</strong> assigns a vector to every point in space.
-        The electric field <strong>E</strong>(<strong>r</strong>) and magnetic field
+        The electric field <strong>E</strong>(<strong>r</strong>) and magnetic field{' '}
         <strong>B</strong>(<strong>r</strong>) are vector fields — at every point in space they
         have a direction and magnitude. Visualizing vector fields is the key to understanding
         Maxwell&apos;s equations and fluid mechanics.

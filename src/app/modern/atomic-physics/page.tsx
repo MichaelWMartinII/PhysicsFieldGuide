@@ -6,7 +6,7 @@ import {
 export default function AtomicPhysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Atomic Physics &amp; Spectroscopy</h1>
       <p className="subtitle">
         Atoms are the best-understood quantum systems. From the hydrogen spectrum to many-electron
@@ -59,7 +59,7 @@ export default function AtomicPhysicsPage() {
       <h2>AT.2 Many-Electron Atoms</h2>
 
       <p>
-        For atoms with Z electrons, the Hamiltonian includes electron-electron repulsion:
+        For atoms with Z electrons, the Hamiltonian includes electron-electron repulsion:{' '}
         <InlineMath latex="H = \sum_i \left[\frac{p_i^2}{2m} - \frac{Ze^2}{r_i}\right] + \sum_{i<j} \frac{e^2}{r_{ij}}" /> (atomic units: ℏ = m = e = 1).
       </p>
 
@@ -134,14 +134,14 @@ export default function AtomicPhysicsPage() {
       </p>
 
       <p>
-        <strong>Sub-Doppler cooling</strong> (polarization gradient, Sisyphus):
+        <strong>Sub-Doppler cooling</strong> (polarization gradient, Sisyphus):{' '}
         <InlineMath latex="T_{\text{min}} = \frac{\hbar\Gamma}{2k_B}\left(\frac{\Gamma}{4\Omega}\right)^2" /> where Ω is the Rabi frequency. Can reach
         T ~ μK for weak fields.
       </p>
 
       <p>
         <strong>Bose-Einstein condensation</strong> (BEC) of ultracold atoms: achieved
-        when the de Broglie wavelength <InlineMath latex="\lambda_{\text{dB}} = h/\sqrt{2\pi m k_B T}" /> exceeds the interparticle spacing
+        when the de Broglie wavelength <InlineMath latex="\lambda_{\text{dB}} = h/\sqrt{2\pi m k_B T}" /> exceeds the interparticle spacing{' '}
         <InlineMath latex="n^{-1/3}" />. Transition temperature <InlineMath latex="T_{\text{BEC}} \approx \frac{2\pi\hbar^2}{m k_B}\left(\frac{n}{\zeta(3/2)}\right)^{2/3}" /> ≈ 100 nK – 1 μK
         for typical alkali densities. First achieved in ⁸⁷Rb (Cornell and Wieman) and ²³Na
         (Ketterle), 1995 (Nobel 2001).

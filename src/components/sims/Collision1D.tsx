@@ -93,12 +93,12 @@ function drawScene(ctx: CanvasRenderingContext2D, s: State, before?: { p: number
   const p = s.b1.mass * s.b1.v + s.b2.mass * s.b2.v;
   const ke = 0.5 * s.b1.mass * s.b1.v ** 2 + 0.5 * s.b2.mass * s.b2.v ** 2;
 
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '11px system-ui';
   ctx.fillText(`p = ${p.toFixed(2)} kg·m/s   KE = ${ke.toFixed(2)} J`, 16, 22);
 
   if (before && s.collided) {
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = '#9a958c';
     ctx.font = '11px system-ui';
     ctx.fillText(`→ ΔKE = ${(ke - before.ke).toFixed(2)} J  (Δp = ${(p - before.p).toFixed(3)})`, 16, 38);
   }
@@ -233,7 +233,7 @@ export default function Collision1D() {
               ? <button onClick={start} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Run</button>
               : <button onClick={pause} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Pause</button>
             }
-            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: '#64748b', border: '1px solid var(--border)' }}>Reset</button>
+            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: 'var(--muted)', border: '1px solid var(--border)' }}>Reset</button>
           </div>
         </div>
 

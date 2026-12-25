@@ -6,7 +6,7 @@ import {
 export default function HighEnergyAstrophysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>High-Energy Astrophysics & Compact Objects</h1>
       <p className="subtitle">
         Neutron stars, black holes, gamma-ray bursts, and cosmic rays are laboratories
@@ -73,7 +73,7 @@ export default function HighEnergyAstrophysicsPage() {
 
       <p>
         <strong>Eddington luminosity</strong>: maximum luminosity before radiation pressure
-        exceeds gravity (for electron scattering opacity):
+        exceeds gravity (for electron scattering opacity):{' '}
         <InlineMath latex="L_{\text{Edd}} = 4\pi G M m_p c/\sigma_T = 1.26\times 10^{38}\ \text{erg/s} \times (M/M_\odot)" />. Above <InlineMath latex="L_{\text{Edd}}" />: super-Eddington
         accretion (jets, winds). ULX sources (ultra-luminous X-ray): <InlineMath latex="L > L_{\text{Edd}}" /> for M = 1 M☉ —
         either super-Eddington accretion or intermediate-mass BHs.
@@ -94,7 +94,7 @@ export default function HighEnergyAstrophysicsPage() {
 
       <p>
         <strong>Schwarzschild BH</strong>: <InlineMath latex="ds^2 = -(1 - r_s/r)c^2dt^2 + dr^2/(1 - r_s/r) + r^2 d\Omega^2" />.
-        Event horizon at <InlineMath latex="r = r_s = 2GM/c^2" />. Last stable circular orbit (ISCO): <InlineMath latex="r_{\text{ISCO}} = 3r_s = 6GM/c^2" />
+        Event horizon at <InlineMath latex="r = r_s = 2GM/c^2" />. Last stable circular orbit (ISCO): <InlineMath latex="r_{\text{ISCO}} = 3r_s = 6GM/c^2" />{' '}
         (Schwarzschild). Efficiency of accretion: <InlineMath latex="\eta = 1 - E_{\text{ISCO}}/mc^2 = 1 - \sqrt{8/9} \approx 5.7\%" />.
       </p>
 

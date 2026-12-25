@@ -39,7 +39,7 @@ export default function SpacetimeDiagram() {
       ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(OX, H); ctx.lineTo(OX, PAD_TOP); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, OY); ctx.lineTo(W, OY); ctx.stroke();
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('x', W - 18, OY + 14);
       ctx.fillText('ct', OX + 12, PAD_TOP + 10);
     }
@@ -120,14 +120,14 @@ export default function SpacetimeDiagram() {
       // Lorentz-transformed coordinates of P
       const xPrime = gamma * (evX - beta * evCT);
       const ctPrime = gamma * (evCT - beta * evX);
-      ctx.fillStyle = '#6b6660'; ctx.font = '10px system-ui';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui';
       ctx.fillText(`S: (x=${evX}, ct=${evCT})`, epx + 7, epy + 14);
       ctx.fillText(`S': (x'=${xPrime.toFixed(2)}, ct'=${ctPrime.toFixed(2)})`, epx + 7, epy + 26);
 
       // Info panel
       ctx.fillStyle = '#5b7fa8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`v = ${beta}c   γ = ${gamma.toFixed(3)}`, 12, 18);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText('S axes: gray  |  S\' time: blue  |  S\' space: red', 12, H - 10);
     }
 
@@ -140,7 +140,7 @@ export default function SpacetimeDiagram() {
   return (
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
-      <div className="mt-4" style={{ fontFamily: 'system-ui' }}>
+      <div className="mt-4" style={{ fontFamily: 'var(--sans)' }}>
         <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
             <span>Frame velocity β = v/c</span><span style={{ color: 'var(--text)' }}>{beta}c</span>
@@ -148,7 +148,7 @@ export default function SpacetimeDiagram() {
           <input type="range" min={0} max={0.95} step={0.05} value={beta} onChange={e => setBeta(+e.target.value)} />
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         As β → 1, the S&apos; axes scissor toward the light cone. The proper-time ticks on the blue axis space out — time dilation.
       </div>
     </div>

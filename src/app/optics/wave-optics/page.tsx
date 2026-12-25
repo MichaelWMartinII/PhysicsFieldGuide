@@ -7,7 +7,7 @@ import {
 export default function WaveOpticsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#eab308' }}>Optics · Chapter 20</div>
+      <div className="chapter-label">Optics · Chapter 20</div>
       <h1>Wave Optics</h1>
       <p className="subtitle">
         When the scale of optical elements approaches the wavelength of light, geometric optics
@@ -44,7 +44,7 @@ export default function WaveOpticsPage() {
       <h2>20.2 Young&apos;s Double-Slit Experiment</h2>
 
       <p>
-        In 1801,
+        In 1801,{' '}
         <HistoryNote
           trigger="Thomas Young"
           year="1801"
@@ -104,7 +104,7 @@ export default function WaveOpticsPage() {
 
       <p>
         This sinc² function gives a central maximum flanked by minima at a sin θ = mλ
-        (m = ±1, ±2, …). The central maximum has width 2λ/a — a narrower slit creates a
+        (m = ±1, ±2, …). The central maximum has width 2λ/a — a narrower slit creates a{' '}
         <em>wider</em> diffraction pattern. This reciprocal relationship between object size
         and diffraction spread is a fundamental feature of wave physics (and of Fourier transforms).
       </p>

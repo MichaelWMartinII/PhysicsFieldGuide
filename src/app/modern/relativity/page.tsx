@@ -7,7 +7,7 @@ import {
 export default function RelativityPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Chapter 21</div>
+      <div className="chapter-label">Modern Physics · Chapter 21</div>
       <h1>Special Relativity</h1>
       <p className="subtitle">
         In 1905, Einstein showed that the constancy of the speed of light — confirmed by every
@@ -28,7 +28,7 @@ export default function RelativityPage() {
 
       <p>
         Special relativity rests on two postulates, both of which are confirmed to extraordinary
-        precision by experiment.
+        precision by experiment.{' '}
         <HistoryNote
           trigger="Einstein's 1905 paper"
           year="1905"
@@ -158,7 +158,7 @@ export default function RelativityPage() {
       <EqNumbered number="21.5">u_lab = (u + v) / (1 + uv/c²)</EqNumbered>
 
       <p>
-        For u, v ≪ c, the denominator ≈ 1 and we recover the Galilean result. But if u = c:
+        For u, v ≪ c, the denominator ≈ 1 and we recover the Galilean result. But if u = c:{' '}
         <InlineMath latex="u_{\text{lab}} = (c + v)/(1 + v/c) = c(1 + v/c)/(1 + v/c) = c" />. Light always travels at c, regardless
         of the source&apos;s motion — Postulate II is built into the algebra.
       </p>

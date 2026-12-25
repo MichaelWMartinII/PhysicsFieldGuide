@@ -131,7 +131,7 @@ export default function QuantumWell() {
       }
 
       // Axis label
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('x  (0 to L)', (wellLeft + wellRight) / 2, H - 8);
       ctx.save(); ctx.translate(12, PAD.t + CH / 2); ctx.rotate(-Math.PI / 2);
       ctx.fillText('Energy', 0, 0); ctx.restore();
@@ -142,7 +142,7 @@ export default function QuantumWell() {
       ctx.fillText(showProb ? '|ψ|² probability density' : 'ψ(x) wavefunction (animated)', PAD.l, 14);
 
       // E formula
-      ctx.fillStyle = '#6b6660'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#9a958c'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
       ctx.fillText(`E_n = n²π²ℏ²/2mL²   |   E${n} = ${n*n}E₁`, W - 10, 14);
 
       animRef.current = requestAnimationFrame(draw);
@@ -153,7 +153,7 @@ export default function QuantumWell() {
   }, []);
 
   const btnStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', padding: '0.3rem 0.9rem',
+    fontFamily: 'var(--sans)', fontSize: '0.78rem', padding: '0.3rem 0.9rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4,
     color: active ? 'var(--text)' : 'var(--muted)', cursor: 'pointer',
@@ -163,7 +163,7 @@ export default function QuantumWell() {
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block' }} />
       <div className="mt-3" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', fontFamily: 'system-ui', fontSize: '0.8rem', color: 'var(--muted)' }}>
+        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', fontFamily: 'var(--sans)', fontSize: '0.8rem', color: 'var(--muted)' }}>
           <span>n =</span>
           {[1, 2, 3, 4].map(lv => (
             <button key={lv} style={btnStyle(n === lv)} onClick={() => setN(lv)}>{lv}</button>
@@ -174,7 +174,7 @@ export default function QuantumWell() {
           <button style={btnStyle(showProb)} onClick={() => setShowProb(true)}>|ψ|²</button>
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Higher n → more nodes, higher energy. |ψ|² shows where the particle is most likely to be found.
       </div>
     </div>

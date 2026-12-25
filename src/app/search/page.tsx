@@ -1,5 +1,6 @@
 'use client';
 
+import { ink } from '@/lib/tracks';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { curriculum } from '@/lib/curriculum';
@@ -95,13 +96,13 @@ export default function SearchPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
       {/* Header / search box */}
       <div className="page-header" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.5rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)', marginBottom: '0.5rem' }}>
           Search
         </div>
         <div style={{ position: 'relative', maxWidth: '560px' }}>
           <span style={{
             position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)',
-            color: 'var(--muted)', fontFamily: 'system-ui', fontSize: '1rem', pointerEvents: 'none',
+            color: 'var(--muted)', fontFamily: 'var(--sans)', fontSize: '1rem', pointerEvents: 'none',
           }}>
             ⌕
           </span>
@@ -113,7 +114,7 @@ export default function SearchPage() {
             onChange={e => setQuery(e.target.value)}
             style={{
               width: '100%',
-              fontFamily: 'system-ui, sans-serif',
+              fontFamily: 'var(--sans)',
               fontSize: '1rem',
               padding: '0.7rem 0.9rem 0.7rem 2.25rem',
               borderRadius: '8px',
@@ -129,7 +130,7 @@ export default function SearchPage() {
               onClick={() => setQuery('')}
               style={{
                 position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)',
-                background: 'none', border: 'none', cursor: 'pointer', color: 'var(--muted)', fontSize: '0.85rem',
+                background: 'none', border: 'none', cursor: 'pointer', color: 'var(--muted)', fontSize: '0.95rem',
               }}
             >
               ✕
@@ -137,7 +138,7 @@ export default function SearchPage() {
           )}
         </div>
         {query.length > 0 && query.length < 2 && (
-          <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', color: 'var(--muted)', margin: '0.5rem 0 0' }}>
+          <p style={{ fontFamily: 'var(--sans)', fontSize: '0.87rem', color: 'var(--muted)', margin: '0.5rem 0 0' }}>
             Type at least 2 characters to search.
           </p>
         )}
@@ -146,7 +147,7 @@ export default function SearchPage() {
       {/* Results */}
       <div className="page-body" style={{ flex: 1 }}>
         {query.length >= 2 && results.length === 0 && (
-          <p style={{ fontFamily: 'Georgia, serif', color: 'var(--muted)', fontStyle: 'italic', marginTop: '1rem' }}>
+          <p style={{ fontFamily: 'var(--serif)', color: 'var(--muted)', fontStyle: 'italic', marginTop: '1rem' }}>
             No results for &ldquo;{query}&rdquo;.
           </p>
         )}
@@ -154,11 +155,9 @@ export default function SearchPage() {
         {grouped.map(({ type, items }) => (
           <section key={type} style={{ marginBottom: '1.75rem' }}>
             <div style={{
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '0.64rem',
+              fontFamily: 'var(--sans)',
+              fontSize: '0.84rem',
               fontWeight: 800,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
               color: 'var(--muted)',
               marginBottom: '0.5rem',
               paddingBottom: '0.3rem',
@@ -174,7 +173,7 @@ export default function SearchPage() {
 
         {query.length < 2 && (
           <div style={{ marginTop: '1rem' }}>
-            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.82rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
+            <p style={{ fontFamily: 'var(--sans)', fontSize: '0.92rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
               Search across {INDEX.filter(e => e.type === 'chapter').length} chapters, {INDEX.filter(e => e.type === 'constant').length} physical constants, and {INDEX.filter(e => e.type === 'equation').length} equations.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -183,8 +182,8 @@ export default function SearchPage() {
                   key={term}
                   onClick={() => setQuery(term)}
                   style={{
-                    fontFamily: 'system-ui, sans-serif',
-                    fontSize: '0.78rem',
+                    fontFamily: 'var(--sans)',
+                    fontSize: '0.87rem',
                     padding: '0.3rem 0.7rem',
                     borderRadius: '20px',
                     border: '1px solid var(--border)',
@@ -244,13 +243,13 @@ function SearchResult({ item, query }: { item: SearchEntry; query: string }) {
     >
       <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: item.color, marginTop: '0.45rem', flexShrink: 0 }} />
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-heading)', marginBottom: '0.1rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.99rem', fontWeight: 600, color: 'var(--text-heading)', marginBottom: '0.1rem' }}>
           {highlight(item.title, query)}
         </div>
-        <div style={{ fontFamily: 'system-ui, sans-serif', fontSize: '0.73rem', color: item.color, marginBottom: '0.25rem' }}>
+        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', color: ink(item.color), marginBottom: '0.25rem' }}>
           {item.subtitle}
         </div>
-        <div style={{ fontFamily: 'Georgia, serif', fontSize: '0.79rem', color: 'var(--muted)', lineHeight: 1.5, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.5, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
           {highlight(item.description, query)}
         </div>
       </div>

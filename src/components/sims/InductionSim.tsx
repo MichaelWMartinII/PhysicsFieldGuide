@@ -95,7 +95,7 @@ export default function InductionSim() {
       // Galvanometer
       ctx.beginPath(); ctx.arc(coilX, coilY + 80, 14, 0, Math.PI * 2);
       ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('G', coilX, coilY + 84);
 
       // Needle
@@ -111,7 +111,7 @@ export default function InductionSim() {
       const emfDisplay = Math.abs(emf * 1000).toFixed(1);
       ctx.fillStyle = '#cdc8be';
       ctx.fillText(`ε ≈ ${emfDisplay} mV`, 15, 36);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText('Faster motion → larger EMF', 15, H - 12);
 
       animRef.current = requestAnimationFrame(draw);
@@ -129,7 +129,7 @@ export default function InductionSim() {
           { label: 'Magnet speed', value: speed, min: 0, max: 4, step: 0.5, display: `${speed}×`, set: setSpeed },
           { label: 'Number of turns N', value: turns, min: 10, max: 200, step: 10, display: `${turns}`, set: setTurns },
         ].map(({ label, value, min, max, step, display, set }) => (
-          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
@@ -137,7 +137,7 @@ export default function InductionSim() {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         The galvanometer deflects only while the flux is changing. A stationary magnet produces no EMF.
       </div>
     </div>

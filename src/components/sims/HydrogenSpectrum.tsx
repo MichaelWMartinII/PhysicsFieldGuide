@@ -76,7 +76,7 @@ export default function HydrogenSpectrum() {
       ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
       ctx.beginPath(); ctx.moveTo(levX, levY); ctx.lineTo(levX + levW, levY); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#3a3a3a'; ctx.font = '9px system-ui'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'right';
       ctx.fillText('∞  0 eV', levX - 3, levY + 3);
 
       // Draw transition arrows for this series
@@ -158,10 +158,10 @@ export default function HydrogenSpectrum() {
         const sx = specX + (nm - lambdaMin) / (lambdaMax - lambdaMin) * specW;
         ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(sx, specY - 5); ctx.lineTo(sx, specY); ctx.stroke();
-        ctx.fillStyle = '#4a4a4a'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#9a958c'; ctx.font = '8px system-ui'; ctx.textAlign = 'center';
         ctx.fillText(`${nm}`, sx, specY - 7);
       }
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('Wavelength (nm)', specX + specW / 2, specY - 18);
     }
 
@@ -172,7 +172,7 @@ export default function HydrogenSpectrum() {
   }, []);
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
+    fontFamily: 'var(--sans)', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4,
     color: active ? 'var(--text)' : 'var(--muted)', cursor: 'pointer',
@@ -190,7 +190,7 @@ export default function HydrogenSpectrum() {
             <button key={s.name} style={tabStyle(series === i)} onClick={() => { setSeries(i); setTransition(null); }}>{s.name}</button>
           ))}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', fontFamily: 'system-ui', fontSize: '0.8rem', color: 'var(--muted)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', fontFamily: 'var(--sans)', fontSize: '0.8rem', color: 'var(--muted)' }}>
           <span>highlight:</span>
           {transitions.map(ni => (
             <button key={ni} style={tabStyle(transition?.ni === ni)} onClick={() => setTransition(t => t?.ni === ni ? null : { ni, nf })}>{ni}→{nf}</button>

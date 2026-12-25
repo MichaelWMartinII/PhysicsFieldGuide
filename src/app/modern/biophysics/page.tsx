@@ -6,7 +6,7 @@ import {
 export default function BiophysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Biophysics</h1>
       <p className="subtitle">
         Physics provides the quantitative framework for understanding biological systems —
@@ -33,9 +33,9 @@ export default function BiophysicsPage() {
       </p>
 
       <p>
-        <strong>Thermal forces:</strong> kT/ℓ ≈ 4 pN for ℓ = 1 nm. Dominates at nanoscale.
-        <strong>Chemical bonds:</strong> covalent ~1 nN (GPa range), hydrogen bonds ~5–50 pN.
-        <strong>Motor forces:</strong> kinesin 5–7 pN, myosin ~3 pN (optical trap measurements).
+        <strong>Thermal forces:</strong> kT/ℓ ≈ 4 pN for ℓ = 1 nm. Dominates at nanoscale.{' '}
+        <strong>Chemical bonds:</strong> covalent ~1 nN (GPa range), hydrogen bonds ~5–50 pN.{' '}
+        <strong>Motor forces:</strong> kinesin 5–7 pN, myosin ~3 pN (optical trap measurements).{' '}
         <strong>DNA mechanics:</strong> persistence length <InlineMath latex="\ell_p = 50" /> nm (double-stranded DNA).
         The worm-like chain (WLC) model:
       </p>
@@ -43,7 +43,7 @@ export default function BiophysicsPage() {
       <EqNumbered number="BP.1" latex="F = \frac{k_B T}{\ell_p}\left[\frac{x}{L} + \frac{1}{4(1 - x/L)^2} - \frac{1}{4}\right] \qquad \text{(WLC force-extension, DNA)}" />
 
       <p>
-        where x is extension and L is contour length. At small extension: <InlineMath latex="F \approx \frac{3 k_B T\, x}{2 \ell_p L}" />
+        where x is extension and L is contour length. At small extension: <InlineMath latex="F \approx \frac{3 k_B T\, x}{2 \ell_p L}" />{' '}
         (entropic spring). At near full extension: <InlineMath latex="F \approx \frac{k_B T}{4\ell_p (1 - x/L)^2}" /> (diverges as x → L).
       </p>
 
@@ -103,7 +103,7 @@ export default function BiophysicsPage() {
       <p>
         <strong>Two-state folding:</strong> small proteins fold in a highly cooperative,
         all-or-none transition. Rate: <InlineMath latex="k_{\text{fold}} \propto e^{-\Delta G^\ddagger/k_B T}" /> (Kramers theory).
-        Chymotrypsin inhibitor 2 (CI2): folds in ~10 ms. Folded proteins marginally stable:
+        Chymotrypsin inhibitor 2 (CI2): folds in ~10 ms. Folded proteins marginally stable:{' '}
         <InlineMath latex="\Delta G_{\text{stab}} \approx -50\ \text{kJ/mol} \approx -20\, k_B T" /> — only a few hydrogen bonds above random-coil.
       </p>
 

@@ -27,7 +27,7 @@ export default function MomentumPage() {
       <p>
         Newton&apos;s second law is most generally stated as F = dp/dt, not F = ma. When mass is constant
         these are equivalent, but the momentum form extends naturally to variable-mass systems
-        (rockets) and special relativity. The idea grew out of collision studies by people like
+        (rockets) and special relativity. The idea grew out of collision studies by people like{' '}
         <HistoryNote
           trigger="Huygens"
           year="1600s"

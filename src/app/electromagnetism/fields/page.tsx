@@ -26,7 +26,7 @@ export default function ElectricFieldsPage() {
       <p>
         Electric charge is a fundamental property of matter, carried by protons (<InlineMath latex="+e" />) and electrons (<InlineMath latex="-e" />),
         where <InlineMath latex="e = 1.602 \times 10^{-19}\,\mathrm{C}" /> is the elementary charge. Charge comes in two signs; like signs repel
-        and unlike signs attract. Charge is <strong>quantized</strong> (always a multiple of <InlineMath latex="e" />) and
+        and unlike signs attract. Charge is <strong>quantized</strong> (always a multiple of <InlineMath latex="e" />) and{' '}
         <strong>conserved</strong> — the total charge of an isolated system never changes.
       </p>
 

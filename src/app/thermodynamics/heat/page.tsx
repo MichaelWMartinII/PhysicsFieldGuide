@@ -7,7 +7,7 @@ import {
 export default function HeatPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#8a5c2a' }}>Thermodynamics · Chapter 12</div>
+      <div className="chapter-label">Thermodynamics · Chapter 12</div>
       <h1>Heat and Temperature</h1>
       <p className="subtitle">Temperature measures the average kinetic energy of microscopic motion — heat is the transfer of that energy across a boundary.</p>
 
@@ -27,7 +27,7 @@ export default function HeatPage() {
         <strong>Temperature</strong> is a measure of the average translational kinetic energy of the particles
         in a substance. We cannot observe individual molecular motion directly, but we can measure
         its macroscopic effect: the tendency to spontaneously exchange energy with surroundings.
-        The older caloric-fluid picture started to fail when
+        The older caloric-fluid picture started to fail when{' '}
         <HistoryNote
           trigger="Rumford's cannon-boring experiment"
           year="1798"
@@ -106,7 +106,7 @@ export default function HeatPage() {
       <EqNumbered number="12.4" latex="Q=mL" />
 
       <p>
-        where L is the <strong>latent heat</strong> (J/kg). For water: <InlineMath latex="L_{\text{fusion}} = 334\ \text{kJ/kg}" /> (melting ice),
+        where L is the <strong>latent heat</strong> (J/kg). For water: <InlineMath latex="L_{\text{fusion}} = 334\ \text{kJ/kg}" /> (melting ice),{' '}
         <InlineMath latex="L_{\text{vaporization}} = 2257\ \text{kJ/kg}" /> (boiling water). The enormous <InlineMath latex="L_{\text{vap}}" /> is why sweating cools you so
         effectively — evaporating 1 g of sweat removes 2257 J from your skin.
       </p>

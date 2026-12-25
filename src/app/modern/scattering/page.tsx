@@ -6,7 +6,7 @@ import {
 export default function ScatteringPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Scattering Theory</h1>
       <p className="subtitle">
         Scattering is how we probe the structure of matter — from Rutherford discovering the
@@ -113,7 +113,7 @@ export default function ScatteringPage() {
 
       <p>
         The <strong>S-matrix</strong> (scattering matrix) maps incoming asymptotic states to
-        outgoing asymptotic states: |out⟩ = S|in⟩. For elastic scattering:
+        outgoing asymptotic states: |out⟩ = S|in⟩. For elastic scattering:{' '}
         <InlineMath latex="S_l = e^{2i\delta_l}" /> — a pure phase (unitarity: <InlineMath latex="S^\dagger S = 1 \to |S_l| = 1" />).
       </p>
 
@@ -141,7 +141,7 @@ export default function ScatteringPage() {
 
       <p>
         At small q: F(q) ≈ 1 − q²⟨r²⟩/6 + ... where ⟨r²⟩ is the mean-square radius.
-        The proton charge radius was measured by electron-proton scattering (Hofstadter, 1961):
+        The proton charge radius was measured by electron-proton scattering (Hofstadter, 1961):{' '}
         <InlineMath latex="r_p \approx 0.84" /> fm. This became the <strong>proton radius puzzle</strong> when muonic hydrogen
         measurements gave <InlineMath latex="r_p = 0.84087" /> fm vs ordinary hydrogen spectroscopy giving 0.8775 fm —
         a 7σ discrepancy (since resolved to ~0.84 fm by 2019 CODATA).

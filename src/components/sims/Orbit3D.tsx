@@ -206,7 +206,7 @@ export default function Orbit3D() {
           { label: 'Speed', value: speed, min: 0.1, max: 5, step: 0.1,
             display: `${speed}×`, onChange: setSpeed },
         ].map(({ label, value, min, max, step, display, onChange }) => (
-          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.4rem' }}>
               <span>{label}</span>
               <span style={{ color: 'var(--text)' }}>{display}</span>
@@ -215,7 +215,7 @@ export default function Orbit3D() {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>Drag to rotate · Scroll to zoom</div>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>Drag to rotate · Scroll to zoom</div>
     </div>
   );
 }

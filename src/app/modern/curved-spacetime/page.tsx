@@ -6,7 +6,7 @@ import {
 export default function CurvedSpacetimePage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>QFT in Curved Spacetime</h1>
       <p className="subtitle">
         Quantum field theory on a curved background — without quantizing gravity itself —
@@ -36,17 +36,17 @@ export default function CurvedSpacetimePage() {
 
       <p>
         where ξ is the non-minimal coupling to the Ricci scalar R. Minimal coupling: ξ = 0.
-        Conformal coupling (massless): ξ = 1/6 in 4D. The Klein-Gordon equation becomes:
+        Conformal coupling (massless): ξ = 1/6 in 4D. The Klein-Gordon equation becomes:{' '}
         <InlineMath latex="(\Box - m^2 - \xi R)\phi = 0" /> where <InlineMath latex="\Box = \frac{1}{\sqrt{-g}}\partial_\mu\left(\sqrt{-g}\, g^{\mu\nu}\partial_\nu\right)" />.
       </p>
 
       <p>
         <strong>Bogoliubov transformation</strong>: in curved spacetime, there is no unique notion
-        of a vacuum. Two observers use different mode decompositions <InlineMath latex="\{u_k\}" /> and <InlineMath latex="\{\bar u_k\}" />:
+        of a vacuum. Two observers use different mode decompositions <InlineMath latex="\{u_k\}" /> and <InlineMath latex="\{\bar u_k\}" />:{' '}
         <InlineMath latex="\phi = \sum_k (a_k u_k + a_k^\dagger u_k^*) = \sum_k (b_k \bar u_k + b_k^\dagger \bar u_k^*)" />.
-        The Bogoliubov coefficients <InlineMath latex="\alpha_{kk'}, \beta_{kk'}" /> relate <InlineMath latex="a_k" /> to <InlineMath latex="b_k" /> and <InlineMath latex="b_k^\dagger" />:
+        The Bogoliubov coefficients <InlineMath latex="\alpha_{kk'}, \beta_{kk'}" /> relate <InlineMath latex="a_k" /> to <InlineMath latex="b_k" /> and <InlineMath latex="b_k^\dagger" />:{' '}
         <InlineMath latex="a_k = \sum_{k'} \left(\alpha_{kk'} b_{k'} + \beta^*_{kk'} b^\dagger_{k'}\right)" />.
-        The number of particles in mode k of the <InlineMath latex="\bar u" /> vacuum:
+        The number of particles in mode k of the <InlineMath latex="\bar u" /> vacuum:{' '}
         <InlineMath latex="\langle 0_u|\hat N_k|0_u\rangle = \sum_{k'} |\beta_{kk'}|^2 \neq 0" />.
       </p>
 
@@ -69,11 +69,11 @@ export default function CurvedSpacetimePage() {
       </p>
 
       <Theorem number="CST.1" title="Bekenstein-Hawking Entropy">
-        A black hole with area A has thermodynamic entropy:
-        <InlineMath latex="S_{\text{BH}} = \frac{k_B A}{4\ell_{\text{Pl}}^2} = \frac{k_B c^3 A}{4G\hbar}" />
-        Equivalently: <InlineMath latex="S_{\text{BH}} = k_B \times (\text{area in Planck units})/4" />. For a solar-mass black hole:
+        A black hole with area A has thermodynamic entropy:{' '}
+        <InlineMath latex="S_{\text{BH}} = \frac{k_B A}{4\ell_{\text{Pl}}^2} = \frac{k_B c^3 A}{4G\hbar}" />{' '}
+        Equivalently: <InlineMath latex="S_{\text{BH}} = k_B \times (\text{area in Planck units})/4" />. For a solar-mass black hole:{' '}
         <InlineMath latex="S_{\text{BH}} \approx 10^{77} k_B" /> — vastly larger than the entropy of the original star (~10⁵⁷ k_B).
-        The first law of black hole mechanics:
+        The first law of black hole mechanics:{' '}
         <InlineMath latex="dM = T_H\, dS_{\text{BH}} + \Omega_H\, dJ + \Phi_H\, dQ" /> (rotation and charge included).
         The four laws of black hole mechanics map exactly onto the four laws of thermodynamics,
         with <InlineMath latex="T_H" /> and <InlineMath latex="S_{\text{BH}}" /> playing the roles of temperature and entropy.
@@ -106,7 +106,7 @@ export default function CurvedSpacetimePage() {
       </p>
 
       <p>
-        Both the Hawking and Unruh temperatures have the same mathematical structure:
+        Both the Hawking and Unruh temperatures have the same mathematical structure:{' '}
         <InlineMath latex="T = \hbar\kappa/(2\pi k_B c)" /> where κ is the relevant acceleration (surface gravity or proper acceleration).
         The KMS condition: a thermal state satisfies the Kubo-Martin-Schwinger condition
         on Green&apos;s functions, a universal characterization of thermal equilibrium in QFT.

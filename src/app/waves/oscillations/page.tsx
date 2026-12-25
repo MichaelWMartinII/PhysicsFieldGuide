@@ -41,7 +41,7 @@ export default function OscillationsPage() {
 
       <p>
         This last point — <em>isochronism</em> — is profound. A pendulum swinging in a large arc takes the same
-        time as one swinging in a small arc (for small angles).
+        time as one swinging in a small arc (for small angles).{' '}
         <HistoryNote
           trigger="Galileo allegedly noticed this"
           year="1580s"

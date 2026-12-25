@@ -50,7 +50,7 @@ export default function DoubleSlitSim() {
       ctx.fillRect(W / 2 - 4, cy + slitSep / 200 + slitWidth / 200, 8, H - cy - slitSep / 200 - slitWidth / 200);
 
       // Slit labels
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
       ctx.fillText(`d=${(slitSep / 1000).toFixed(1)}μm`, W / 2, 14);
       ctx.fillText(`a=${(slitWidth / 1000).toFixed(2)}μm`, W / 2, H - 6);
 
@@ -77,7 +77,7 @@ export default function DoubleSlitSim() {
       // Screen label
       ctx.fillStyle = '#3a3a3a'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(screenX, 0); ctx.lineTo(screenX, H); ctx.stroke();
-      ctx.fillStyle = '#4a4a4a'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
       ctx.fillText('screen', screenX + 2, 12);
 
       // Incoming wave arrows
@@ -99,11 +99,11 @@ export default function DoubleSlitSim() {
       // Stats
       ctx.fillStyle = '#cdc8be'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`λ = ${lambda} nm`, 10, 20);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText('y_m = mλL/d', 10, 34);
 
       // Central maxima label
-      ctx.fillStyle = '#6b6660'; ctx.font = '9px system-ui'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#9a958c'; ctx.font = '9px system-ui'; ctx.textAlign = 'right';
       ctx.fillText('m=0', screenX - 3, cy + 4);
     }
 
@@ -122,7 +122,7 @@ export default function DoubleSlitSim() {
           { label: 'Slit separation d', value: slitSep, min: 500, max: 8000, step: 100, display: `${(slitSep / 1000).toFixed(1)} μm`, set: setSlitSep },
           { label: 'Slit width a', value: slitWidth, min: 100, max: 2000, step: 100, display: `${(slitWidth / 1000).toFixed(2)} μm`, set: setSlitWidth },
         ].map(({ label, value, min, max, step, display, set }) => (
-          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui' }}>
+          <div key={label} className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
@@ -130,7 +130,7 @@ export default function DoubleSlitSim() {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui' }}>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>
         Closer slits → wider fringe spacing. Narrower slit width → broader single-slit envelope. Change λ to change fringe color.
       </div>
     </div>

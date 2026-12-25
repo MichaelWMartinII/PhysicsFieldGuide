@@ -6,7 +6,7 @@ import {
 export default function SolidStatePage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Solid-State Physics</h1>
       <p className="subtitle">
         Solids are quantum many-body systems where the Pauli exclusion principle, periodic
@@ -29,7 +29,7 @@ export default function SolidStatePage() {
       <p>
         A crystal is a periodic arrangement of atoms. The <strong>Bravais lattice</strong> is
         the set of all translation vectors R = n₁a₁ + n₂a₂ + n₃a₃ (integers nᵢ, primitive
-        vectors aᵢ). The <strong>reciprocal lattice</strong> is defined by vectors G satisfying
+        vectors aᵢ). The <strong>reciprocal lattice</strong> is defined by vectors G satisfying{' '}
         <InlineMath latex="e^{i\mathbf{G}\cdot\mathbf{R}} = 1" /> for all lattice vectors R:
       </p>
 
@@ -55,7 +55,7 @@ export default function SolidStatePage() {
 
       <p>
         The band structure <InlineMath latex="E_n(\mathbf{k})" /> determines all electronic properties. Near the zone boundary
-        k = π/a, plane waves |k⟩ and |k−G⟩ become degenerate and hybridize — this opens a
+        k = π/a, plane waves |k⟩ and |k−G⟩ become degenerate and hybridize — this opens a{' '}
         <strong> band gap</strong>. Materials are classified by their band structure:
       </p>
 
@@ -126,7 +126,7 @@ export default function SolidStatePage() {
       <p>
         Key signatures: energy gap Δ(T) at the Fermi surface (<InlineMath latex="2\Delta \approx 3.52\, k_B T_c" />), quantized
         magnetic flux Φ = n × Φ₀ (Φ₀ = h/2e = 2.07×10⁻¹⁵ Wb), and the Josephson effect
-        (supercurrent across a tunneling barrier). High-<InlineMath latex="T_c" /> superconductors (cuprates,
+        (supercurrent across a tunneling barrier). High-<InlineMath latex="T_c" /> superconductors (cuprates,{' '}
         <InlineMath latex="T_c" /> up to 135 K; hydrogen sulfide under pressure: 203 K) are not fully explained by BCS.
       </p>
 

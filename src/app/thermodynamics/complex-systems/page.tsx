@@ -6,7 +6,7 @@ import {
 export default function ComplexSystemsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#f97316' }}>Thermodynamics · Advanced Topics</div>
+      <div className="chapter-label">Thermodynamics · Advanced Topics</div>
       <h1>Complex Systems & Emergence</h1>
       <p className="subtitle">
         Complex systems — from neural networks to earthquakes to the internet —
@@ -116,7 +116,7 @@ export default function ComplexSystemsPage() {
       </p>
 
       <p>
-        <strong>Kuramoto model</strong>: N coupled oscillators with natural frequencies <InlineMath latex="\omega_i" />
+        <strong>Kuramoto model</strong>: N coupled oscillators with natural frequencies <InlineMath latex="\omega_i" />{' '}
         (drawn from a Lorentzian distribution with width γ):
       </p>
 
@@ -124,7 +124,7 @@ export default function ComplexSystemsPage() {
 
       <p>
         Order parameter: <InlineMath latex="r = \dfrac{1}{N} \left|\sum_j e^{i\theta_j}\right|" />. Phase transition at <InlineMath latex="K_c = 2\gamma" />:
-        for <InlineMath latex="K < K_c" />, r = 0 (incoherent); for <InlineMath latex="K > K_c" />, r &gt; 0 (partial synchrony).
+        for <InlineMath latex="K < K_c" />, r = 0 (incoherent); for <InlineMath latex="K > K_c" />, r &gt; 0 (partial synchrony).{' '}
         <InlineMath latex="r \propto \sqrt{K - K_c}" /> near <InlineMath latex="K_c" /> — mean-field critical behavior.
         Applications: firefly synchrony, cardiac pacemaker cells, power grid stability,
         Josephson junction arrays, circadian rhythms.

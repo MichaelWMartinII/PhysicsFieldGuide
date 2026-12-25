@@ -6,7 +6,7 @@ import {
 export default function ParticlePhysicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Upper Division</div>
+      <div className="chapter-label">Modern Physics · Upper Division</div>
       <h1>Particle Physics &amp; The Standard Model</h1>
       <p className="subtitle">
         The Standard Model of particle physics describes all known matter and three of the
@@ -83,7 +83,7 @@ export default function ParticlePhysicsPage() {
       </p>
 
       <p>
-        <strong>Conservation laws from symmetry (Noether):</strong>
+        <strong>Conservation laws from symmetry (Noether):</strong>{' '}
         Gauge invariance → charge conservation.
         Lorentz invariance → energy-momentum conservation.
         Baryon number B, lepton numbers <InlineMath latex="L_e, L_\mu, L_\tau" /> conserved (at low energy).
@@ -123,8 +123,8 @@ export default function ParticlePhysicsPage() {
       <EqNumbered number="PP.2" latex="\sigma = \frac{1}{\text{flux}} \times \sum |\mathcal{M}|^2 \times (\text{phase space}) \qquad [\text{m}^2]" />
 
       <p>
-        where M is the Feynman amplitude. For e⁺e⁻ → μ⁺μ⁻ at center-of-mass energy <InlineMath latex="\sqrt{s} \gg m_\mu" />:
-        <InlineMath latex="\sigma = 4\pi\alpha^2/(3s)" /> — the classic QED result, confirmed to percent level at LEP. The ratio
+        where M is the Feynman amplitude. For e⁺e⁻ → μ⁺μ⁻ at center-of-mass energy <InlineMath latex="\sqrt{s} \gg m_\mu" />:{' '}
+        <InlineMath latex="\sigma = 4\pi\alpha^2/(3s)" /> — the classic QED result, confirmed to percent level at LEP. The ratio{' '}
         <InlineMath latex="R = \sigma(\text{hadrons})/\sigma(\mu^+\mu^-)" /> counts quark colors and flavors, proving quarks come in
         3 colors.
       </p>

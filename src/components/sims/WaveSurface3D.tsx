@@ -164,14 +164,14 @@ export default function WaveSurface3D() {
             { label: 'Animation speed', value: speed, min: 0.1, max: 4, step: 0.1, display: `${speed}×`, set: setSpeed },
           ].map(({ label, value, min, max, step, display, set }) => (
             <div key={label}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem', fontFamily: 'system-ui, sans-serif' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem', fontFamily: 'var(--sans)' }}>
                 <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
               </div>
               <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
             </div>
           ))}
         </div>
-        <div className="rounded border p-4 space-y-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+        <div className="rounded border p-4 space-y-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.5rem' }}>Wave type</div>
           {MODES.map(({ key, label }) => (
             <button key={key} onClick={() => setMode(key)}
@@ -184,14 +184,14 @@ export default function WaveSurface3D() {
               }}
             >
               {label}
-              <span style={{ fontSize: '0.72rem', display: 'block', fontStyle: 'italic', color: mode === key ? 'var(--text)' : 'var(--muted)', opacity: 0.7 }}>
+              <span style={{ fontSize: '0.72rem', display: 'block', fontStyle: 'italic', color: mode === key ? 'var(--text)' : 'var(--muted)' }}>
                 {key === 'traveling' ? 'y = A sin(kx − ωt)' : key === 'standing' ? 'y = A sin(kx) cos(ωt)' : 'y = A sin(kr − ωt) / r'}
               </span>
             </button>
           ))}
         </div>
       </div>
-      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>Drag to rotate · Scroll to zoom · Color = height</div>
+      <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>Drag to rotate · Scroll to zoom · Color = height</div>
     </div>
   );
 }

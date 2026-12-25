@@ -6,7 +6,7 @@ import {
 export default function PhotonicsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#eab308' }}>Optics · Advanced Topics</div>
+      <div className="chapter-label">Optics · Advanced Topics</div>
       <h1>Photonics & Nanophotonics</h1>
       <p className="subtitle">
         Photonic crystals, waveguides, plasmons, and metamaterials allow unprecedented
@@ -42,7 +42,7 @@ export default function PhotonicsPage() {
 
       <Definition number="PH.1" title="Group Velocity Dispersion">
         The propagation constant β(ω) has a Taylor expansion around ω₀:
-        β = β₀ + β₁(ω−ω₀) + β₂(ω−ω₀)²/2 + β₃(ω−ω₀)³/6 + ...
+        β = β₀ + β₁(ω−ω₀) + β₂(ω−ω₀)²/2 + β₃(ω−ω₀)³/6 + ...{' '}
         <InlineMath latex="\beta_1 = 1/v_g" /> (group velocity). β₂ = d²β/dω² (GVD, ps²/km) — causes pulse broadening.
         β₂ &gt; 0: normal dispersion (red faster); β₂ &lt; 0: anomalous (blue faster, solitons possible).
         Silica fiber: zero-dispersion wavelength <InlineMath latex="\lambda_{\text{ZD}} \approx 1.3\,\mu\mathrm{m}" />; standard telecom at 1.55 μm has β₂ ≈ −20 ps²/km.
@@ -77,7 +77,7 @@ export default function PhotonicsPage() {
 
       <WorkedExample number="PH.1" title="Bragg Reflector and VCSEL Design">
         <p>
-          Design a GaAs/AlAs distributed Bragg reflector (DBR) for 850 nm emission.
+          Design a GaAs/AlAs distributed Bragg reflector (DBR) for 850 nm emission.{' '}
           <InlineMath latex="n_{\text{GaAs}} = 3.6,\ n_{\text{AlAs}} = 3.0" />. Compute the quarter-wave thickness, reflectivity,
           and the number of pairs for R &gt; 99%.
         </p>
@@ -114,7 +114,7 @@ export default function PhotonicsPage() {
       <h2>PH.4 Metamaterials</h2>
 
       <p>
-        Engineered structures with effective <InlineMath latex="\varepsilon_{\text{eff}}" /> and <InlineMath latex="\mu_{\text{eff}}" /> not found in natural materials.
+        Engineered structures with effective <InlineMath latex="\varepsilon_{\text{eff}}" /> and <InlineMath latex="\mu_{\text{eff}}" /> not found in natural materials.{' '}
         <strong>Negative index material</strong> (NIM): ε &lt; 0 and μ &lt; 0 simultaneously →
         n = −√(εμ) &lt; 0. Snell&apos;s law: n₁ sinθ₁ = n₂ sinθ₂ still holds but refraction
         is on the <em>same</em> side of the normal (negative refraction).

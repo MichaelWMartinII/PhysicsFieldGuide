@@ -7,7 +7,7 @@ import {
 export default function ChaosPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Upper Division</div>
+      <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Nonlinear Dynamics &amp; Chaos</h1>
       <p className="subtitle">
         Deterministic chaos — sensitivity to initial conditions in nonlinear systems — overturned

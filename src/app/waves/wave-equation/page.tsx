@@ -6,7 +6,7 @@ import {
 export default function WaveEquationPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#10b981' }}>Waves &amp; Oscillations · Upper Division</div>
+      <div className="chapter-label">Waves &amp; Oscillations · Upper Division</div>
       <h1>The Wave Equation</h1>
       <p className="subtitle">
         The wave equation is the PDE that governs sound, light, vibrating strings, water waves,

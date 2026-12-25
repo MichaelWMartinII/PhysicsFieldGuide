@@ -6,7 +6,7 @@ import {
 export default function TensorCalculusPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Advanced Topics</div>
+      <div className="chapter-label">Mathematics · Advanced Topics</div>
       <h1>Tensor Calculus &amp; Differential Geometry</h1>
       <p className="subtitle">
         Tensors generalize vectors and matrices to arbitrary rank and coordinate system.
@@ -44,7 +44,7 @@ export default function TensorCalculusPage() {
       </p>
 
       <p>
-        <strong>Raising and lowering indices</strong>: with the metric <InlineMath latex="g_{\mu\nu}" />:
+        <strong>Raising and lowering indices</strong>: with the metric <InlineMath latex="g_{\mu\nu}" />:{' '}
         <InlineMath latex="T_\mu = g_{\mu\nu} T^\nu" />. In flat Minkowski space: <InlineMath latex="g_{\mu\nu} = \operatorname{diag}(-1, +1, +1, +1)" />.
       </p>
 
@@ -66,7 +66,7 @@ export default function TensorCalculusPage() {
 
       <p>
         The Christoffel symbols are NOT tensors (they vanish in local inertial frames).
-        Key properties: <InlineMath latex="\Gamma^{\lambda}_{\mu\nu} = \Gamma^{\lambda}_{\nu\mu}" /> (symmetric in lower indices), metric compatibility
+        Key properties: <InlineMath latex="\Gamma^{\lambda}_{\mu\nu} = \Gamma^{\lambda}_{\nu\mu}" /> (symmetric in lower indices), metric compatibility{' '}
         <InlineMath latex="\nabla_\lambda g_{\mu\nu} = 0" /> (parallel transport preserves lengths).
       </p>
 
@@ -89,14 +89,14 @@ export default function TensorCalculusPage() {
       <EqNumbered number="TC.5" latex="R^{\rho}{}_{\sigma\mu\nu} = \partial_\mu \Gamma^{\rho}_{\nu\sigma} - \partial_\nu \Gamma^{\rho}_{\mu\sigma} + \Gamma^{\rho}_{\mu\lambda} \Gamma^{\lambda}_{\nu\sigma} - \Gamma^{\rho}_{\nu\lambda} \Gamma^{\lambda}_{\mu\sigma}" />
 
       <p>
-        Contractions give lower-rank tensors:
-        <strong>Ricci tensor</strong>: <InlineMath latex="R_{\mu\nu} = R^{\lambda}{}_{\mu\lambda\nu}" /> (trace of Riemann).
-        <strong>Ricci scalar</strong>: <InlineMath latex="R = g^{\mu\nu} R_{\mu\nu}" /> (full trace).
+        Contractions give lower-rank tensors:{' '}
+        <strong>Ricci tensor</strong>: <InlineMath latex="R_{\mu\nu} = R^{\lambda}{}_{\mu\lambda\nu}" /> (trace of Riemann).{' '}
+        <strong>Ricci scalar</strong>: <InlineMath latex="R = g^{\mu\nu} R_{\mu\nu}" /> (full trace).{' '}
         <strong>Einstein tensor</strong>: <InlineMath latex="G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2} g_{\mu\nu} R" /> (divergence-free: <InlineMath latex="\nabla^\mu G_{\mu\nu} = 0" />).
       </p>
 
       <p>
-        Symmetries of Riemann: <InlineMath latex="R_{\mu\nu\rho\sigma} = -R_{\nu\mu\rho\sigma}" />, <InlineMath latex="R_{\mu\nu\rho\sigma} = -R_{\mu\nu\sigma\rho}" />, <InlineMath latex="R_{\mu\nu\rho\sigma} = R_{\rho\sigma\mu\nu}" />,
+        Symmetries of Riemann: <InlineMath latex="R_{\mu\nu\rho\sigma} = -R_{\nu\mu\rho\sigma}" />, <InlineMath latex="R_{\mu\nu\rho\sigma} = -R_{\mu\nu\sigma\rho}" />, <InlineMath latex="R_{\mu\nu\rho\sigma} = R_{\rho\sigma\mu\nu}" />,{' '}
         <InlineMath latex="R_{\mu[\nu\rho\sigma]} = 0" /> (first Bianchi). Number of independent components: n²(n²−1)/12
         (= 20 in 4D spacetime).
       </p>
@@ -137,7 +137,7 @@ export default function TensorCalculusPage() {
       </Theorem>
 
       <p>
-        <strong>Gauge theory in form language:</strong> the electromagnetic potential is a 1-form
+        <strong>Gauge theory in form language:</strong> the electromagnetic potential is a 1-form{' '}
         <InlineMath latex="A = A_\mu\, dx^\mu" />. Field strength: <InlineMath latex="F = dA = \tfrac{1}{2}(\partial_\mu A_\nu - \partial_\nu A_\mu)\, dx^\mu \wedge dx^\nu" />.
         Gauge transformation: A → A + dλ (for scalar λ). F is gauge-invariant: d(dλ) = 0.
         Non-Abelian gauge fields (Yang-Mills): F = dA + A ∧ A — the A∧A term encodes

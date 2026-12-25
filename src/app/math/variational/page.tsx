@@ -6,7 +6,7 @@ import {
 export default function VariationalPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#06b6d4' }}>Mathematics · Advanced Topics</div>
+      <div className="chapter-label">Mathematics · Advanced Topics</div>
       <h1>Variational Methods</h1>
       <p className="subtitle">
         Variational principles — minimizing or extremizing functionals — underlie nearly all
@@ -33,7 +33,7 @@ export default function VariationalPage() {
       </p>
 
       <Theorem number="VM.1" title="Euler-Lagrange Equation">
-        A necessary condition for y(x) to extremize <InlineMath latex="J[y] = \int_a^b F(x, y, y')\, dx" />
+        A necessary condition for y(x) to extremize <InlineMath latex="J[y] = \int_a^b F(x, y, y')\, dx" />{' '}
         (with y fixed at endpoints) is:
         <span style={{ display: 'block', textAlign: 'center', marginTop: '0.5rem', fontStyle: 'italic' }}>
           <InlineMath latex="\dfrac{\partial F}{\partial y} - \dfrac{d}{dx}\left(\dfrac{\partial F}{\partial y'}\right) = 0" />
@@ -91,7 +91,7 @@ export default function VariationalPage() {
       </p>
 
       <p>
-        For the variational principle in quantum mechanics — approximate ψ by trial function
+        For the variational principle in quantum mechanics — approximate ψ by trial function{' '}
         <InlineMath latex="\psi_{\text{trial}}(\alpha_1, \alpha_2, \ldots)" />:
       </p>
 
@@ -107,7 +107,7 @@ export default function VariationalPage() {
       <h2>VM.4 Isoperimetric Problems and Constraints</h2>
 
       <p>
-        Constrained optimization with a functional constraint G[y] = const uses a
+        Constrained optimization with a functional constraint G[y] = const uses a{' '}
         <strong>Lagrange multiplier</strong>: extremize J[y] − λ G[y].
         The E-L equation becomes:
         ∂(F − λG)/∂y − d/dx ∂(F − λG)/∂y&apos; = 0.
@@ -142,7 +142,7 @@ export default function VariationalPage() {
       </p>
 
       <p>
-        The <strong>stationary phase approximation</strong>:
+        The <strong>stationary phase approximation</strong>:{' '}
         <InlineMath latex="\int e^{iS[x]/\hbar}\, \mathcal{D}x \approx e^{iS_{\text{cl}}/\hbar} \times \left[\det\left(-\frac{\delta^2 S}{\delta x^2}\right)\right]^{-1/2}" /> — functional determinant.
         This connects semiclassical mechanics (WKB) to one-loop quantum corrections.
       </p>

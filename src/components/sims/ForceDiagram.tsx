@@ -118,7 +118,7 @@ function drawScene(ctx: CanvasRenderingContext2D, s: State, a: number) {
   const fric = s.mu * normal;
   if (Math.abs(s.v) > 0.01 || Math.abs(s.applied) > fric) {
     const frDir = Math.abs(s.v) > 0.01 ? Math.sign(s.v) : Math.sign(s.applied);
-    drawArrow(ctx, cx, cy + 15, -frDir * fric * scale * 0.5, 0, '#a855f7', `f=${fric.toFixed(0)}N`);
+    drawArrow(ctx, cx, cy + 15, -frDir * fric * scale * 0.5, 0, '#c084fc', `f=${fric.toFixed(0)}N`);
   }
 
   // Net force / acceleration label
@@ -137,7 +137,7 @@ function drawScene(ctx: CanvasRenderingContext2D, s: State, a: number) {
   ctx.strokeStyle = '#334155';
   ctx.lineWidth = 1;
   ctx.strokeRect(W - barW - 20, 20, barW, 12);
-  ctx.fillStyle = '#64748b';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '10px system-ui';
   ctx.fillText('←  velocity  →', W - barW - 20, 46);
 }
@@ -207,15 +207,15 @@ export default function ForceDiagram() {
       <canvas ref={canvasRef} width={W} height={H} className="w-full" />
       <div className="mt-4 grid grid-cols-2 gap-4">
         <div className="space-y-4 rounded-xl border p-4" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
-          <Slider label="Mass" value={mass} min={1} max={15} step={0.5} display={`${mass} kg`} color="#3b82f6" onChange={setMass} />
+          <Slider label="Mass" value={mass} min={1} max={15} step={0.5} display={`${mass} kg`} color="#60a5fa" onChange={setMass} />
           <Slider label="Applied Force" value={applied} min={-40} max={40} step={1} display={`${applied} N`} color="#f59e0b" onChange={setApplied} />
-          <Slider label="Friction coefficient μ" value={mu} min={0} max={0.9} step={0.05} display={mu.toFixed(2)} color="#a855f7" onChange={setMu} />
+          <Slider label="Friction coefficient μ" value={mu} min={0} max={0.9} step={0.05} display={mu.toFixed(2)} color="#c084fc" onChange={setMu} />
           <div className="flex gap-2 pt-1">
             {!running
               ? <button onClick={start} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Apply Forces</button>
               : <button onClick={pause} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Pause</button>
             }
-            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: '#64748b', border: '1px solid var(--border)' }}>Reset</button>
+            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: 'var(--muted)', border: '1px solid var(--border)' }}>Reset</button>
           </div>
         </div>
         <div className="rounded-xl border p-4 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
@@ -223,7 +223,7 @@ export default function ForceDiagram() {
           <StatRow label="Applied (F)" value={`${applied} N`} color="#f59e0b" />
           <StatRow label="Weight (W = mg)" value={`${(mass * 9.81).toFixed(1)} N ↓`} color="#ef4444" />
           <StatRow label="Normal (N = mg)" value={`${(mass * 9.81).toFixed(1)} N ↑`} color="#10b981" />
-          <StatRow label="Max static friction" value={`${(mu * mass * 9.81).toFixed(1)} N`} color="#a855f7" />
+          <StatRow label="Max static friction" value={`${(mu * mass * 9.81).toFixed(1)} N`} color="#c084fc" />
           <StatRow label="Net acceleration" value={`${a.toFixed(2)} m/s²`} color="#60a5fa" />
         </div>
       </div>

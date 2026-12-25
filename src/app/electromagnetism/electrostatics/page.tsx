@@ -6,7 +6,7 @@ import {
 export default function ElectrostaticsPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#a855f7' }}>Electromagnetism · Upper Division</div>
+      <div className="chapter-label">Electromagnetism · Upper Division</div>
       <h1>Electrostatics: Boundary Problems</h1>
       <p className="subtitle">
         Laplace&apos;s and Poisson&apos;s equations govern the electric potential. Their solutions
@@ -27,8 +27,8 @@ export default function ElectrostaticsPage() {
       <h2>ES.1 Poisson&apos;s and Laplace&apos;s Equations</h2>
 
       <p>
-        From Gauss&apos;s law (∇·E = ρ/ε₀) and E = −∇V, the electric potential V satisfies
-        <strong> Poisson&apos;s equation</strong>.
+        From Gauss&apos;s law (∇·E = ρ/ε₀) and E = −∇V, the electric potential V satisfies{' '}
+        <strong> Poisson&apos;s equation</strong>.{' '}
         <HistoryNote
           trigger="Poisson and Laplace"
           year="1810s"

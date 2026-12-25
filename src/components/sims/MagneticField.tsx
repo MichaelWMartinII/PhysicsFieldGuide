@@ -80,7 +80,7 @@ export default function MagneticField() {
       const B0 = (4e-7 * Math.PI * I) / (2 * Math.PI * 0.05); // at 5cm
       ctx.fillStyle = '#9a7d2c'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`B (at 5 cm) = ${(B0 * 1e6).toFixed(1)} μT`, 20, 25);
-      ctx.fillStyle = '#6b6660'; ctx.fillText('B = μ₀I / 2πr', 20, 40);
+      ctx.fillStyle = '#9a958c'; ctx.fillText('B = μ₀I / 2πr', 20, 40);
     }
 
     function drawSolenoidConfig(I: number) {
@@ -131,7 +131,7 @@ export default function MagneticField() {
       const B = 4e-7 * Math.PI * n * I;
       ctx.fillStyle = '#3d7d5c'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
       ctx.fillText(`B = μ₀nI ≈ ${(B * 1000).toFixed(2)} mT`, 20, 25);
-      ctx.fillStyle = '#6b6660'; ctx.fillText(`n ≈ ${n.toFixed(0)} turns/m`, 20, 40);
+      ctx.fillStyle = '#9a958c'; ctx.fillText(`n ≈ ${n.toFixed(0)} turns/m`, 20, 40);
     }
 
     function drawLorentzConfig(q: number, I: number) {
@@ -181,7 +181,7 @@ export default function MagneticField() {
       ctx.fillText('v', px + 22, py - 15);
       ctx.fillStyle = '#9a7d2c';
       ctx.fillText('F = qv×B', cx - 70, cy - r - 12);
-      ctx.fillStyle = '#6b6660';
+      ctx.fillStyle = '#9a958c';
       ctx.fillText(`Cyclotron radius r = mv/|q|B`, 15, H - 15);
     }
 
@@ -202,7 +202,7 @@ export default function MagneticField() {
   }, []);
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
-    fontFamily: 'system-ui, sans-serif', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
+    fontFamily: 'var(--sans)', fontSize: '0.78rem', padding: '0.3rem 0.8rem',
     background: active ? 'var(--surface3)' : 'var(--surface)',
     border: '1px solid var(--border2)', borderRadius: 4,
     color: active ? 'var(--text)' : 'var(--muted)', cursor: 'pointer',
@@ -218,7 +218,7 @@ export default function MagneticField() {
       </div>
       <div className="grid grid-cols-2 gap-3">
         {config !== 'lorentz' && (
-          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Current I</span><span style={{ color: 'var(--text)' }}>{current} A</span>
             </div>
@@ -226,7 +226,7 @@ export default function MagneticField() {
           </div>
         )}
         {config === 'lorentz' && (
-          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'system-ui, sans-serif' }}>
+          <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Charge sign</span><span style={{ color: 'var(--text)' }}>{charge > 0 ? '+q' : '−q'}</span>
             </div>

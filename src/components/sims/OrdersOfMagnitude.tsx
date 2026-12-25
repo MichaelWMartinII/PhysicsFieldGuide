@@ -75,7 +75,7 @@ export default function OrdersOfMagnitude() {
       // Label
       if (x >= -10 && x <= W + 10) {
         ctx.font = '11px system-ui, sans-serif';
-        ctx.fillStyle = '#3a3a3a';
+        ctx.fillStyle = '#9a958c';
         ctx.textAlign = 'center';
         const exp = l;
         if (exp === 0) ctx.fillText('1 m', x, H * 0.72 + 16);
@@ -180,7 +180,7 @@ export default function OrdersOfMagnitude() {
       <div style={{ marginTop: '0.5rem' }}>
         <input type="range" min={LOG_MIN + 4} max={LOG_MAX - 4} step={0.1} value={logPos}
           onChange={e => setLogPos(+e.target.value)} style={{ width: '100%' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'system-ui, sans-serif', fontSize: '0.7rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--sans)', fontSize: '0.7rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
           <span>10⁻³² m (near Planck)</span>
           <span>10²³ m (near universe scale)</span>
         </div>

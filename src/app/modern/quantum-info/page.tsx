@@ -6,7 +6,7 @@ import {
 export default function QuantumInfoPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Quantum Information &amp; Computation</h1>
       <p className="subtitle">
         Quantum mechanics allows information processing fundamentally beyond classical limits.
@@ -42,7 +42,7 @@ export default function QuantumInfoPage() {
       </p>
 
       <p>
-        An n-qubit system lives in a <InlineMath latex="2^n" />-dimensional Hilbert space. The general state:
+        An n-qubit system lives in a <InlineMath latex="2^n" />-dimensional Hilbert space. The general state:{' '}
         <InlineMath latex="|\psi\rangle = \sum_x c_x |x\rangle" /> for <InlineMath latex="x \in \{0,1\}^n" /> — requires <InlineMath latex="2^n" /> complex amplitudes.
         A 300-qubit state cannot be stored classically (<InlineMath latex="2^{300}" /> &gt; atoms in observable universe).
       </p>

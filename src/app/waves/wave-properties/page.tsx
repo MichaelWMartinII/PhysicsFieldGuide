@@ -60,7 +60,7 @@ export default function WavePropertiesPage() {
       <EqNumbered number="9.1" latex="\frac{\partial^2 y}{\partial t^2}=v^2\frac{\partial^2 y}{\partial x^2}" />
 
       <p>
-        You can verify that y = A sin(kx − ωt) satisfies (9.1) with v = ω/k. The equation grew out of the
+        You can verify that y = A sin(kx − ωt) satisfies (9.1) with v = ω/k. The equation grew out of the{' '}
         <HistoryNote
           trigger="vibrating-string problem"
           year="1740s"
@@ -85,7 +85,7 @@ export default function WavePropertiesPage() {
       <h2>9.3 Standing Waves</h2>
 
       <p>
-        When two identical waves travel in opposite directions, their superposition creates a
+        When two identical waves travel in opposite directions, their superposition creates a{' '}
         <strong> standing wave</strong> — a pattern that oscillates in place with fixed nodes and antinodes.
       </p>
 

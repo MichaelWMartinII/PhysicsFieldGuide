@@ -7,7 +7,7 @@ import {
 export default function ElasticityPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#3b82f6' }}>Classical Mechanics · Advanced Topics</div>
+      <div className="chapter-label">Classical Mechanics · Advanced Topics</div>
       <h1>Continuum Mechanics &amp; Elasticity</h1>
       <p className="subtitle">
         Continuum mechanics describes the deformation of materials under applied forces.
@@ -29,16 +29,16 @@ export default function ElasticityPage() {
       <h2>CE.1 Strain and Stress Tensors</h2>
 
       <p>
-        A continuous body deforms when forces are applied. The <strong>displacement field</strong>
-        u(r) maps each material point r to its new position r + u. The <strong>strain tensor</strong>
+        A continuous body deforms when forces are applied. The <strong>displacement field</strong>{' '}
+        u(r) maps each material point r to its new position r + u. The <strong>strain tensor</strong>{' '}
         measures local deformation:
       </p>
 
       <EqNumbered number="CE.1" latex="\varepsilon_{ij}=\frac{1}{2}\left(\frac{\partial u_i}{\partial x_j}+\frac{\partial u_j}{\partial x_i}\right) \qquad \text{(linearized strain tensor)}" />
 
       <p>
-        The diagonal components <InlineMath latex="\varepsilon_{ii}" /> represent stretching/compression; off-diagonal <InlineMath latex="\varepsilon_{ij}\ (i \neq j)" />
-        represent shear. The <strong>dilatation</strong> (fractional volume change) is the trace:
+        The diagonal components <InlineMath latex="\varepsilon_{ii}" /> represent stretching/compression; off-diagonal <InlineMath latex="\varepsilon_{ij}\ (i \neq j)" />{' '}
+        represent shear. The <strong>dilatation</strong> (fractional volume change) is the trace:{' '}
         <InlineMath latex="\theta = \varepsilon_{ii} = \nabla\cdot\mathbf{u}" />.
       </p>
 
@@ -78,9 +78,9 @@ export default function ElasticityPage() {
       </p>
 
       <p>
-        <strong>Young&apos;s modulus</strong> E = μ(3λ+2μ)/(λ+μ) — uniaxial stress/strain ratio.
-        <strong>Poisson ratio</strong> ν = λ/(2(λ+μ)) — ratio of transverse to axial strain.
-        <strong>Shear modulus</strong> G = μ — shear stress/strain ratio.
+        <strong>Young&apos;s modulus</strong> E = μ(3λ+2μ)/(λ+μ) — uniaxial stress/strain ratio.{' '}
+        <strong>Poisson ratio</strong> ν = λ/(2(λ+μ)) — ratio of transverse to axial strain.{' '}
+        <strong>Shear modulus</strong> G = μ — shear stress/strain ratio.{' '}
         <strong>Bulk modulus</strong> K = λ + 2μ/3 — hydrostatic pressure/volume change.
       </p>
 
@@ -144,7 +144,7 @@ export default function ElasticityPage() {
       <EqNumbered number="CE.6" latex="M_w=\frac{2}{3}\log_{10}(M_0)-6.07 \quad (M_0\ \text{in N·m}) \qquad \text{(moment magnitude scale)}" />
 
       <p>
-        Each unit of <InlineMath latex="M_w" /> is a factor of 31.6 in seismic moment (and in radiated energy).
+        Each unit of <InlineMath latex="M_w" /> is a factor of 31.6 in seismic moment (and in radiated energy).{' '}
         <InlineMath latex="M_w = 9.0" /> (Tohoku 2011): M₀ ≈ 3.5×10²² N·m, energy ∼10¹⁸ J ≈ 16,000 Hiroshima bombs.
       </p>
 

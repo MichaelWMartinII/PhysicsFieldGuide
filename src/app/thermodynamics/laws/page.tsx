@@ -133,7 +133,7 @@ export default function LawsPage() {
       <EqNumbered number="14.3" latex="\eta=\frac{W_\mathrm{net}}{Q_h}=1-\frac{Q_c}{Q_h}" />
 
       <p>
-        The question of how efficient an engine can theoretically be was answered by
+        The question of how efficient an engine can theoretically be was answered by{' '}
         <HistoryNote
           trigger="Sadi Carnot"
           year="1824"
@@ -146,7 +146,7 @@ export default function LawsPage() {
           disease precaution. A few survived, and they show he was already questioning whether heat was conserved — pushing toward what would later become the first law. Clapeyron
           rediscovered his work; Kelvin and Clausius gave it full theoretical grounding in the 1850s. Carnot's efficiency limit — the ceiling no engine can exceed — was established
           before the theoretical tools to properly explain it even existed.
-        </HistoryNote>
+        </HistoryNote>{' '}
         in 1824 — decades before the first and second laws were formally stated.
       </p>
 
@@ -214,14 +214,14 @@ export default function LawsPage() {
       <EqNumbered number="14.4" latex="\mathrm{COP}_\mathrm{ref}=\frac{Q_c}{W}=\frac{Q_c}{Q_h-Q_c}" />
 
       <p>
-        A <strong>heat pump</strong> also moves heat from cold to hot, but the desired output is
+        A <strong>heat pump</strong> also moves heat from cold to hot, but the desired output is{' '}
         <InlineMath latex="Q_h" /> delivered to the hot space (e.g., heating a building). Its COP is:
       </p>
 
       <EqNumbered number="14.5" latex="\mathrm{COP}_\mathrm{hp}=\frac{Q_h}{W}=1+\mathrm{COP}_\mathrm{ref}" />
 
       <p>
-        The Carnot COP sets the upper bound:
+        The Carnot COP sets the upper bound:{' '}
         <InlineMath latex="\mathrm{COP}_{\text{ref,max}} = T_c / (T_h - T_c)" /> and <InlineMath latex="\mathrm{COP}_{\text{hp,max}} = T_h / (T_h - T_c)" />.
         Under normal operating conditions, a heat pump can deliver more heat to a building per joule
         of electrical input than direct electrical resistance heating (COP = 1), which is why

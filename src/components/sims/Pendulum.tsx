@@ -76,7 +76,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, s: State) {
   const potH = Math.min(bh, (E_pot / maxE) * bh);
   ctx.fillRect(bx + bw + 8, by + bh - potH, bw, potH);
 
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '10px system-ui';
   ctx.fillText('KE', bx + 2, H - 18);
   ctx.fillText('PE', bx + bw + 10, H - 18);
@@ -104,7 +104,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, s: State) {
     ctx.stroke();
   }
 
-  ctx.fillStyle = '#334155';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '9px system-ui';
   ctx.fillText('phase space', px + 2, py + ph + 12);
 
@@ -123,7 +123,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, s: State) {
 
   // Period display
   const period = 2 * Math.PI * Math.sqrt(s.length / s.g);
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#9a958c';
   ctx.font = '12px system-ui';
   ctx.fillText(`T ≈ ${period.toFixed(2)} s  (L=${s.length}m, g=${s.g})`, 20, 20);
 }
@@ -217,7 +217,7 @@ export default function Pendulum() {
               ? <button onClick={start} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Start</button>
               : <button onClick={pause} className="flex-1 py-2 rounded-lg text-sm font-semibold" style={{ background: '#1e3a5f', color: '#60a5fa', border: '1px solid #3b82f6' }}>Pause</button>
             }
-            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: '#64748b', border: '1px solid var(--border)' }}>Reset</button>
+            <button onClick={reset} className="px-4 py-2 rounded-lg text-sm" style={{ background: 'var(--surface2)', color: 'var(--muted)', border: '1px solid var(--border)' }}>Reset</button>
           </div>
         </div>
         <div className="rounded-xl border p-4 space-y-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>

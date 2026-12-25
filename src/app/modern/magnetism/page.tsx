@@ -6,7 +6,7 @@ import {
 export default function MagnetismPage() {
   return (
     <div className="chapter">
-      <div className="chapter-label" style={{ color: '#ec4899' }}>Modern Physics · Advanced Topics</div>
+      <div className="chapter-label">Modern Physics · Advanced Topics</div>
       <h1>Magnetism in Condensed Matter</h1>
       <p className="subtitle">
         Magnetism arises from spin — quantum mechanical angular momentum with no classical
@@ -62,7 +62,7 @@ export default function MagnetismPage() {
       </p>
 
       <p>
-        The full <strong>Heisenberg model</strong> on a lattice:
+        The full <strong>Heisenberg model</strong> on a lattice:{' '}
         <InlineMath latex="H = -J\sum_{ij} \mathbf{S}_i \cdot \mathbf{S}_j - g\mu_B H \sum_i S_i^z" />. For J &gt; 0: ferromagnet.
         For J &lt; 0: antiferromagnet. The Ising model (1D solvable): <InlineMath latex="H = -J\sum_i \sigma_i \sigma_{i+1}" />.
       </p>
@@ -71,7 +71,7 @@ export default function MagnetismPage() {
 
       <p>
         In mean-field theory, replace <InlineMath latex="\mathbf{S}_j \cdot \mathbf{S}_i \to \langle \mathbf{S}_j\rangle \cdot \mathbf{S}_i = m S_i^z" /> (Weiss molecular
-        field approximation). Each spin sees an effective field <InlineMath latex="H_{\text{eff}} = H + \lambda m" /> where
+        field approximation). Each spin sees an effective field <InlineMath latex="H_{\text{eff}} = H + \lambda m" /> where{' '}
         <InlineMath latex="\lambda = 2zJ/(g\mu_B)^2" /> is the Weiss constant (z = coordination number).
       </p>
 
@@ -84,7 +84,7 @@ export default function MagnetismPage() {
 
       <p>
         Below <InlineMath latex="T_C" />: spontaneous magnetization m ≠ 0. Near <InlineMath latex="T_C" />: <InlineMath latex="m \propto (T_C - T)^\beta" /> with mean-field
-        β = 1/2. Actual 3D Ising: β ≈ 0.326 (fluctuations matter). Curie-Weiss law above <InlineMath latex="T_C" />:
+        β = 1/2. Actual 3D Ising: β ≈ 0.326 (fluctuations matter). Curie-Weiss law above <InlineMath latex="T_C" />:{' '}
         <InlineMath latex="\chi = C/(T - T_C)" />.
       </p>
 
