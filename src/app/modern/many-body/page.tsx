@@ -164,18 +164,20 @@ export default function ManyBodyPage() {
       </Definition>
 
       <PracticeProblems section="MB.1–MB.5 Many-Body Physics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={10} unit="eV" tolerance={0.30}
+        <InteractiveProblem n={1}
+          ask="the plasmon energy ℏω_p of copper, for n_e = 8.4×10²⁸ m⁻³" difficulty="easy"
+          answer={10.8} unit="eV" tolerance={0.05}
           hints={[
             'The plasmon frequency is ω_p = √(n_e e²/(ε₀ m_e)). For a typical metal n_e ~ 10²⁸–10²⁹ m⁻³, giving ω_p in the UV range.',
             'Convert ω_p from rad/s to eV using ℏω_p. For Cu with n_e = 8.4×10²⁸ m⁻³, ω_p ≈ 1.6×10¹⁶ rad/s ≈ 10 eV.',
           ]}
           problemText="Write the electron-electron Coulomb interaction in second-quantized form. Identify the Hartree and Fock contributions. Using n_e = 8.4×10²⁸ m⁻³ for copper, estimate the plasmon energy ℏω_p in eV."
-          solution={<>Second quantization: electron-electron Coulomb interaction. In first quantization: H_ee = ½ Σ_(i≠j) e²/(4πε₀|r_i - r_j|). Fourier expand: 1/|r-r'| = (1/V) Σ_q (4π/q²) e^(iq·(r-r')). In second quantization: H_ee = ½ Σ_(q≠0, σ, σ') (e²/(ε₀ V q²)) c†_(k+q,σ) c†_(k'-q,σ') c_(k',σ') c_(k,σ). The q=0 term is the neutralizing background (jellium model). Normal ordering eliminates self-interaction. Hartree term: k' = k, σ' = σ gives constant (uniform background). Exchange (Fock) term: swapping k↔k', σ↔σ'. Coulomb hole + screened exchange = GW. Physical meaning: the Fock term lowers the energy for parallel spins because the antisymmetric wavefunction keeps parallel-spin electrons apart (exchange-correlation hole). Exchange energy ~ -0.916/r_s Ry for the electron gas (per electron). Plasmon energy for Cu: ω_p = √(n_e e²/(ε₀ m_e)) = √(8.4×10²⁸ × (1.6×10⁻¹⁹)² / (8.85×10⁻¹² × 9.11×10⁻³¹)) ≈ 1.64×10¹⁶ rad/s → ℏω_p ≈ 10.8 eV ~ 10 eV.</>}>
+          solution={<>Second quantization: electron-electron Coulomb interaction. In first quantization: H_ee = ½ Σ_(i≠j) e²/(4πε₀|r_i - r_j|). Fourier expand: 1/|r-r'| = (1/V) Σ_q (4π/q²) e^(iq·(r-r')). In second quantization: H_ee = ½ Σ_(q≠0, σ, σ') (e²/(ε₀ V q²)) c†_(k+q,σ) c†_(k'-q,σ') c_(k',σ') c_(k,σ). The q=0 term is the neutralizing background (jellium model). Normal ordering eliminates self-interaction. Hartree term: k' = k, σ' = σ gives constant (uniform background). Exchange (Fock) term: swapping k↔k', σ↔σ'. Coulomb hole + screened exchange = GW. Physical meaning: the Fock term lowers the energy for parallel spins because the antisymmetric wavefunction keeps parallel-spin electrons apart (exchange-correlation hole). Exchange energy ~ -0.916/r_s Ry for the electron gas (per electron). Plasmon energy for Cu: ω_p = √(n_e e²/(ε₀ m_e)) = √(8.4×10²⁸ × (1.6×10⁻¹⁹)² / (8.85×10⁻¹² × 9.11×10⁻³¹)) ≈ 1.64×10¹⁶ rad/s → ℏω_p ≈ 10.8 eV.</>}>
           Write the electron-electron Coulomb interaction in second-quantized form. Identify the Hartree and Fock (exchange) contributions and give their physical interpretations.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the screening length of copper, for n_e = 8.4×10²⁸ m⁻³ and E_F = 7.0 eV" difficulty="medium"
           answer={0.55} unit="Å" tolerance={0.10}
           hints={[
             'Thomas-Fermi screening length: λ_TF = 1/q_TF where q_TF² = e² N(0)/ε₀ and N(0) = (3/2)n_e/E_F.',

@@ -92,6 +92,22 @@ for (const file of contentFiles) {
   }
 }
 
+// Tolerance is a fraction of the answer, so 0.5 accepts anything within 50%.
+const looseOnPurpose = ['modern/quantum-info', 'modern/neutrino-physics'];
+for (const file of contentFiles) {
+  const text = fs.readFileSync(file, 'utf8');
+  for (const match of text.matchAll(/<InteractiveProblem[\s\S]*?problemText=/g)) {
+    const answer = Number(/answer=\{([^}]+)\}/.exec(match[0])?.[1]);
+    const tolerance = Number(/tolerance=\{([^}]+)\}/.exec(match[0])?.[1] ?? 0.03);
+    if (!Number.isFinite(answer) || answer === 0) {
+      addFinding(fail, file, match.index, 'answer must be a number other than zero, because errors are measured relative to it');
+    }
+    if (tolerance > 0.15 && !looseOnPurpose.some(name => rel(file).includes(name))) {
+      addFinding(fail, file, match.index, `tolerance ${tolerance} accepts answers up to ${tolerance * 100}% out`);
+    }
+  }
+}
+
 const libText = walk(libDir).map(file => fs.readFileSync(file, 'utf8')).join('\n');
 const fieldNotesText = fs.readFileSync(path.join(libDir, 'fieldNotes.ts'), 'utf8');
 const builtTopicPattern = /\{[^{}]*built:\s*true[^{}]*\}/g;

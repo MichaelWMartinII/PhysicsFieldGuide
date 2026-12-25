@@ -169,7 +169,8 @@ export default function GreensFunctionsPage() {
       </Definition>
 
       <PracticeProblems section="GF.1–GF.5 Green's Functions">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the deflection u at x = L/2, taking L = 1" difficulty="easy"
           answer={0.125} unit="" tolerance={0.02}
           hints={['The solution for uniform source f=1 on [0,L] with pinned ends is u(x) = x(L−x)/2.', 'Evaluate u at the midpoint x = L/2 with L = 1.']}
           problemText="Find the Green's function for −d²G/dx² = δ(x−x') on [0,1] with G(0)=G(1)=0. Use it to solve for f=1. What is the deflection u at x = 1/2?"

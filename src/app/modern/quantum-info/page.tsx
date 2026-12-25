@@ -188,7 +188,8 @@ export default function QuantumInfoPage() {
           Describe quantum teleportation. Why doesn't it violate no-cloning or allow faster-than-light communication?
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="how many iterations are needed for N = 4" difficulty="medium"
           answer={1} unit="Grover iterations" tolerance={0.01}
           hints={['For N items, the number of Grover iterations needed is ⌊π√N/4⌋', 'For N = 4: π√4/4 = π/2 ≈ 1.57, so floor to 1 iteration gives probability 1']}
           problemText="How many Grover iterations are needed to find a marked item with certainty when searching N = 4 items?"
@@ -196,7 +197,8 @@ export default function QuantumInfoPage() {
           Apply one step of Grover's algorithm to search N = 4 items for a marked state. Show that a single iteration is sufficient to find the answer.
         </InteractiveProblem>
 
-        <InteractiveProblem n={4} difficulty="hard"
+        <InteractiveProblem n={4}
+          ask="the number of physical qubits, for a gate error rate of 0.1%. Any answer within 50% of ours counts" difficulty="hard"
           answer={12e6} unit="physical qubits" tolerance={0.5}
           hints={['With surface code distance d, you need ~2d² physical qubits per logical qubit (data + ancilla)', 'For 2048-bit RSA factoring, estimate ~6000 logical qubits and find d ≈ 27 for p = 0.1%']}
           problemText="Estimate the total number of physical qubits required to factor a 2048-bit RSA key using surface codes at a physical gate error rate of p = 0.1%, given a fault-tolerance threshold of p_th = 1%."

@@ -240,7 +240,8 @@ export default function QFTPage() {
           Show that the plane wave φ = e^(−ip·x) satisfies the Klein-Gordon equation if and only if E² = |p|² + m². What is the non-relativistic limit?
         </Problem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the size of the force per unit area" difficulty="medium"
           answer={1.3e-3} unit="Pa" tolerance={0.10}
           hints={[
             'The Casimir energy per unit area is ΔE/A = −ℏcπ²/(720a³). The force per unit area is F/A = −d(ΔE/A)/da = −ℏcπ²/(240a⁴).',
@@ -256,7 +257,8 @@ export default function QFTPage() {
           Analyze the spontaneous symmetry breaking for V(φ) = −μ²φ²/2 + λφ⁴/4. Find the vacuum expectation value, the mass of the Higgs-like mode, and identify the Goldstone boson.
         </Problem>
 
-        <InteractiveProblem n={4} difficulty="hard"
+        <InteractiveProblem n={4}
+          ask="the one-loop correction α/(2π)" difficulty="hard"
           answer={1.16e-3} unit="" tolerance={0.05}
           hints={[
             'The one-loop Schwinger correction to (g-2)/2 is Δ(g/2) = α/(2π). Evaluate this using α ≈ 1/137.',

@@ -163,7 +163,8 @@ export default function QuantumOpticsPage() {
       </Definition>
 
       <PracticeProblems section="QO.1–QO.5 Quantum Optics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="g⁽²⁾(0) for |2⟩" difficulty="easy"
           answer={0.5} unit="" tolerance={0.05}
           hints={['For Fock |n⟩: g⁽²⁾(0) = ⟨n(n−1)⟩/⟨n⟩² = n(n−1)/n².', 'For |2⟩: numerator = 2×1 = 2, denominator = 2² = 4.']}
           problemText="Calculate g^(2)(0) for the Fock state |2⟩. Recall g^(2)(0) = <n(n-1)>/<n>^2."

@@ -145,7 +145,8 @@ export default function CurvedSpacetimePage() {
       </Definition>
 
       <PracticeProblems section="CST.1–CST.4 QFT in Curved Spacetime">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the temperature of the 10¹² kg black hole" difficulty="easy"
           answer={1.2e11} unit="K" tolerance={0.15}
           hints={[
             'Use T_H = ℏc³/(8πGM k_B). For a solar-mass BH this gives 6.17×10⁻⁸ K, so T_H scales as M_☉/M.',
@@ -156,7 +157,8 @@ export default function CurvedSpacetimePage() {
           Calculate the Hawking temperature for (a) a solar-mass black hole, (b) a primordial black hole of mass 10¹² kg. Compare to the CMB temperature (2.7 K).
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the proper acceleration" difficulty="medium"
           answer={2.5e20} unit="m/s²" tolerance={0.10}
           hints={[
             'The Unruh temperature is T_U = ℏa/(2πk_B c). Rearrange for a: a = 2πk_B c T_U/ℏ.',

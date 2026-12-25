@@ -150,7 +150,8 @@ export default function GravitationalWavesPage() {
           Describe how the plus polarization of a gravitational wave deforms a ring of test masses. What is the antenna pattern F_+ for a Michelson interferometer?
         </Problem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the Hulse-Taylor merger time, for m₁ = 1.44 M☉, m₂ = 1.39 M☉, a₀ = 1.95×10⁹ m and e = 0.617, using the approximate factor (1 − e²)^(7/2)" difficulty="medium"
           answer={300} unit="Myr" tolerance={0.10}
           hints={[
             'Use the Peters formula: t_merger = 5a₀⁴c⁵/(256 G³ M²μ) for a circular orbit. For the Hulse-Taylor pulsar, m₁ = 1.44 M☉, m₂ = 1.39 M☉, semi-major axis a₀ ≈ 1.95×10⁹ m.',
@@ -161,7 +162,8 @@ export default function GravitationalWavesPage() {
           Derive the gravitational wave luminosity (Peters formula) for an equal-mass circular binary. Compute the merger timescale for the Hulse-Taylor pulsar.
         </InteractiveProblem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="H₀" difficulty="medium"
           answer={74} unit="km/s/Mpc" tolerance={0.05}
           hints={[
             'Use the Hubble law: H₀ = cz/D_L. Plug in c = 3×10⁵ km/s, z = 0.0099, D_L = 40 Mpc.',

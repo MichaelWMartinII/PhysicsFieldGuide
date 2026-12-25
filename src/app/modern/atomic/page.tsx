@@ -172,7 +172,7 @@ export default function AtomicPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
-          answer={657} unit="nm" tolerance={2}
+          answer={657} unit="nm" tolerance={0.01}
           hints={['ΔE = E₃ − E₂. λ = hc/ΔE. Use hc = 1240 eV·nm.']}
           problemText="Find the wavelength (nm) of the n=3→n=2 hydrogen transition."
           solution={<>ΔE = 1.889 eV. λ = 1240/1.889 = <strong>657 nm</strong></>}>

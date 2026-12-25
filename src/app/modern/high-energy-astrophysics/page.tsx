@@ -150,7 +150,8 @@ export default function HighEnergyAstrophysicsPage() {
       </Definition>
 
       <PracticeProblems section="HEA.1–HEA.4 High-Energy Astrophysics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the Eddington luminosity" difficulty="easy"
           answer={1.26e32} unit="W" tolerance={0.05}
           hints={[
             'L_Edd = 4πGMm_pc/σ_T. A convenient form: L_Edd = 1.26×10³¹ × (M/M_☉) W.',
@@ -166,7 +167,8 @@ export default function HighEnergyAstrophysicsPage() {
           Discuss the Tolman-Oppenheimer-Volkoff equation and the neutron star maximum mass. What is the Buchdahl limit and how do GW observations constrain the nuclear equation of state?
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="the cutoff energy, for M_Δ = 1.232 GeV, m_p = 0.938 GeV and T = 2.725 K" difficulty="medium"
           answer={2.5e20} unit="eV" tolerance={0.10}
           hints={[
             'Use threshold condition E_p E_γ = (M_Δ² - m_p²)c⁴/4 for head-on collision. M_Δ = 1.232 GeV, m_p = 0.938 GeV.',

@@ -190,7 +190,7 @@ export default function HydrogenSpectrum() {
             <button key={s.name} style={tabStyle(series === i)} onClick={() => { setSeries(i); setTransition(null); }}>{s.name}</button>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', fontFamily: 'system-ui', fontSize: '0.8rem', color: 'var(--muted)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', fontFamily: 'system-ui', fontSize: '0.8rem', color: 'var(--muted)' }}>
           <span>highlight:</span>
           {transitions.map(ni => (
             <button key={ni} style={tabStyle(transition?.ni === ni)} onClick={() => setTransition(t => t?.ni === ni ? null : { ni, nf })}>{ni}→{nf}</button>

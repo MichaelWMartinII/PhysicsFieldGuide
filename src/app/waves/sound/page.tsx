@@ -192,7 +192,7 @@ export default function SoundPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={89} unit="dB" tolerance={0.5}
+          answer={89} unit="dB" tolerance={0.01}
           hints={['β = 10 log(I/I₀). Inverse square: I at 10m = I at 1m / 100. Or subtract 20 dB.']}
           problemText="Sound is 109 dB at 1 m from a speaker. What is it at 10 m?"
           solution={<>I drops by factor 100 → β drops by 20 dB → 109 − 20 = <strong>89 dB</strong></>}>

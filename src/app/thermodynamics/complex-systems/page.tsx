@@ -167,7 +167,8 @@ export default function ComplexSystemsPage() {
           Analyze the Kuramoto model synchronization transition. Derive the critical coupling K_c = 2γ for a Lorentzian frequency distribution. Give two physical applications.
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="the entropy of the coin" difficulty="medium"
           answer={0.469} unit="bits" tolerance={0.05}
           hints={['Shannon entropy: H = −p log₂p − (1−p) log₂(1−p). With p = 0.9.', 'log₂(0.9) = ln(0.9)/ln(2) ≈ −0.152; log₂(0.1) ≈ −3.322. Compute H = 0.9×0.152 + 0.1×3.322.']}
           problemText="Calculate the Shannon entropy H (bits) of a biased coin with P(heads) = 0.9."

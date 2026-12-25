@@ -2,8 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { AutoMath } from './AutoMath';
+import { askTutor, TUTOR_OFFLINE, type TutorMessage as Message } from '@/lib/tutor';
 
-interface Message { role: 'user' | 'assistant'; content: string; }
 
 const DIFF_LABEL: Record<string, string> = {
   easy: 'Straightforward',
@@ -22,11 +22,13 @@ interface Props {
   solution: React.ReactNode;
   children: React.ReactNode;
   problemText: string;
+  /** What the answer box wants. Needed when the exercise has several parts. */
+  ask?: string;
 }
 
 export function InteractiveProblem({
   n, difficulty = 'medium', answer, tolerance = 0.03,
-  unit, hints, solution, children, problemText,
+  unit, hints, solution, children, problemText, ask,
 }: Props) {
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong' | 'revealed'>('idle');
@@ -66,56 +68,17 @@ export function InteractiveProblem({
     const userMsg: Message = { role: 'user', content: text };
     setChatMessages((p) => [...p, userMsg]);
     setChatLoading(true);
-    const assistantMsg: Message = { role: 'assistant', content: '' };
-    setChatMessages((p) => [...p, assistantMsg]);
+    setChatMessages((p) => [...p, { role: 'assistant', content: '' }]);
+    const show = (content: string) =>
+      setChatMessages((p) => [...p.slice(0, -1), { role: 'assistant', content }]);
 
     try {
-      const res = await fetch('https://elwinransom.michaelwmartinjr.com/api/demo/physics-hint', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          problem: problemText,
-          attempt: input || null,
-          unit,
-          messages: [...chatMessages, userMsg],
-        }),
-      });
-      if (!res.ok || !res.body) throw new Error();
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      outer: while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        for (const line of decoder.decode(value, { stream: true }).split('\n')) {
-          if (!line.startsWith('data: ')) continue;
-          let msg;
-          try {
-            msg = JSON.parse(line.slice(6).trim());
-          } catch {
-            continue;
-          }
-          if (msg.type === 'done') break outer;
-          if ((msg.type === 'token' || msg.type === 'error') && msg.content) {
-            // Errors (e.g. the daily limit) are shown as the tutor's reply.
-            const content: string = msg.content;
-            setChatMessages((prev) => {
-              const next = [...prev];
-              const last = next[next.length - 1];
-              next[next.length - 1] = {
-                ...last,
-                content: msg.type === 'error' ? content : last.content + content,
-              };
-              return next;
-            });
-          }
-        }
-      }
+      await askTutor(
+        { problem: problemText, attempt: input || null, unit, messages: [...chatMessages, userMsg] },
+        show,
+      );
     } catch {
-      setChatMessages((p) => {
-        const n2 = [...p];
-        n2[n2.length - 1] = { role: 'assistant', content: "The AI tutor runs on Michael's laptop and is offline right now. The problems still work — try the tutor again later." };
-        return n2;
-      });
+      show(TUTOR_OFFLINE);
     } finally {
       setChatLoading(false);
     }
@@ -136,15 +99,23 @@ export function InteractiveProblem({
         </div>
       </div>
 
+      {ask && (
+        <p style={{ margin: '0.65rem 0 0', fontSize: '0.88rem', fontFamily: 'system-ui, sans-serif', color: 'var(--text-strong)' }}>
+          <strong>Enter:</strong> <AutoMath>{ask}</AutoMath>
+        </p>
+      )}
+
       {/* Answer row */}
       {status !== 'correct' && status !== 'revealed' && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.65rem', fontFamily: 'system-ui, sans-serif' }}>
           <input
             type="number"
+            step="any"
+            aria-label={ask ? `Answer: ${ask}` : `Answer to exercise ${n}`}
             value={input}
             onChange={(e) => { setInput(e.target.value); setStatus('idle'); }}
             onKeyDown={(e) => e.key === 'Enter' && check()}
-            placeholder="Answer"
+            placeholder={Math.abs(answer) >= 1e5 || Math.abs(answer) < 1e-2 ? 'like 3.0e8' : 'Answer'}
             style={{
               width: '8rem',
               fontSize: '0.875rem',

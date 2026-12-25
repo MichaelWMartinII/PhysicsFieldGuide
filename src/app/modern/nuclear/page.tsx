@@ -144,7 +144,8 @@ export default function NuclearPage() {
       </Definition>
 
       <PracticeProblems section="N.1–N.3 Nuclear Physics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the binding energy per nucleon, for M(⁵⁶Fe) = 55.934939 u, m(¹H) = 938.783 MeV/c² and m_n = 939.565 MeV/c²" difficulty="easy"
           answer={8.79} unit="MeV/nucleon" tolerance={0.02}
           hints={['B = (Z m(¹H) + N m_n − M)c² with Z=26, N=30; use m(¹H)=938.783 MeV/c² (hydrogen atom mass), m_n=939.565 MeV/c², M(⁵⁶Fe)=55.934939 u', 'Convert M(⁵⁶Fe) to MeV/c²: multiply by 931.494 MeV/u; then B/A = B/56']}
           problemText="Calculate the binding energy per nucleon (in MeV/nucleon) for ⁵⁶Fe using M(⁵⁶Fe) = 55.934939 u, m(¹H) = 938.783 MeV/c² (hydrogen atomic mass), m_n = 939.565 MeV/c², and 1 u = 931.494 MeV/c²."
@@ -152,7 +153,8 @@ export default function NuclearPage() {
           Calculate the total binding energy and binding energy per nucleon for ⁵⁶Fe. Why is iron the endpoint of stellar nucleosynthesis?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="Q, for M(²³⁸U) = 238.0508 u, M(²³⁴Th) = 234.0436 u and M(⁴He) = 4.00260 u" difficulty="medium"
           answer={4.28} unit="MeV" tolerance={0.03}
           hints={['Q_α = [M(²³⁸U) − M(²³⁴Th) − M(⁴He)] × 931.5 MeV/u', 'Use M(²³⁸U) = 238.0508 u, M(²³⁴Th) = 234.0436 u, M(⁴He) = 4.00260 u']}
           problemText="Calculate the Q value (in MeV) for alpha decay of ²³⁸U → ²³⁴Th + ⁴He using atomic masses: M(²³⁸U) = 238.0508 u, M(²³⁴Th) = 234.0436 u, M(⁴He) = 4.00260 u, and 1 u = 931.5 MeV/c²."

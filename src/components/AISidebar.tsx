@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { useChapterPath } from '@/lib/useChapterPath';
 import { curriculum } from '@/lib/curriculum';
+import { askTutor, TUTOR_OFFLINE, type TutorMessage as Message } from '@/lib/tutor';
 
-interface Message { role: 'user' | 'assistant'; content: string; }
 
 function getTopicContext(pathname: string): string {
   for (const chapter of curriculum) {
@@ -18,7 +18,7 @@ function getTopicContext(pathname: string): string {
 }
 
 export default function AISidebar() {
-  const pathname = usePathname();
+  const pathname = useChapterPath();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -45,44 +45,17 @@ export default function AISidebar() {
     const userMsg: Message = { role: 'user', content: text };
     setMessages((prev) => [...prev, userMsg]);
     setLoading(true);
-    const history = [...messages, userMsg];
-    const assistantMsg: Message = { role: 'assistant', content: '' };
-    setMessages((prev) => [...prev, assistantMsg]);
+    setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+    const show = (content: string) =>
+      setMessages((prev) => [...prev.slice(0, -1), { role: 'assistant', content }]);
 
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history, topic }),
-      });
-      if (!res.body) throw new Error();
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        for (const line of decoder.decode(value, { stream: true }).split('\n')) {
-          if (!line.startsWith('data: ')) continue;
-          const data = line.slice(6).trim();
-          if (data === '[DONE]') break;
-          try {
-            const delta = JSON.parse(data).message?.content ?? JSON.parse(data).choices?.[0]?.delta?.content ?? '';
-            if (delta) {
-              setMessages((prev) => {
-                const next = [...prev];
-                next[next.length - 1] = { ...next[next.length - 1], content: next[next.length - 1].content + delta };
-                return next;
-              });
-            }
-          } catch {}
-        }
-      }
+      await askTutor(
+        { problem: `General question while reading: ${topic}`, attempt: null, unit: '', messages: [...messages, userMsg] },
+        show,
+      );
     } catch {
-      setMessages((prev) => {
-        const next = [...prev];
-        next[next.length - 1] = { role: 'assistant', content: 'Error reaching Ollama. Is it running?' };
-        return next;
-      });
+      show(TUTOR_OFFLINE);
     } finally {
       setLoading(false);
     }

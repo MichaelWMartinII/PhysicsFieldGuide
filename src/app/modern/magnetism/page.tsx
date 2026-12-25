@@ -155,8 +155,9 @@ export default function MagnetismPage() {
       </Definition>
 
       <PracticeProblems section="MG.1–MG.5 Magnetism">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={0.2e-3} unit="eV" tolerance={0.1}
+        <InteractiveProblem n={1}
+          ask="the exchange integral J" difficulty="easy"
+          answer={0.2} unit="meV" tolerance={0.1}
           hints={['From mean-field: T_C = 2zJS(S+1)/(3k_B), solve for J with z=12, S=7/2, T_C=292 K', 'J = 3k_B T_C / (2 × 12 × (7/2) × (9/2)); convert joules to eV by dividing by 1.6×10⁻¹⁹']}
           problemText="Gadolinium (J = 7/2, g = 2) has T_C = 292 K. Use the mean-field Curie-Weiss formula T_C = 2zJS(S+1)/(3k_B) with z = 12 to estimate the exchange integral J in meV."
           solution={<>Curie-Weiss law: χ = C/(T−T_C) above T_C. Plot 1/χ vs T → straight line with x-intercept at T_C and slope 1/C. Curie constant C = Nμ₀g²μ_B²J(J+1)/(3k_B) per mole. For Gd (S=7/2, L=0, J=7/2, g=2): C = 6.02×10²³×4π×10⁻⁷×4×(9.274×10⁻²⁴)²×(7/2)(9/2)/(3×1.38×10⁻²³) ≈ 7.82 emu·K/mol. T_C(Gd) = 292 K (measured). From Curie-Weiss: T_C = 2zJS(S+1)/(3k_B). For HCP Gd (z=12): J = 3×1.38×10⁻²³×292/(2×12×7/2×9/2) = 1.21×10⁻²⁰/378 = 3.2×10⁻²³ J = 0.2 meV. This is the nearest-neighbor RKKY exchange (itinerant electrons mediate the 4f-4f interaction): J_RKKY ∝ cos(2k_F r)/(k_F r)³ — oscillatory with distance. Measurements: χ vs T measured by SQUID (superconducting quantum interference device), sensitive to 10⁻¹² emu.</>}>
@@ -168,8 +169,9 @@ export default function MagnetismPage() {
           Derive the magnon dispersion ω_k ∝ k² for a Heisenberg ferromagnet and show that the low-temperature heat capacity is C ∝ T^(3/2).
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
-          answer={127.7e6} unit="Hz" tolerance={0.02}
+        <InteractiveProblem n={3}
+          ask="the proton Larmor frequency at 3 T, for γ = 2.675×10⁸ rad/(s·T)" difficulty="medium"
+          answer={127.7} unit="MHz" tolerance={0.02}
           hints={['Larmor frequency: ν_L = γH₀/(2π) with γ = 2.675×10⁸ rad/(s·T)', 'At H₀ = 3 T: ν_L = 2.675×10⁸ × 3 / (2π)']}
           problemText="Calculate the proton Larmor frequency (in MHz) at a clinical MRI field of H₀ = 3 T, given γ = 2.675×10⁸ rad/(s·T)."
           solution={<>MRI signal: magnetization M₀ = χ H₀ ∝ H₀/T. At H₀ = 3 T: ν_L = γ H₀/(2π) = 2.675×10⁸×3/(2π) = 127.7 MHz. Signal (from Faraday induction): V ∝ ω_L M₀ ∝ H₀². SNR ∝ H₀^(7/4) (including noise from coil resistance). At H₀=7T (research): SNR ∝ (7/3)^(7/4) = 2.33^(7/4) ≈ 4.4× better than 3T. Spatial encoding: gradient G_z applied → ν(z) = γ(H₀+G_z z)/(2π). RF pulse at ν(z₀) → selects slice at z₀. Phase encoding: gradient G_y for time τ → phase = γ G_y y τ. Frequency encoding: G_x during readout → ν(x) = γ(H₀+G_x x)/(2π). FID signal: S(t) = ∫∫ ρ(x,y) e^(iγG_x x t) e^(iφ_y(y)) e^(−t/T₂*) dx dy. 2D Fourier transform → image. Resolution: Δx = 2π/(γ G_x T_acq). For G_x = 10 mT/m, T_acq = 10 ms: Δx = 2π/(2.675×10⁸×0.01×0.01) = 0.23 mm.</>}>

@@ -148,18 +148,21 @@ export default function LawsPage() {
           before the theoretical tools to properly explain it even existed.
         </HistoryNote>
         in 1824 — decades before the first and second laws were formally stated.
+      </p>
 
       <ApplicationNote title="Why efficiency limits matter for power plants, EVs, and phone batteries">
         The Carnot efficiency <InlineMath latex="\eta = 1 - T_c/T_h" /> is the design ceiling for every heat engine ever built. A coal plant operating
         between 600°C (873 K) and 30°C (303 K) ambient has a Carnot limit of 65%; real plants achieve 40–45% because of
-        irreversibilities. Your phone battery heats up because lithium-ion cells are not Carnot-efficient — the irreversibility
-        dissipates as heat. EV charging is limited similarly: fast charging heats the battery because pushing current through
-        internal resistance is an irreversible process. Refrigerators and heat pumps run the Carnot cycle in reverse — their
+        irreversibilities. Batteries are different. They turn chemical energy straight into electrical work, so they are not
+        heat engines and the Carnot limit does not apply to them. That is one reason an electric car wastes far less energy than
+        a petrol one. The second law still takes a cut: pushing current through a battery&apos;s internal resistance is
+        irreversible, which is why phones warm up in use and fast charging heats an EV battery. Refrigerators and heat pumps run the Carnot cycle in reverse — their
         coefficient of performance is bounded by the same temperature ratio. Every cooling system design is a negotiation
         with thermodynamics.
       </ApplicationNote>
 
-      The <strong>Carnot
+      <p>
+        The <strong>Carnot
         cycle</strong> is the most efficient possible cycle operating between two temperature
         reservoirs. It consists of four reversible steps: isothermal expansion, adiabatic expansion,
         isothermal compression, and adiabatic compression.

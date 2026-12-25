@@ -160,7 +160,8 @@ export default function SuperconductivityPage() {
           Derive the London penetration depth λ_L from the London equations. Estimate λ_L for niobium (density n_s ≈ 5×10²⁸ m⁻³).
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the gap Δ(0) of lead, from the weak-coupling formula" difficulty="medium"
           answer={1.1} unit="meV" tolerance={0.15}
           hints={[
             'Use Δ(0) = 2ℏω_D exp(−1/(N(0)V)). First find N(0)V = 1/ln(1.13 Θ_D/T_c) for Pb with T_c = 7.2 K, Θ_D = 96 K.',

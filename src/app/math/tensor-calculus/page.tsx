@@ -181,7 +181,8 @@ export default function TensorCalculusPage() {
       </Definition>
 
       <PracticeProblems section="TC.1–TC.5 Tensor Calculus">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the number in front of 1/R² in the Ricci scalar" difficulty="easy"
           answer={2} unit="R⁻²" tolerance={0.02}
           hints={['In 2D, the only independent component is R_(θφθφ) = R² sin²θ.', 'Ricci scalar: R = 2 g^(θθ) g^(φφ) R_(θφθφ) = 2 R_(θφθφ) / det(g) — simplify to 2/R².']}
           problemText="Calculate the Ricci scalar R for a unit 2-sphere (R = 1 m). Enter the numerical prefactor in the result R = ?/R²."

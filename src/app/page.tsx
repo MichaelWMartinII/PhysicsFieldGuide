@@ -55,8 +55,8 @@ export default function Home() {
           Each chapter contains formal definitions, theorems, worked examples, and short field notes about
           how the ideas were discovered. Where a concept benefits from visualization, a live interactive
           simulation is embedded directly in the text. Practice exercises include numeric answer checking
-          with progressive hints. An AI tutor, running locally, knows what chapter you are reading and can
-          answer questions or work through problems with you.
+          with progressive hints. An AI tutor knows what chapter you are reading and can
+          answer questions or work through problems with you. It runs on my own machine, so it is sometimes offline.
         </p>
 
         <div className="book-actions">
@@ -131,7 +131,7 @@ export default function Home() {
         </div>
 
         <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border)', fontFamily: 'system-ui, sans-serif', fontSize: '0.75rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-          Each chapter includes simulations, worked examples, interactive exercises, and an AI tutor running locally via Ollama.
+          Each chapter includes simulations, worked examples, interactive exercises, and an AI tutor when it is online.
           Use the sidebar button (bottom-right) to open the tutor at any time.
         </div>
       </div>

@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useChapterPath } from '@/lib/useChapterPath';
 import { useState, useEffect } from 'react';
 import { curriculum } from '@/lib/curriculum';
 
 export default function CurriculumNav() {
-  const pathname = usePathname();
+  const pathname = useChapterPath();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);

@@ -174,7 +174,8 @@ export default function ComputationalPage() {
       </Definition>
 
       <PracticeProblems section="CP.1–CP.5 Computational Physics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the small-angle period T, using g = 9.8 m/s²" difficulty="easy"
           answer={2.007} unit="s" tolerance={0.01}
           hints={['Small-angle period: T = 2π√(L/g). With L = 1 m and g = 9.8 m/s².', 'The large-amplitude correction adds ~4% at θ₀ = 45°, making T ≈ 2.09 s.']}
           problemText="A simple pendulum has length L = 1 m. What is the small-angle period T in seconds? Then estimate the large-amplitude correction for θ₀ = π/4."

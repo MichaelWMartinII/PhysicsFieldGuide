@@ -165,7 +165,8 @@ export default function BiophysicsPage() {
       </Definition>
 
       <PracticeProblems section="BP.1–BP.5 Biophysics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the force at 50% extension" difficulty="easy"
           answer={0.103} unit="pN" tolerance={0.10}
           hints={[
             'WLC formula: F = (k_B T/ℓ_p) × [x/L + 1/(4(1−x/L)²) − 1/4]. At 50% extension, x/L = 0.5.',
@@ -176,7 +177,8 @@ export default function BiophysicsPage() {
           Apply the WLC model to DNA (ℓ_p = 50 nm, L = 3400 nm) and calculate the force at 50% and 90% extension. Sketch the force-extension curve.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="V_m, for [K] = 140 in, 5 out; [Na] = 12 in, 145 out; [Cl] = 4 in, 120 out (mM); and P_K : P_Na : P_Cl = 1 : 0.04 : 0.45" difficulty="medium"
           answer={-70} unit="mV" tolerance={0.05}
           hints={[
             'Goldman equation: V_m = (k_B T/e) ln[(P_K[K]_out + P_Na[Na]_out + P_Cl[Cl]_in)/(P_K[K]_in + P_Na[Na]_in + P_Cl[Cl]_out)].',

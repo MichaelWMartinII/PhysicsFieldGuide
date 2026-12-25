@@ -144,7 +144,8 @@ export default function NeutrinoPhysicsPage() {
       </Definition>
 
       <PracticeProblems section="NU.1–NU.4 Neutrino Physics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the survival probability, averaged over the rapid oscillations" difficulty="easy"
           answer={0.57} unit="" tolerance={0.05}
           hints={[
             'The phase argument 1.267 × Δm² × L / E is enormous (≈ 10⁶) for solar neutrinos, so the sin² term averages to ½.',
@@ -155,7 +156,8 @@ export default function NeutrinoPhysicsPage() {
           Calculate the ν_e survival probability for solar ⁸B neutrinos (E = 10 MeV, L = 1.5×10⁸ km) using two-flavor vacuum oscillation with Δm²(12) = 7.5×10⁻⁵ eV² and sin²(2θ) = 0.855.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the electron density at resonance, for Δm² = 7.5×10⁻⁵ eV² and cos 2θ₁₂ = 0.39" difficulty="medium"
           answer={1e25} unit="cm⁻³" tolerance={0.30}
           hints={[
             'MSW resonance condition: 2E√2 G_F n_e = Δm² cos2θ. Solve for n_e.',

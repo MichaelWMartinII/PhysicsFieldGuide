@@ -170,7 +170,8 @@ export default function CosmologyPage() {
       </Definition>
 
       <PracticeProblems section="CO.1–CO.5 Cosmology">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the photon number density" difficulty="easy"
           answer={4.08e8} unit="m⁻³" tolerance={0.05}
           hints={['Use n_γ = 2ζ(3)/π² × (k_B T/ℏc)³ with ζ(3) = 1.202', 'First compute k_B T/(ℏc) = 1.38×10⁻²³ × 2.7255 / (1.055×10⁻³⁴ × 3×10⁸) ≈ 1188 m⁻¹']}
           problemText="Calculate the CMB photon number density at T₀ = 2.7255 K using the Bose-Einstein formula n_γ = 2ζ(3)/π² × (k_BT/ℏc)³."

@@ -1,11 +1,11 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { useChapterPath } from '@/lib/useChapterPath';
 import { fieldNotes } from '@/lib/fieldNotes';
 import { HistoryNote } from './HistoryNote';
 
 export function ChapterFieldNote() {
-  const pathname = usePathname();
+  const pathname = useChapterPath();
   const note = fieldNotes[pathname];
 
   if (!note) {

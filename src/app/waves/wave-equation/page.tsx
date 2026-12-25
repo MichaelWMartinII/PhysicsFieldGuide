@@ -152,7 +152,8 @@ export default function WaveEquationPage() {
       </Definition>
 
       <PracticeProblems section="WE.1–WE.5 The Wave Equation">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the wave speed" difficulty="easy"
           answer={374} unit="m/s" tolerance={0.02}
           hints={['Wave speed on a string: v = √(T/μ). T = 70 N, μ = 5×10⁻⁴ kg/m.']}
           problemText="A guitar string (L = 65 cm, tension = 70 N, μ = 5×10⁻⁴ kg/m). Find the wave speed in m/s."

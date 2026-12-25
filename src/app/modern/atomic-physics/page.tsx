@@ -178,7 +178,8 @@ export default function AtomicPhysicsPage() {
       </Definition>
 
       <PracticeProblems section="AT.1–AT.5 Atomic Physics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the 2p splitting as a frequency" difficulty="easy"
           answer={10.9e9} unit="Hz" tolerance={0.05}
           hints={['The fine structure splitting goes as ΔE_FS ∝ α² × |E_n|; for n=2: ΔE ≈ (α²/4) × 3.4 eV × 1', 'Convert eV to Hz: divide by h = 4.136×10⁻¹⁵ eV·s']}
           problemText="Calculate the fine structure splitting (in Hz) between the 2p_(3/2) and 2p_(1/2) states of hydrogen using the Dirac formula with α = 1/137 and E_2 = −3.4 eV."
@@ -186,12 +187,13 @@ export default function AtomicPhysicsPage() {
           Calculate the fine structure splitting between the 2p_(3/2) and 2p_(1/2) states of hydrogen. How does the Lamb shift compare?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the energy from the unscreened 1s² estimate, 2E₁ₛ + J" difficulty="medium"
           answer={-74.8} unit="eV" tolerance={0.05}
           hints={['Each 1s electron in Z=2 helium has energy E_1s = −Z²/2 = −2 a.u. = −54.4 eV', 'Add the direct Coulomb repulsion J = (5/8)Z a.u. = 1.25 a.u. = 34.0 eV; convert total to eV (1 a.u. = 27.2 eV)']}
-          problemText="Estimate the Hartree-Fock ground state energy of helium (Z = 2), including the electron-electron Coulomb repulsion J = (5/8)Z a.u., and express the result in eV."
-          solution={<>Hartree-Fock estimate for helium: use ψ(1,2) = ψ_1s(1)ψ_1s(2) times a spin singlet. Each hydrogenic 1s electron with Z=2 has E_1s = −Z²/2 = −2 a.u. The direct Coulomb repulsion for two 1s orbitals is J = (5/8)Z = 1.25 a.u.; the exchange term vanishes for opposite spins in the same spatial orbital. Thus E_HF ≈ 2(−2) + 1.25 = <strong>−2.75 a.u. = −74.8 eV</strong>. The experimental nonrelativistic ground-state energy is about −2.904 a.u. = −79.0 eV, so the correlation energy is −2.904 − (−2.75) = <strong>−0.154 a.u. ≈ −4.2 eV</strong>. Hartree-Fock captures most of the total energy but misses electron correlation, which is chemically important.</>}>
-          Estimate the ground state energy of helium using the Hartree-Fock method. What is the correlation energy and why is it important in chemistry?
+          problemText="Estimate the ground state energy of helium (Z = 2) with both electrons in the unscreened 1s orbital, including the electron-electron Coulomb repulsion J = (5/8)Z a.u., and express the result in eV."
+          solution={<>Start with the simplest version of the method: put both electrons in the unscreened Z=2 orbital, ψ(1,2) = ψ_1s(1)ψ_1s(2) times a spin singlet. Each hydrogenic 1s electron with Z=2 has E_1s = −Z²/2 = −2 a.u. The direct Coulomb repulsion for two 1s orbitals is J = (5/8)Z = 1.25 a.u.; the exchange term vanishes for opposite spins in the same spatial orbital. Thus E ≈ 2(−2) + 1.25 = <strong>−2.75 a.u. = −74.8 eV</strong>. Full Hartree-Fock also lets the orbital relax as each electron screens the nucleus from the other, which lowers the energy to −2.862 a.u. = −77.9 eV. The exact nonrelativistic energy is −2.904 a.u. = −79.0 eV. Correlation energy is measured from the Hartree-Fock limit, not from the first estimate: −2.904 − (−2.862) = <strong>−0.042 a.u. ≈ −1.1 eV</strong>. That is only about 1.4% of the total, but it is about a quarter of a typical 4–5 eV chemical bond, so chemistry can’t ignore it.</>}>
+          Estimate the ground state energy of helium with both electrons in the unscreened Z = 2 orbital, the starting point for Hartree-Fock. What is the correlation energy and why is it important in chemistry?
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"

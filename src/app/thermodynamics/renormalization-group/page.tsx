@@ -187,7 +187,8 @@ export default function RenormalizationGroupPage() {
       </Definition>
 
       <PracticeProblems section="RG.1–RG.5 Renormalization Group">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the upper critical dimension" difficulty="easy"
           answer={4} unit="(upper critical dimension)" tolerance={0.02}
           hints={['The hyperscaling relation dν = 2 − α holds for d ≤ d_uc. Mean-field gives ν = 1/2, α = 0.', 'Set d × (1/2) = 2 − 0 to find the upper critical dimension d_uc.']}
           problemText="Using the mean-field exponents ν = 1/2 and α = 0, find the upper critical dimension d_uc where mean-field theory becomes exact (dν = 2 − α)."
@@ -195,10 +196,11 @@ export default function RenormalizationGroupPage() {
           Verify the scaling relations α + 2β + γ = 2 and dν = 2 − α using the 3D Ising exponents α = 0.110, β = 0.326, γ = 1.237, ν = 0.630. What is the upper critical dimension?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
-          answer={0.4407} unit="" tolerance={0.02}
-          hints={['The exact 2D Ising critical coupling follows from the Onsager solution: K_c = ln(1 + √2)/2.', 'Evaluate ln(1 + √2)/2 ≈ ln(2.414)/2.']}
-          problemText="What is the exact critical coupling K_c for the 2D Ising model from Onsager's solution (K_c = ln(1+√2)/2)? Enter the numerical value."
+        <InteractiveProblem n={2}
+          ask="the Migdal-Kadanoff value of K_c" difficulty="medium"
+          answer={0.3047} unit="" tolerance={0.02}
+          hints={['Moving bonds doubles the coupling to 2K. Summing out the middle spin then gives tanh K′ = tanh²(2K).', 'K_c is the fixed point where K′ = K. Solve K = arctanh(tanh²(2K)) by bisection between 0.1 and 0.6.']}
+          problemText="Apply the Migdal-Kadanoff real-space RG to the 2D Ising model with b = 2. Find the approximate critical coupling K_c, the fixed point of K' = arctanh(tanh²(2K)). The exact Onsager value is 0.4407."
           solution={<>Real-space RG for 2D Ising (Migdal-Kadanoff): approximate decimation. Bond-moving approximation: move bonds to chains, then decimate. For b=2 decimation on square lattice: K' = arctanh(tanh²(2K)) (double bonds then decimate). Fixed point: K'=K → numerically K_c ≈ 0.3047. Exact Onsager: K_c = ln(1+√2)/2 = 0.4407. Error ∼30% from Migdal-Kadanoff approximation. Better: block RG (2×2 blocks). Even better: numerical RG (Wilson, DMRG). Correlation length exponent: at K_c, K' − K_c ≈ b^(1/ν)(K − K_c). Taking derivative: ∂K'/∂K|_(K_c) = b^(1/ν). For Migdal-Kadanoff: slope ≈ 1.68 at K_c with b=2 → ν = ln(2)/ln(1.68) = 1.34. Exact: ν = 1. This approximate RG captures the qualitative physics (phase transition exists, exponent ~1) but misses the exact values.</>}>
           Apply the Migdal-Kadanoff real-space RG to the 2D Ising model with b=2. Find the approximate K_c and compare to the exact Onsager value K_c = ln(1+√2)/2.
         </InteractiveProblem>

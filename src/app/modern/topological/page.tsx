@@ -184,10 +184,11 @@ export default function TopologicalPage() {
       </Definition>
 
       <PracticeProblems section="TP.1–TP.5 Topological Phases">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={-3.14159} unit="radians" tolerance={0.05}
+        <InteractiveProblem n={1}
+          ask="the size of the phase for the equatorial loop" difficulty="easy"
+          answer={3.14159} unit="radians" tolerance={0.05}
           hints={['The Berry phase for a spin-½ around a loop subtending solid angle Ω is γ = −Ω/2', 'An equatorial loop (θ = π/2) on the unit sphere subtends solid angle Ω = 2π']}
-          problemText="Calculate the Berry phase γ acquired by a spin-½ particle when its quantization axis traces an equatorial loop (solid angle Ω = 2π) on the Bloch sphere."
+          problemText="Calculate the Berry phase γ acquired by a spin-½ particle when its quantization axis traces an equatorial loop (solid angle Ω = 2π) on the Bloch sphere. Give its size."
           solution={<>Berry phase for a spin-½ in a magnetic field B = B(sin θ cos φ, sin θ sin φ, cos θ). The ground state |+;n̂⟩ precesses as B rotates. Berry phase for a closed loop C on the unit sphere: γ = −½ Ω(C) where Ω is the solid angle subtended. For equatorial loop (θ = π/2): Ω = 2π → γ = −π. For general solid angle Ω: γ = −Ω/2. This half-integer is the signature of spin-½. Berry curvature: Ω_k = −σ/(2r³) — monopole of strength −½ at origin in parameter space (the Dirac monopole in disguise). Physical consequence: Aharonov-Bohm-like phase in spin systems; measured via neutron interferometry. The ±π phase difference between spin-up and spin-down after a 2π rotation (spinor sign change) is this Berry phase.</>}>
           Calculate the Berry phase for a spin-½ particle when its quantization axis traces a closed loop of solid angle Ω on the Bloch sphere. What is the result for an equatorial loop?
         </InteractiveProblem>
@@ -197,10 +198,11 @@ export default function TopologicalPage() {
           Compute the Chern number for the 2D massive Dirac Hamiltonian H = v_F(k_x σ_x + k_y σ_y) + m σ_z. Show it changes at m = 0.
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
-          answer={17e-3} unit="eV" tolerance={0.05}
-          hints={['Cyclotron frequency: ω_c = eB/m* with m* = 0.07×9.11×10⁻³¹ kg and B = 10 T', 'Landau level spacing: ℏω_c, then convert joules to eV by dividing by 1.6×10⁻¹⁹']}
-          problemText="Calculate the Landau level spacing ℏω_c in eV for GaAs (m* = 0.07 m_e) in a perpendicular magnetic field B = 10 T."
+        <InteractiveProblem n={3}
+          ask="the spacing ℏω_c between levels for this GaAs sample" difficulty="medium"
+          answer={16.5} unit="meV" tolerance={0.05}
+          hints={['Cyclotron frequency: ω_c = eB/m* with m* = 0.07×9.11×10⁻³¹ kg and B = 10 T', 'Landau level spacing: ℏω_c, then convert joules to meV by dividing by 1.6×10⁻²²']}
+          problemText="Calculate the Landau level spacing ℏω_c in meV for GaAs (m* = 0.07 m_e) in a perpendicular magnetic field B = 10 T."
           solution={<>Landau levels in a magnetic field B = Bẑ. Hamiltonian: H = (p + eA)²/(2m). In Landau gauge A = (0, Bx, 0): H = p_x²/(2m) + (p_y + eBx)²/(2m). Let ky = k (good quantum number). H = p_x²/(2m) + ½m ω_c²(x − k l_B²)² where l_B = √(ℏ/eB) (magnetic length), ω_c = eB/m. This is SHO centered at X_0 = k l_B². Energy: E_n = ℏω_c(n + ½), n = 0,1,2... (Landau levels). Degeneracy: N = Area/(2π l_B²) = eBArea/(h) per Landau level per spin. Filling factor ν = n_e/(eB/h) = number of filled Landau levels = integer for IQHE. For B=10T, m*=0.07m_e (GaAs): ω_c = 1.6×10⁻¹⁹×10/(0.07×9.11×10⁻³¹) = 2.5×10¹³ rad/s. Level spacing ℏω_c = 17 meV ≫ k_BT at T=4K (0.35 meV). IQHE requires T ≪ ℏω_c/k_B ≈ 200 K.</>}>
           Derive the Landau level spectrum in a perpendicular magnetic field. What is the degeneracy per level? At what temperature does the IQHE occur for GaAs (m* = 0.07m_e) in B = 10 T?
         </InteractiveProblem>

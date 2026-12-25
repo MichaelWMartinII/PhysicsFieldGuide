@@ -163,7 +163,8 @@ export default function NonlinearOpticsPage() {
           Describe spontaneous parametric down-conversion (SPDC) for producing entangled photon pairs. What are the energy and momentum conservation conditions? How are the photons entangled?
         </Problem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="the pulse duration T₀" difficulty="medium"
           answer={124} unit="ps" tolerance={0.05}
           hints={['Soliton condition N = 1: γ P₀ T₀² / |β₂| = 1, so T₀ = √(|β₂| / (γ P₀)).', 'With γ = 1.3×10⁻³ W⁻¹m⁻¹ (= 1.3 W⁻¹km⁻¹), |β₂| = 2×10⁻²⁶ s²/m (= 20 ps²/km), P₀ = 1×10⁻³ W.']}
           problemText="Find the fundamental soliton pulse duration T₀ (ps) for P₀ = 1 mW in single-mode fiber with β₂ = −20 ps²/km and γ = 1.3 W⁻¹km⁻¹."

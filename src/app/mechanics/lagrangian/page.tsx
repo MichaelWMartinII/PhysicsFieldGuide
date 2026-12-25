@@ -155,7 +155,8 @@ export default function LagrangianPage() {
       </Definition>
 
       <PracticeProblems section="L.1–L.3 Lagrangian Mechanics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the size of the acceleration when α = 30°" difficulty="easy"
           answer={4.91} unit="m/s²" tolerance={0.02}
           hints={['Lagrange gives ẍ = −g sin α. There is no normal force in the equation — it drops out.']}
           problemText="A bead slides frictionlessly on a wire inclined at α = 30°. The Euler-Lagrange equation gives ẍ = −g sin α. Find the magnitude of acceleration (m/s²)."

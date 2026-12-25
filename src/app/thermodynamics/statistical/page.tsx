@@ -160,7 +160,8 @@ export default function StatisticalPage() {
       </Definition>
 
       <PracticeProblems section="S.1–S.4 Statistical Mechanics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="C_v for one mole" difficulty="easy"
           answer={12.47} unit="J/(mol·K)" tolerance={0.02}
           hints={['Equipartition: ½k_B T per degree of freedom. Monatomic gas has 3 translational DOF. Cv = dU/dT.']}
           problemText="Using equipartition, find Cv (in J/(mol·K)) for a monatomic ideal gas (1 mole)."

@@ -162,7 +162,8 @@ export default function NonequilibriumPage() {
           Show how the Boltzmann equation yields Navier-Stokes equations in the hydrodynamic limit. What determines the shear viscosity of a dilute gas?
         </Problem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="D, for a grain of radius 1 μm and η = 10⁻³ Pa·s" difficulty="medium"
           answer={2.2e-13} unit="m²/s" tolerance={0.1}
           hints={['Use the Einstein-Stokes formula: D = k_B T / (6π η R).', 'With k_B = 1.38×10⁻²³ J/K, T = 300 K, η_water = 10⁻³ Pa·s, R = 1×10⁻⁶ m.']}
           problemText="Calculate the diffusion coefficient D (m²/s) for a pollen grain of radius R = 1 μm in water at T = 300 K. (η_water = 1e-3 Pa·s)"

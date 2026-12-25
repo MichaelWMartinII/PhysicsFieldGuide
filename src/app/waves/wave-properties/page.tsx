@@ -151,7 +151,8 @@ export default function WavePropertiesPage() {
       </Definition>
 
       <PracticeProblems section="9.1–9.4 Waves">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the frequency" difficulty="easy"
           answer={500} unit="Hz" tolerance={0.02}
           hints={['v = fλ → f = v/λ', 'v = 340 m/s, λ = 0.68 m']}
           problemText="A sound wave in air (v = 340 m/s) has wavelength λ = 68 cm. Find its frequency in Hz."
@@ -159,7 +160,8 @@ export default function WavePropertiesPage() {
           A sound wave in air (v = 340 m/s) has wavelength λ = 68 cm. Find its frequency, period, and wave number.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
+        <InteractiveProblem n={2}
+          ask="the wavelength" difficulty="easy"
           answer={0.773} unit="m" tolerance={0.02}
           hints={['λ = v/f = 340/440', 'ω = 2πf, k = ω/v = 2πf/v, λ = 2π/k']}
           problemText="A 440 Hz sound wave travels at 340 m/s. Find its wavelength in meters."

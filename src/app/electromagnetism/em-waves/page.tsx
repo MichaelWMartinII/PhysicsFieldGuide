@@ -166,7 +166,8 @@ export default function EMWavesPage() {
       </Definition>
 
       <PracticeProblems section="W.1–W.4 EM Wave Propagation">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="E₀, the peak electric field" difficulty="easy"
           answer={1013} unit="V/m" tolerance={0.03}
           hints={['I = ½cε₀E₀² → E₀ = √(2I/cε₀)', 'I = 1361 W/m², c = 3×10⁸ m/s, ε₀ = 8.85×10⁻¹² F/m']}
           problemText="The solar constant is I = 1361 W/m². Find E₀ (peak electric field amplitude) in V/m."

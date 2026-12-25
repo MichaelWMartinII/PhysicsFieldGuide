@@ -146,7 +146,8 @@ export default function FluidMechanicsPage() {
       </Definition>
 
       <PracticeProblems section="FM.1–FM.4 Fluid Mechanics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the volume flow rate Q" difficulty="easy"
           answer={1.8} unit="L/s" tolerance={0.05}
           hints={['Use continuity A₁v₁ = A₂v₂ and Bernoulli P₁ + ½ρv₁² = P₂ + ½ρv₂².', 'ΔP = ½ρ v₁²((r₁/r₂)⁴ − 1). Solve for v₁ then Q = A₁ v₁. With r₁ = 5 cm, r₂ = 2 cm, (r₁/r₂)⁴ = 39.1.']}
           problemText="A Venturi meter has upstream radius 5 cm, throat radius 2 cm, and pressure difference 1000 Pa. Find the volume flow rate Q in L/s for water (ρ = 1000 kg/m³)."

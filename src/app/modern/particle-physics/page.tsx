@@ -144,7 +144,8 @@ export default function ParticlePhysicsPage() {
           Identify the quark content of: (a) Σ⁺ (Q=+1, S=−1, B=1), (b) K⁰ (Q=0, S=+1, B=0), (c) Ω⁻ (Q=−1, S=−3, B=1). Why was the Ω⁻ discovery significant?
         </Problem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="Γ(π → eν) / Γ(π → μν), before radiative corrections" difficulty="medium"
           answer={1.28e-4} unit="" tolerance={0.05}
           hints={['Helicity suppression: the rate is proportional to m_lepton²', 'Ratio = (m_e/m_μ)² × [(m_π² − m_e²)/(m_π² − m_μ²)]²; use m_e = 0.511 MeV, m_μ = 105.7 MeV, m_π = 139.6 MeV']}
           problemText="Calculate the ratio Γ(π⁺ → e⁺νe) / Γ(π⁺ → μ⁺νμ) using the helicity suppression formula. Use m_e = 0.511 MeV, m_μ = 105.7 MeV, m_π = 139.6 MeV."
@@ -152,7 +153,8 @@ export default function ParticlePhysicsPage() {
           Why does π⁺ → e⁺ + νe have a much smaller rate than π⁺ → μ⁺ + νμ, even though the electron is lighter? Calculate the ratio.
         </InteractiveProblem>
 
-        <InteractiveProblem n={3} difficulty="medium"
+        <InteractiveProblem n={3}
+          ask="the W mass, for M_Z = 91.19 GeV" difficulty="medium"
           answer={80.0} unit="GeV" tolerance={0.02}
           hints={['From the Higgs mechanism: M_W = M_Z cos θ_W', 'Use M_Z = 91.19 GeV and sin²θ_W = 0.231, so cos θ_W = √(1 − 0.231)']}
           problemText="Predict the W boson mass (in GeV) from M_Z = 91.19 GeV and the Weinberg angle sin²θ_W = 0.231 using M_W = M_Z cos θ_W."

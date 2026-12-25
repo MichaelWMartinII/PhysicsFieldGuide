@@ -159,7 +159,8 @@ export default function SpecialFunctionsPage() {
       </Definition>
 
       <PracticeProblems section="SF.1–SF.5 Special Functions">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the value of the integral" difficulty="easy"
           answer={1.329} unit="" tolerance={0.02}
           hints={['Use t = x² to write ∫₀^∞ x⁴ e^(−x²) dx = ∫₀^∞ t^(3/2) e^(−t) dt / 2 = Γ(5/2)/2.', 'Γ(5/2) = (3/2)(1/2)Γ(1/2) = (3/4)√π, so ∫_{-∞}^{∞} x⁴ e^(−x²) dx = 2[Γ(5/2)/2] = 3√π/4 ≈ 1.329.']}
           problemText="Evaluate ∫_{-∞}^{∞} x⁴ e^{-x²} dx using Γ(1/2) = √π. Express as a decimal rounded to 3 significant figures."
@@ -167,7 +168,8 @@ export default function SpecialFunctionsPage() {
           Prove that Γ(1/2) = √π using a 2D Gaussian integral. Use this to evaluate ∫(−∞ to ∞) x⁴ e^(−x²) dx.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the TM₀₁ cutoff frequency" difficulty="medium"
           answer={11.5} unit="GHz" tolerance={0.05}
           hints={['The first zero of J₀ is x₀₁ = 2.405. The cutoff wavenumber k_c = 2.405/a.', 'Cutoff frequency f_c = c k_c / (2π). With a = 0.01 m and c = 3×10⁸ m/s.']}
           problemText="Find the cutoff frequency (GHz) for the TM₀₁ mode in a circular metallic waveguide of radius a = 1 cm."

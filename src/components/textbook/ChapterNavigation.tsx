@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useChapterPath } from '@/lib/useChapterPath';
 import { curriculum } from '@/lib/curriculum';
 
 const builtTopics = curriculum.flatMap((chapter) =>
@@ -15,7 +15,7 @@ const builtTopics = curriculum.flatMap((chapter) =>
 );
 
 export function ChapterNavigation() {
-  const pathname = usePathname();
+  const pathname = useChapterPath();
   const currentIndex = builtTopics.findIndex((topic) => topic.href === pathname);
 
   if (currentIndex < 0) {

@@ -163,7 +163,7 @@ export default function GeometricOpticsPage() {
 
       <PracticeProblems section="19.1–19.3 Geometric Optics">
         <InteractiveProblem n={1} difficulty="easy"
-          answer={27.7} unit="°" tolerance={0.5}
+          answer={27.7} unit="°" tolerance={0.015}
           hints={['Snell\'s law: sin θ₂ = n₁ sin θ₁ / n₂ = sin(45°)/1.52']}
           problemText="Light in air hits glass (n=1.52) at 45°. Find the refraction angle (degrees)."
           solution={<>sin θ₂ = sin45°/1.52 = 0.465 → θ₂ = arcsin(0.465) = <strong>27.7°</strong></>}>
@@ -179,7 +179,7 @@ export default function GeometricOpticsPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={41.8} unit="°" tolerance={0.5}
+          answer={41.8} unit="°" tolerance={0.015}
           hints={['θ_c = arcsin(n₂/n₁) = arcsin(1.0/1.5)']}
           problemText="Find the critical angle (degrees) for glass (n=1.5) to air."
           solution={<>θ_c = arcsin(1/1.5) = arcsin(0.667) = <strong>41.8°</strong></>}>

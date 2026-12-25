@@ -157,7 +157,8 @@ export default function ScatteringPage() {
       </Definition>
 
       <PracticeProblems section="SC.1–SC.5 Scattering Theory">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the low-energy cross section as a multiple of πa²" difficulty="easy"
           answer={4} unit="× πa²" tolerance={0.05}
           hints={['At low energy ka ≪ 1, only s-wave (l=0) contributes: δ₀ ≈ −ka, so Im f(0) = ka²', 'Apply the optical theorem: σ = (4π/k) × Im f(0) = 4πa², which is how many times the geometric cross section πa²?']}
           problemText="Show that the low-energy total cross section for a hard sphere of radius a is σ = 4πa². Express your answer as a multiple of the geometric cross section πa²."
@@ -165,7 +166,8 @@ export default function ScatteringPage() {
           Verify the optical theorem σ = (4π/k) Im f(0) for s-wave scattering from a hard sphere of radius a at low energy.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the range 1/μ for pion exchange, for m_π c² = 140 MeV" difficulty="medium"
           answer={1.4} unit="fm" tolerance={0.05}
           hints={['The Yukawa range is R = 1/μ where μ = m_π c/ℏ', 'Use m_π c² = 140 MeV and ℏc = 197.3 MeV·fm to get μ = 140/197.3 fm⁻¹']}
           problemText="The nuclear force is modeled by a Yukawa potential V = V₀ e^(−μr)/r with μ = m_π c/ℏ. Calculate the range R = 1/μ in fm using m_π c² = 140 MeV and ℏc = 197.3 MeV·fm."

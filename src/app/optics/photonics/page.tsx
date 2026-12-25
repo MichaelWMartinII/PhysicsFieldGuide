@@ -144,7 +144,8 @@ export default function PhotonicsPage() {
       </Definition>
 
       <PracticeProblems section="PH.1–PH.4 Photonics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the V-number" difficulty="easy"
           answer={2.26} unit="" tolerance={0.05}
           hints={['NA = √(n₁² − n₂²) = √(1.4677² − 1.4624²).', 'V = π d NA / λ with d = 9×10⁻⁶ m and λ = 1.55×10⁻⁶ m.']}
           problemText="A single-mode fiber has n₁ = 1.4677, n₂ = 1.4624, core diameter d = 9 μm. What is the V-number at λ = 1.55 μm?"

@@ -118,7 +118,8 @@ export default function MomentumPage() {
       </Definition>
 
       <PracticeProblems section="5.1–5.2 Momentum">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the average force" difficulty="easy"
           answer={5800} unit="N" tolerance={0.02}
           hints={['Impulse J = Δp = p_f − p_i. The ball reverses, so J = 2mv. Then F_avg = J/Δt.']}
           problemText="A 145 g baseball moving at 40 m/s is hit straight back at 40 m/s. Contact time is 2 ms. Find the average force (N) during contact."
@@ -126,7 +127,8 @@ export default function MomentumPage() {
           A 145 g baseball moving at 40 m/s is hit straight back at 40 m/s. Contact time is 2 ms. Find (a) the impulse and (b) the average force during contact.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
+        <InteractiveProblem n={2}
+          ask="the final velocity of the 2 kg block" difficulty="easy"
           answer={5} unit="m/s" tolerance={0.02}
           hints={['For elastic collision: v₂′ = [(m₂−m₁)v₂ + 2m₁v₁]/(m₁+m₂). Substitute and solve.']}
           problemText="3 kg block at 4 m/s collides elastically with 2 kg block at −1 m/s. Find the 2 kg block's final velocity (m/s)."

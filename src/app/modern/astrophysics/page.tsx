@@ -184,7 +184,8 @@ export default function AstrophysicsPage() {
       </Definition>
 
       <PracticeProblems section="AS.1–AS.5 Astrophysics">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="reactions per second, for L☉ = 3.83×10²⁶ W and 26.7 MeV per ⁴He made" difficulty="easy"
           answer={8.97e37} unit="reactions/s" tolerance={0.05}
           hints={['Use N = L☉/E where L☉ = 3.83×10²⁶ W and E = 26.7 MeV per pp-chain cycle', 'Convert 26.7 MeV to joules: multiply by 1.6×10⁻¹⁹ J/eV then by 10⁶']}
           problemText="Calculate the number of pp-chain reactions per second in the Sun needed to power its luminosity L☉ = 3.83×10²⁶ W, given that each cycle releases 26.7 MeV."
@@ -192,7 +193,8 @@ export default function AstrophysicsPage() {
           Calculate the number of pp-chain reactions per second in the Sun, the mass converted to energy per year, and the neutrino flux at Earth.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the mean density" difficulty="medium"
           answer={9.95e8} unit="kg/m³" tolerance={0.05}
           hints={['Estimate the white dwarf radius using R_WD ≈ 0.0126 R☉ × (M/M☉)^(-1/3) with R☉ = 6.96×10⁸ m', 'Compute mean density: ρ = 3M/(4πR³) with M = 1.2×1.99×10³⁰ kg']}
           problemText="Estimate the mean density of a white dwarf with mass M = 1.2 M☉ composed of C/O (μ_e = 2), using the non-relativistic degeneracy pressure mass-radius relation."

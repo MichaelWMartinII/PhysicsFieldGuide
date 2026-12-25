@@ -175,7 +175,8 @@ export default function StringTheoryPage() {
       </Definition>
 
       <PracticeProblems section="ST.1–ST.5 String Theory and Beyond">
-        <InteractiveProblem n={1} difficulty="easy"
+        <InteractiveProblem n={1}
+          ask="the Planck mass (as an energy, m_Pl c²)" difficulty="easy"
           answer={1.22e19} unit="GeV" tolerance={0.05}
           hints={[
             'Planck mass: m_Pl = √(ℏc/G). Plug in ℏ = 1.055×10⁻³⁴ J·s, c = 3×10⁸ m/s, G = 6.67×10⁻¹¹ m³/(kg·s²).',
@@ -186,7 +187,8 @@ export default function StringTheoryPage() {
           Calculate the Planck length, mass, and time from G, ℏ, and c. How does the LHC energy compare to the Planck energy? Why is quantum gravity so difficult to test experimentally?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="medium"
+        <InteractiveProblem n={2}
+          ask="the fine-tuning Δ = m_stop²/m_H², for m_stop = 1.1 TeV and m_H = 125 GeV" difficulty="medium"
           answer={77} unit="" tolerance={0.10}
           hints={[
             'Fine-tuning is measured by how much the stop mass squared exceeds the Higgs mass squared: Δ ≈ m_stop²/m_H².',
