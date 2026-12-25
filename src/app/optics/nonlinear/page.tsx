@@ -40,9 +40,9 @@ export default function NonlinearOpticsPage() {
       </p>
 
       <p>
-        At what intensity is χ⁽²⁾ important? When χ⁽²⁾E ~ χ⁽¹⁾: E ~ χ⁽¹⁾/χ⁽²⁾ ~ 10¹⁰ V/m
+        At what intensity is χ⁽²⁾ important? When χ⁽²⁾E ~ χ⁽¹⁾: E ~ χ⁽¹⁾/χ⁽²⁾ ~ 10¹¹ V/m
         (atomic field scale). For a 1 W laser focused to 1 μm²: I = 10¹² W/m², E = √(2I/cε₀) ≈ 3×10⁷ V/m.
-        Need pulsed lasers (MW–TW) to reach nonlinear regime. Modern OPAs achieve 10¹⁸ W/m².
+        Need pulsed lasers (MW–TW) to reach nonlinear regime. Focused ultrashort pulses pass 10¹⁸ W/m².
       </p>
 
       <h2>NL.2 Second-Harmonic Generation</h2>
@@ -74,9 +74,9 @@ export default function NonlinearOpticsPage() {
           A 1064 nm Nd:YAG laser (P = 1 W, beam area A = 1 mm²) is frequency-doubled
           in a 5 mm KTP crystal (χ⁽²⁾ = 10 pm/V, n = 1.74). Estimate the conversion efficiency.
         </p>
-        <Step label="SHG intensity:">Under undepleted, plane-wave, phase-matched conditions, <InlineMath latex="I_{2\omega}" /> scales as <InlineMath latex="|\chi^{(2)}|^2 I_\omega^2 L^2" />. This gives the right dependence, but real efficiency also depends strongly on focusing, walkoff, coatings, absorption, and the effective nonlinear coefficient <InlineMath latex="d_{\text{eff}}" />.</Step>
-        <Step label="Calculate:">I_ω = P/A = 1/(10⁻⁶) = 10⁶ W/m². This is modest intensity for nonlinear optics because the beam area is large. A reasonable plane-wave estimate gives conversion on the order of 10⁻⁴ to 10⁻³ for a few-mm crystal at this intensity.</Step>
-        <Step label="Total conversion:">So the output is in the sub-milliwatt to milliwatt range for this loose 1 mm² beam. High 40–60% SHG efficiency is possible, but it requires much tighter focusing, a longer optimized crystal, quasi-phase matching, or an enhancement cavity.</Step>
+        <Step label="SHG intensity:">Under undepleted, plane-wave, phase-matched conditions, <InlineMath latex="I_{2\omega}" /> scales as <InlineMath latex="|\chi^{(2)}|^2 I_\omega^2 L^2" />. The full result is η = 8π²d²L²I/(ε₀cn³λ²), with d = χ⁽²⁾/2 = 5 pm/V. Real crystals also depend on focusing, walkoff, coatings, absorption, and the exact effective coefficient <InlineMath latex="d_{\text{eff}}" />.</Step>
+        <Step label="Calculate:">I_ω = P/A = 1/(10⁻⁶) = 10⁶ W/m². η = 8π²(5×10⁻¹²)²(5×10⁻³)²(10⁶) / [(8.85×10⁻¹²)(3×10⁸)(1.74)³(1.064×10⁻⁶)²] ≈ 3×10⁻⁶. The beam is wide, so the intensity is low by the standards of nonlinear optics.</Step>
+        <Step label="Total conversion:">So 1 W of infrared gives only about 3 μW of green with this loose 1 mm² beam. High 40–60% SHG efficiency is possible, but it requires much tighter focusing, a longer optimized crystal, quasi-phase matching, or an enhancement cavity.</Step>
       </WorkedExample>
 
       <h2>NL.3 Optical Parametric Amplification</h2>
@@ -98,7 +98,7 @@ export default function NonlinearOpticsPage() {
         <strong>Spontaneous parametric down-conversion (SPDC)</strong>: even at zero signal input,
         vacuum fluctuations seed the conversion. Produces <strong>entangled photon pairs</strong>
         — the workhorse source for quantum optics experiments. The signal and idler photons
-        are entangled in polarization, momentum, and energy.
+        can be entangled in polarization, momentum, or energy.
       </p>
 
       <h2>NL.4 Self-Phase Modulation and Solitons</h2>
@@ -121,8 +121,7 @@ export default function NonlinearOpticsPage() {
 
       <p>
         The NLS equation is exactly solvable (inverse scattering). Soliton solution:{' '}
-        <InlineMath latex="A(z,t) = \sqrt{P_0}\,\operatorname{sech}(t/T_0)\,e^{i\gamma P_0 z/2}" />. Modern submarine fiber-optic cables use
-        soliton-like pulses and dispersion-managed transmission for Tbit/s data rates.
+        <InlineMath latex="A(z,t) = \sqrt{P_0}\,\operatorname{sech}(t/T_0)\,e^{i\gamma P_0 z/2}" />. Solitons were studied intensively for undersea cables. Today those cables mostly use coherent detection with digital correction of dispersion, and solitons are at work inside ultrafast fiber lasers.
       </p>
 
       <h2>NL.5 Frequency Combs</h2>
@@ -137,8 +136,7 @@ export default function NonlinearOpticsPage() {
 
       <p>
         Self-referencing: use f-2f interferometry to measure <InlineMath latex="f_{\text{CEO}}" /> → fully determined comb.
-        Accuracy: 10⁻¹⁹ fractional (limited by optical clocks). Applications: GPS,
-        optical clock comparison, search for dark matter (variation of constants),
+        Accuracy: 10⁻¹⁹ fractional (limited by optical clocks). Applications: optical clock comparison, search for dark matter (variation of constants),
         exoplanet spectrograph calibration (radial velocities to cm/s precision).
         Nobel Prize 2005 (Hänsch and Hall).
       </p>
@@ -159,7 +157,7 @@ export default function NonlinearOpticsPage() {
         </Problem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>SPDC entangled photons: type II SPDC. Pump photon (405nm, H polarization) → signal (810nm, H) + idler (810nm, V). Energy conservation: ω_p = ω_s + ω_i → ν_s + ν_i = ν_p. Momentum conservation (phase matching): k_p = k_s + k_i. The signal and idler are anti-correlated in momentum (Born from same point, go in opposite directions such that k_s + k_i = k_p). Entanglement: the polarization state is |Ψ−⟩ = (|HV⟩ − |VH⟩)/√2 (Bell state). Measured by HOM (Hong-Ou-Mandel) dip: two-photon coincidence drops to 0 when path lengths equalized (quantum interference). Coincidence rate: R_c = R₀(1 − V e^(−(Δt/τ_c)²)) where τ_c = 1/Δω is coherence time. V = visibility (=100% for ideal entanglement). Applications: quantum key distribution (BB84 with entanglement), quantum teleportation, Bell inequality tests (Aspect 1982, Clauser-Freedman 1972). Loophole-free Bell tests (2015): confirmed quantum mechanics, excluded local hidden variables.</>}>
+          solution={<>SPDC entangled photons: type II SPDC. Pump photon (405nm, H polarization) → signal (810nm, H) + idler (810nm, V). Energy conservation: ω_p = ω_s + ω_i → ν_s + ν_i = ν_p. Momentum conservation (phase matching): k_p = k_s + k_i. The signal and idler are anti-correlated in momentum (they are born at the same point, with sideways momenta that cancel so that k_s + k_i = k_p). Entanglement: the polarization state is |Ψ−⟩ = (|HV⟩ − |VH⟩)/√2 (Bell state). Measured by HOM (Hong-Ou-Mandel) dip: two-photon coincidence drops to 0 when path lengths equalized (quantum interference). Coincidence rate: R_c = R₀(1 − V e^(−(Δt/τ_c)²)) where τ_c = 1/Δω is coherence time. V = visibility (=100% for ideal entanglement). Applications: quantum key distribution (the E91 protocol), quantum teleportation, Bell inequality tests. (The first ones, Freedman and Clauser in 1972 and Aspect in 1982, used photon pairs from calcium atoms; SPDC took over later.) Two of the loophole-free tests of 2015 used SPDC pairs. They confirmed quantum mechanics and excluded local hidden variables.</>}>
           Describe spontaneous parametric down-conversion (SPDC) for producing entangled photon pairs. What are the energy and momentum conservation conditions? How are the photons entangled?
         </Problem>
 
@@ -168,12 +166,12 @@ export default function NonlinearOpticsPage() {
           answer={124} unit="ps" tolerance={0.05}
           hints={['Soliton condition N = 1: γ P₀ T₀² / |β₂| = 1, so T₀ = √(|β₂| / (γ P₀)).', 'With γ = 1.3×10⁻³ W⁻¹m⁻¹ (= 1.3 W⁻¹km⁻¹), |β₂| = 2×10⁻²⁶ s²/m (= 20 ps²/km), P₀ = 1×10⁻³ W.']}
           problemText="Find the fundamental soliton pulse duration T₀ (ps) for P₀ = 1 mW in single-mode fiber with β₂ = −20 ps²/km and γ = 1.3 W⁻¹km⁻¹."
-          solution={<>Optical soliton: balance between SPM (n₂I) and anomalous GVD (β₂ &lt; 0). The NLS equation ∂A/∂z + iβ₂/2 × ∂²A/∂T² = iγ|A|²A (anomalous β₂ &lt; 0: put β₂ → −|β₂|). Soliton condition: N² = γP₀T₀²/|β₂| = 1. Fundamental soliton: N=1. For silica fiber: <InlineMath latex="\gamma = n_2\omega/(cA_{\text{eff}}) \approx 1.3\ \mathrm{W^{-1}km^{-1}}" />, |β₂| = 20 ps²/km at 1550 nm. For P₀ = 1 mW: <InlineMath latex="T_0 = \sqrt{|\beta_2|/(\gamma P_0)} = \sqrt{2\times10^{-26}/(1.3\times10^{-3}\times10^{-3})} \approx 124\,\mathrm{ps}" />. FWHM = 2 ln(1+√2) × T₀ ≈ 220 ps. For P₀ = 10 mW: T₀ ≈ 39 ps, FWHM ≈ 69 ps. Higher-order solitons (N=2,3,...): breathe periodically with period <InlineMath latex="z_0 = \pi T_0^2/(2|\beta_2|)" /> (≈ 1200 km for the 1 mW, 124 ps soliton). Raman soliton: N=1 soliton in the presence of stimulated Raman shifts red-shifts → soliton self-frequency shift, basis of supercontinuum generation in photonic crystal fiber.</>}>
-          Find the pulse duration T₀ (ps) and power P₀ for a fundamental optical soliton in standard single-mode fiber (β₂ = −20 ps²/km, γ = 1.3 W⁻¹km⁻¹) with P₀ = 1 mW. What is the soliton period?
+          solution={<>Optical soliton: balance between SPM (n₂I) and anomalous GVD (β₂ &lt; 0). The NLS equation ∂A/∂z + iβ₂/2 × ∂²A/∂T² = iγ|A|²A (anomalous β₂ &lt; 0: put β₂ → −|β₂|). Soliton condition: N² = γP₀T₀²/|β₂| = 1. Fundamental soliton: N=1. For silica fiber: <InlineMath latex="\gamma = n_2\omega/(cA_{\text{eff}}) \approx 1.3\ \mathrm{W^{-1}km^{-1}}" />, |β₂| = 20 ps²/km at 1550 nm. For P₀ = 1 mW: <InlineMath latex="T_0 = \sqrt{|\beta_2|/(\gamma P_0)} = \sqrt{2\times10^{-26}/(1.3\times10^{-3}\times10^{-3})} \approx 124\,\mathrm{ps}" />. FWHM = 2 ln(1+√2) × T₀ ≈ 220 ps. For P₀ = 10 mW: T₀ ≈ 39 ps, FWHM ≈ 69 ps. Higher-order solitons (N=2,3,...): breathe periodically with period <InlineMath latex="z_0 = \pi T_0^2/(2|\beta_2|)" /> (≈ 1200 km for the 1 mW, 124 ps soliton). Raman scattering slowly shifts a short soliton toward the red (the soliton self-frequency shift), one ingredient of supercontinuum generation in photonic crystal fiber.</>}>
+          Find the pulse duration T₀ (ps) for a fundamental optical soliton in standard single-mode fiber (β₂ = −20 ps²/km, γ = 1.3 W⁻¹km⁻¹) with P₀ = 1 mW. What is the soliton period?
         </InteractiveProblem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Optical frequency comb from mode-locked laser. Ti:sapphire laser: center λ = 800 nm, <InlineMath latex="f_{\text{rep}} = 100\,\mathrm{MHz}" /> (cavity length <InlineMath latex="L = c/(2f_{\text{rep}}) = 1.5\,\mathrm{m}" />). N modes: spectral width Δλ = 100 nm → Δν = c Δλ/λ² = 3×10⁸×10⁻⁷/(8×10⁻⁷)² = 47 THz. Number of modes: <InlineMath latex="N = \Delta\nu/f_{\text{rep}} = 47\times10^{12}/10^8 = 470{,}000" />. f-2f interferometry: broaden spectrum to octave span with PCF. Take fundamental at <InlineMath latex="\nu = n f_{\text{rep}} + f_{\text{CEO}}" />. Double it: <InlineMath latex="2\nu = 2n f_{\text{rep}} + 2 f_{\text{CEO}}" />. Take comb mode at 2n: <InlineMath latex="2n f_{\text{rep}} + f_{\text{CEO}}" />. Beat: <InlineMath latex="(2n f_{\text{rep}} + 2 f_{\text{CEO}}) - (2n f_{\text{rep}} + f_{\text{CEO}}) = f_{\text{CEO}}" />. Stabilize <InlineMath latex="f_{\text{CEO}}" /> with AOM feedback. Stabilize <InlineMath latex="f_{\text{rep}}" /> with piezo on cavity mirror, referenced to GPS/Cs clock. Result: each comb tooth <InlineMath latex="f_n = n f_{\text{rep}} + f_{\text{CEO}}" /> known to 10⁻¹⁸ fractional accuracy. Exoplanet application: 1 cm/s radial velocity → Doppler shift Δν/ν = v/c = 3.3×10⁻¹¹. At 500 THz: Δν ≈ 17 kHz. Comb spacing 1 GHz → can resolve this. ESPRESSO spectrograph on VLT (2018): uses 15 GHz comb to calibrate to 30 cm/s (limiting factor: detector, not comb).</>}>
+          solution={<>Optical frequency comb from mode-locked laser. Ti:sapphire laser: center λ = 800 nm, <InlineMath latex="f_{\text{rep}} = 100\,\mathrm{MHz}" /> (cavity length <InlineMath latex="L = c/(2f_{\text{rep}}) = 1.5\,\mathrm{m}" />). N modes: spectral width Δλ = 100 nm → Δν = c Δλ/λ² = 3×10⁸×10⁻⁷/(8×10⁻⁷)² = 47 THz. Number of modes: <InlineMath latex="N = \Delta\nu/f_{\text{rep}} = 47\times10^{12}/10^8 = 470{,}000" />. f-2f interferometry: broaden spectrum to octave span with PCF. Take fundamental at <InlineMath latex="\nu = n f_{\text{rep}} + f_{\text{CEO}}" />. Double it: <InlineMath latex="2\nu = 2n f_{\text{rep}} + 2 f_{\text{CEO}}" />. Take comb mode at 2n: <InlineMath latex="2n f_{\text{rep}} + f_{\text{CEO}}" />. Beat: <InlineMath latex="(2n f_{\text{rep}} + 2 f_{\text{CEO}}) - (2n f_{\text{rep}} + f_{\text{CEO}}) = f_{\text{CEO}}" />. Stabilize <InlineMath latex="f_{\text{CEO}}" /> with AOM feedback. Stabilize <InlineMath latex="f_{\text{rep}}" /> with piezo on cavity mirror, referenced to GPS/Cs clock. Result: each comb tooth <InlineMath latex="f_n = n f_{\text{rep}} + f_{\text{CEO}}" /> known to 10⁻¹⁸ fractional accuracy. Exoplanet application: 1 cm/s radial velocity → Doppler shift Δν/ν = v/c = 3.3×10⁻¹¹. At 500 THz: Δν ≈ 17 kHz. No spectrograph resolves that directly. The shift is averaged over thousands of absorption lines, and the comb supplies a ruler steady enough to trust the average. ESPRESSO on the VLT, with a design goal of about 10 cm/s, has a laser comb among its calibration sources.</>}>
           Describe how a mode-locked laser produces an optical frequency comb. How does f-2f interferometry stabilize <InlineMath latex="f_{\text{CEO}}" />? What fractional accuracy is achievable, and how is it used in exoplanet detection?
         </Problem>
       </PracticeProblems>
@@ -184,7 +182,7 @@ export default function NonlinearOpticsPage() {
         'OPA: ω_p → ω_s + ω_i. SPDC: vacuum fluctuations generate entangled photon pairs.',
         'Kerr effect: n = n₀ + n₂I. SPM: frequency broadening. With anomalous GVD → solitons.',
         'NLS equation: soliton N=1 balance. A = √P₀ sech(t/T₀) propagates without distortion.',
-        'Frequency comb: f_n = nf_rep + f_CEO. f-2f stabilization → 10⁻¹⁹ accuracy. GPS, spectroscopy, exoplanets.',
+        'Frequency comb: f_n = nf_rep + f_CEO. f-2f stabilization → 10⁻¹⁹ accuracy. Optical clocks, spectroscopy, exoplanets.',
       ]} />
     </div>
   );

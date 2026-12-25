@@ -131,7 +131,7 @@ export default function CalculusPage() {
       <h2>25.3 Techniques of Integration</h2>
 
       <p>
-        Three techniques cover most physics integrals:
+        Two techniques cover most physics integrals:
       </p>
 
       <Definition number="25.1" title="Substitution (u-substitution)">

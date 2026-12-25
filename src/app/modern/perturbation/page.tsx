@@ -44,7 +44,7 @@ export default function PerturbationPage() {
       <p>
         The second-order energy correction is always negative for the ground state (E₀² &lt; 0),
         since the ground state energy Eₙ⁰ is the lowest and all denominator terms are negative.
-        This means perturbations always lower the ground state energy (or leave it unchanged).
+        So the second-order term can only lower the ground state energy. (The first-order term can have either sign.)
       </p>
 
       <WorkedExample number="PT.1" title="Anharmonic Oscillator">
@@ -56,7 +56,7 @@ export default function PerturbationPage() {
         <Step label="x⁴:">x⁴ = (ℏ/2mω)² (a+a†)⁴. Expand and keep normal-ordered terms.</Step>
         <Step label="⟨n|x⁴|n⟩:">Only terms with equal numbers of a and a† contribute: ⟨n|x⁴|n⟩ = (ℏ/2mω)²(6n²+6n+3).</Step>
         <Step label="Energy:">Eₙ = ℏω(n+½) + λ(ℏ/2mω)²(6n²+6n+3)</Step>
-        <Step label="Physical content:">The anharmonic correction grows as n² — higher levels are shifted more. This explains why real molecular vibrations (Morse potential) have levels that get closer together at high n.</Step>
+        <Step label="Physical content:">The anharmonic correction grows as n² — higher levels are shifted more. With λ &gt; 0 the walls are steeper than a parabola, so the levels spread apart. Real molecules do the opposite: their potential softens as the bond stretches, so vibrational levels crowd together at high n.</Step>
       </WorkedExample>
 
       <h2>PT.2 Degenerate Perturbation Theory</h2>
@@ -84,7 +84,7 @@ export default function PerturbationPage() {
         <Step label="Selection rules:">H&apos; is odd under parity (z → −z), so ⟨nlm|z|nlm⟩ = 0. Off-diagonal: ⟨200|z|210⟩ ≠ 0 by parity (different l).</Step>
         <Step label="Only nonzero matrix element:">⟨200|eEz|210⟩ = eE ⟨200|r cos θ|210⟩ = −3eEa₀.</Step>
         <Step label="Diagonalize 4×4:">The |211⟩ and |21−1⟩ states decouple (z doesn&apos;t change m). The |200⟩, |210⟩ block has matrix <InlineMath latex="\begin{pmatrix} 0 & -3e\mathcal{E}a_0 \\ -3e\mathcal{E}a_0 & 0 \end{pmatrix}" />.</Step>
-        <Step label="Eigenvalues:">E¹ = ±3eEa₀ → levels split into (at least) three: E₀±3eEa₀ and two degenerate middle levels.</Step>
+        <Step label="Eigenvalues:">E¹ = ±3eEa₀ → the level splits into three: E₀±3eEa₀ and two degenerate middle levels.</Step>
         <Step label="Contrast to ground state:">n=1 has no linear Stark effect (no mixing partner with opposite parity and same energy). It shows only a quadratic Stark effect (E² correction).</Step>
       </WorkedExample>
 
@@ -151,7 +151,7 @@ export default function PerturbationPage() {
         </Problem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>Quadratic Stark effect for hydrogen ground state: H&apos; = eEz. E₁¹ = ⟨100|eEz|100⟩ = 0 (parity). E₁² = Σ(nlm≠100) |⟨nlm|eEz|100⟩|²/(E₁−Eₙ). Only l=1 terms contribute (selection rule Δl=±1). Exact sum: E₁² = −(9/4)(4πε₀)a₀³E². Writing E₁² = −½αE² gives the polarizability α = 4πε₀ × (9/2)a₀³. The polarizability of hydrogen is α = 4πε₀ × (9/2)a₀³, a polarizability volume of 4.5a₀³ ≈ 0.667 Å³. This quadratic dependence E ∝ E² gives the Stark splitting for the n=1 level.</>}>
+          solution={<>Quadratic Stark effect for hydrogen ground state: H&apos; = eEz. E₁¹ = ⟨100|eEz|100⟩ = 0 (parity). E₁² = Σ(nlm≠100) |⟨nlm|eEz|100⟩|²/(E₁−Eₙ). Only l=1 terms contribute (selection rule Δl=±1). Exact sum: E₁² = −(9/4)(4πε₀)a₀³E². Writing E₁² = −½αE² gives the polarizability α = 4πε₀ × (9/2)a₀³. The polarizability of hydrogen is α = 4πε₀ × (9/2)a₀³, a polarizability volume of 4.5a₀³ ≈ 0.667 Å³. The n=1 level is shifted, not split, by an amount proportional to the square of the field.</>}>
           Find the quadratic Stark effect (second-order energy correction) for the hydrogen ground state in a uniform electric field. What is the polarizability?
         </Problem>
 
@@ -168,7 +168,7 @@ export default function PerturbationPage() {
 
       <Takeaways items={[
         'First-order energy correction: Eₙ¹ = ⟨n⁰|H\'|n⁰⟩ — just the expectation value of the perturbation.',
-        'Second-order correction: Eₙ² = Σ_{m≠n} |⟨m|H\'|n⟩|²/(Eₙ−Eₘ). Always lowers ground state energy.',
+        'Second-order correction: Eₙ² = Σ_{m≠n} |⟨m|H\'|n⟩|²/(Eₙ−Eₘ). This term is never positive for the ground state.',
         'Degenerate case: diagonalize H\' within the degenerate subspace first.',
         'Fermi\'s Golden Rule: Γ = (2π/ℏ)|⟨f|H\'|i⟩|²ρ(E_f) — governs all decay and absorption rates.',
         'Selection rules come from matrix element ⟨f|H\'|i⟩ vanishing by symmetry (parity, angular momentum).',

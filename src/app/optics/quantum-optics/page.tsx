@@ -80,8 +80,9 @@ export default function QuantumOpticsPage() {
       <p>
         Squeezing reduces phase noise (useful for interferometry) or amplitude noise.{' '}
         <strong>LIGO</strong>: injection of squeezed light (≈ 3 dB of quantum-noise reduction in O3; 15 dB is the tabletop record) into the dark port
-        reduces quantum noise below the standard quantum limit — essential for detecting
-        gravitational waves from binary mergers at distances &gt; 100 Mpc.
+        reduces photon shot noise, so the detectors can hear mergers from farther away. With
+        frequency-dependent squeezing in the O4 run, LIGO has dipped below the standard quantum
+        limit in part of its band.
       </p>
 
       <p>
@@ -112,14 +113,14 @@ export default function QuantumOpticsPage() {
       <p>
         where g is the atom-photon coupling, <InlineMath latex="\sigma_+ = |e\rangle\langle g|" />, <InlineMath latex="\sigma_- = |g\rangle\langle e|" />.
         On resonance (<InlineMath latex="\omega_c = \omega_a" />): eigenstates are dressed states |±,n⟩ = (|e,n⟩ ± |g,n+1⟩)/√2
-        with energies <InlineMath latex="\hbar\omega_c(n+1) \pm \hbar g\sqrt{n+1}" /> — the vacuum Rabi splitting 2g for n=0.
+        with energies <InlineMath latex="\hbar\omega_c\left(n+\tfrac{1}{2}\right) \pm \hbar g\sqrt{n+1}" /> — the vacuum Rabi splitting 2g for n=0.
       </p>
 
       <p>
         <strong>Strong coupling regime</strong>: g &gt; (κ, γ) where κ is cavity decay rate and γ is
         atomic spontaneous emission rate. Coherent quantum information exchange between
         atom and photon. <strong>Vacuum Rabi oscillations</strong>: an excited atom in an empty cavity
-        oscillates between |e,0⟩ and |g,1⟩ at frequency g.
+        swaps between |e,0⟩ and |g,1⟩ and back at angular frequency 2g.
       </p>
 
       <p>
@@ -148,9 +149,7 @@ export default function QuantumOpticsPage() {
       <p>
         <strong>Quantum key distribution</strong> (QKD): BB84 protocol uses polarization states
         in two conjugate bases. Security from no-cloning theorem — eavesdropping introduces
-        detectable errors (QBER ≈ 25% for full intercept-resend). Long-distance QKD via
-        quantum repeaters (entanglement swapping + purification), satellite QKD (Micius, 2017,
-        1200 km).
+        detectable errors (QBER ≈ 25% for full intercept-resend). Long distances have been reached by satellite (Micius, 2017, 1200 km). Quantum repeaters (entanglement swapping + purification) are the hoped-for route on the ground.
       </p>
 
       <Definition number="QO.2" title="Common Traps">
@@ -173,17 +172,17 @@ export default function QuantumOpticsPage() {
         </InteractiveProblem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>Vacuum Rabi splitting in cavity QED: <InlineMath latex="H_{\text{JC}}" /> on resonance (<InlineMath latex="\omega_c = \omega_a = \omega" />). In the one-excitation subspace {"|e,0⟩, |g,1⟩"}: H = ℏω(1 + σ_z/2 + a†a) projected to subspace. <InlineMath latex="H_{\text{eff}} = \hbar\omega I + \hbar g\begin{pmatrix}0&1\\1&0\end{pmatrix} = \hbar\omega I + \hbar g\,\sigma_x" /> (in {"|e,0⟩, |g,1⟩"} basis). Eigenvalues: ℏω ± ℏg. Splitting = 2ℏg → vacuum Rabi splitting 2g/2π in Hz. For atom in a high-finesse cavity: g/2π ~ 100 MHz, κ/2π ~ 1 MHz (high-Q). Strong coupling: g ≫ κ. The two dressed-state peaks in transmission/reflection spectrum are split by 2g. For circuit QED (transmon qubit + microwave resonator): g/2π ~ 200 MHz, ω/2π ~ 5 GHz. Dispersive regime <InlineMath latex="g \ll |\omega_c - \omega_a|" />: <InlineMath latex="H \approx \hbar(\omega_c + \chi\sigma_z)\,a^\dagger a" /> where <InlineMath latex="\chi = g^2/\Delta" /> (dispersive shift). State-dependent cavity frequency → qubit readout. Used in all superconducting quantum computers.</>}>
+          solution={<>Vacuum Rabi splitting in cavity QED: <InlineMath latex="H_{\text{JC}}" /> on resonance (<InlineMath latex="\omega_c = \omega_a = \omega" />). In the one-excitation subspace {"|e,0⟩, |g,1⟩"}: without the coupling both states have the same energy, ½ℏω. <InlineMath latex="H_{\text{eff}} = \tfrac{1}{2}\hbar\omega I + \hbar g\begin{pmatrix}0&1\\1&0\end{pmatrix} = \tfrac{1}{2}\hbar\omega I + \hbar g\,\sigma_x" /> (in {"|e,0⟩, |g,1⟩"} basis). Eigenvalues: ½ℏω ± ℏg. Splitting = 2ℏg → vacuum Rabi splitting 2g/2π in Hz. For atom in a high-finesse cavity: g/2π ~ 100 MHz, κ/2π ~ 1 MHz (high-Q). Strong coupling: g ≫ κ. The two dressed-state peaks in transmission/reflection spectrum are split by 2g. For circuit QED (transmon qubit + microwave resonator): g/2π ~ 200 MHz, ω/2π ~ 5 GHz. Dispersive regime <InlineMath latex="g \ll |\omega_c - \omega_a|" />: <InlineMath latex="H \approx \hbar(\omega_c + \chi\sigma_z)\,a^\dagger a" /> where <InlineMath latex="\chi = g^2/\Delta" /> (dispersive shift). State-dependent cavity frequency → qubit readout. Used in most superconducting quantum computers.</>}>
           Diagonalize the Jaynes-Cummings Hamiltonian in the one-excitation subspace. What is the vacuum Rabi splitting? How is the dispersive regime used for qubit readout in circuit QED?
         </Problem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Quantum teleportation protocol: Initial state of system (qubit C Alice wants to send + shared Bell pair AB): |Ψ⟩ = (α|H⟩_C + β|V⟩_C) ⊗ |Φ+⟩_AB = (α|H⟩_C + β|V⟩_C) ⊗ (|HH⟩_AB + |VV⟩_AB)/√2. Rewrite C in Bell basis for CA: |Ψ⟩ = ½[|Φ+⟩_CA(α|H⟩_B + β|V⟩_B) + |Φ-⟩_CA(α|H⟩_B − β|V⟩_B) + |Ψ+⟩_CA(β|H⟩_B + α|V⟩_B) + |Ψ-⟩_CA(β|H⟩_B − α|V⟩_B)]. Alice measures CA in Bell basis (4 outcomes, 2 classical bits). Bob's state: Φ+ → I (nothing); Φ- → Z; Ψ+ → X; Ψ- → iY. Bob applies correction → |ψ⟩ = α|H⟩ + β|V⟩. Transferred exactly, no cloning (original destroyed in Bell measurement). No FTL: Bob needs classical bits before applying correction. Fidelity = 1 in principle; in practice limited by Bell state quality (CHSH violation S &lt; 2√2).</>}>
+          solution={<>Quantum teleportation protocol: Initial state of system (qubit C Alice wants to send + shared Bell pair AB): |Ψ⟩ = (α|H⟩_C + β|V⟩_C) ⊗ |Φ+⟩_AB = (α|H⟩_C + β|V⟩_C) ⊗ (|HH⟩_AB + |VV⟩_AB)/√2. Rewrite C in Bell basis for CA: |Ψ⟩ = ½[|Φ+⟩_CA(α|H⟩_B + β|V⟩_B) + |Φ-⟩_CA(α|H⟩_B − β|V⟩_B) + |Ψ+⟩_CA(β|H⟩_B + α|V⟩_B) + |Ψ-⟩_CA(α|V⟩_B − β|H⟩_B)]. Alice measures CA in Bell basis (4 outcomes, 2 classical bits). Bob's state: Φ+ → I (nothing); Φ- → Z; Ψ+ → X; Ψ- → iY. Bob applies correction → |ψ⟩ = α|H⟩ + β|V⟩. Transferred exactly, no cloning (original destroyed in Bell measurement). No FTL: Bob needs classical bits before applying correction. Fidelity = 1 in principle; in practice limited by Bell state quality (CHSH violation S &lt; 2√2).</>}>
           Explain the quantum teleportation protocol step by step. Why does it not violate the no-cloning theorem or allow faster-than-light communication?
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Squeezed state interferometry beyond the SQL: Standard Mach-Zehnder with coherent state |α⟩ in one port, vacuum in other. Phase sensitivity: <InlineMath latex="\delta\phi_{\text{SQL}} = 1/\sqrt{N}" /> where N = |α|². This is the shot noise limit. With squeezed vacuum in unused port (squeeze parameter r): <InlineMath latex="\delta\phi = e^{-r}/\sqrt{N}" /> — reduced by <InlineMath latex="e^{-r}" />. LIGO: coherent light of power P at wavelength λ. <InlineMath latex="N = P\,T_{\text{int}}/\hbar\omega" /> photons per measurement time <InlineMath latex="T_{\text{int}}" />. SQL: <InlineMath latex="\delta h_{\text{SQL}} = 1\Big/\left(L\sqrt{2\omega P\,T_{\text{int}}/\hbar c}\right)" /> where h = ΔL/L is strain. Radiation pressure noise (back-action): <InlineMath latex="\delta h_{\text{rad}} = \sqrt{8\hbar P\,T_{\text{int}}/(m\omega^2L^2c)}" />. Standard quantum limit: optimize P to balance shot noise and radiation pressure. With frequency-dependent squeezing: inject squeezed phase at low f, amplitude at high f (rotation in phase space). 15 dB squeezing: <InlineMath latex="e^{-r} = 10^{-15/20} \approx 0.18" />, 5.6× improvement in sensitivity (15 dB is the tabletop record; LIGO&apos;s O3 run used ≈ 3 dB, which added ~40% more detectable volume).</>}>
+          solution={<>Squeezed state interferometry beyond the SQL: Standard Mach-Zehnder with coherent state |α⟩ in one port, vacuum in other. Phase sensitivity: <InlineMath latex="\delta\phi_{\text{shot}} = 1/\sqrt{N}" /> where N = |α|². This is the shot noise limit. With squeezed vacuum in unused port (squeeze parameter r): <InlineMath latex="\delta\phi = e^{-r}/\sqrt{N}" /> — reduced by <InlineMath latex="e^{-r}" />. LIGO: coherent light of power P at wavelength λ. <InlineMath latex="N = P\,T_{\text{int}}/\hbar\omega" /> photons per measurement time <InlineMath latex="T_{\text{int}}" />. Shot noise in strain, roughly: <InlineMath latex="\delta h_{\text{shot}} \approx \frac{c}{2\omega L}\sqrt{\frac{\hbar\omega}{P\,T_{\text{int}}}}" /> where h = ΔL/L is strain. Radiation pressure noise (back-action): <InlineMath latex="\delta h_{\text{rad}} \approx \frac{2}{m\Omega^2Lc}\sqrt{\frac{\hbar\omega P}{T_{\text{int}}}}" />. Here Ω is the frequency of the gravitational wave. Standard quantum limit: optimize P to balance shot noise and radiation pressure. With frequency-dependent squeezing: squeeze the amplitude at low f, where radiation pressure dominates, and the phase at high f, where shot noise dominates (rotation in phase space). 15 dB squeezing: <InlineMath latex="e^{-r} = 10^{-15/20} \approx 0.18" />, 5.6× improvement in sensitivity (15 dB is the tabletop record; LIGO&apos;s O3 run used ≈ 3 dB, which added ~40% more detectable volume).</>}>
           Derive the phase sensitivity of a Mach-Zehnder interferometer with squeezed light input. How does LIGO use squeezed states to surpass the standard quantum limit?
         </Problem>
       </PracticeProblems>
@@ -194,7 +193,7 @@ export default function QuantumOpticsPage() {
         'Squeezed light: ΔX₁ = ½e^(−r), ΔX₂ = ½e^(r). Reduces shot noise in one quadrature. LIGO uses squeezed light (≈ 3 dB in O3).',
         'Jaynes-Cummings: two-level atom + cavity mode. Vacuum Rabi splitting 2g. Strong coupling g>(κ,γ) for coherent exchange.',
         'Purcell effect: cavity modifies spontaneous emission rate by Q/V. Used for efficient single-photon sources.',
-        'Bell states, quantum teleportation, BB84 QKD — all rely on entanglement and no-cloning theorem.',
+        'Bell states, quantum teleportation, BB84 QKD — entanglement powers teleportation; the no-cloning theorem protects QKD.',
       ]} />
     </div>
   );

@@ -31,13 +31,12 @@ export default function ElectrostaticsPage() {
         <strong> Poisson&apos;s equation</strong>.{' '}
         <HistoryNote
           trigger="Poisson and Laplace"
-          year="1810s"
+          year="1780s-1810s"
           title="Potential theory before fields"
           source="Pierre-Simon Laplace and Simeon-Denis Poisson, early papers on gravitational and electrostatic potential theory."
           furtherReading={[{ label: "Pierre-Simon Laplace", url: "https://en.wikipedia.org/wiki/Pierre-Simon_Laplace" }, { label: "Siméon Denis Poisson", url: "https://en.wikipedia.org/wiki/Sim%C3%A9on_Denis_Poisson" }]}
         >
-          Laplace and Poisson were developing tools for celestial mechanics — predicting planetary positions, asking whether the solar system was stable — when they wrote the equations that now bear their names.
-          They were not thinking about electric fields. The remarkable thing is that the same differential equation governs gravity, electrostatics, heat conduction, fluid flow, and the quantum probability amplitude.
+          Laplace wrote his equation in the 1780s while studying the gravity of planets. In 1813 Poisson extended it to regions that contain matter, and he was already applying the same mathematics to static electricity. The remarkable thing is that the same differential equation governs gravity, electrostatics, steady heat flow and smooth fluid flow.
           The universe reuses its mathematics with startling economy.
         </HistoryNote>
       </p>
@@ -162,7 +161,7 @@ export default function ElectrostaticsPage() {
       </Definition>
 
       <PracticeProblems section="ES.1–ES.4 Electrostatics Boundary Problems">
-        <InteractiveProblem n={0} difficulty="easy"
+        <InteractiveProblem n={1} difficulty="easy"
           answer={0.1} unit="N" tolerance={0.03}
           hints={['Method of images: the image charge is −q at distance d below the plane. Force = kq²/(2d)² = kq²/(4d²).']}
           problemText="A point charge q = 2 μC is held at distance d = 0.3 m above a grounded conducting plane. Using the method of images, find the attractive force on the charge (N)."
@@ -170,22 +169,22 @@ export default function ElectrostaticsPage() {
           A point charge q = 2 μC is held at d = 0.3 m above a grounded conducting plane. Using the method of images, find the attractive force on the charge.
         </InteractiveProblem>
 
-        <Problem n={1} difficulty="easy"
-          solution={<>Green&apos;s reciprocity theorem: for two charge distributions ρ₁ and ρ₂ with potentials V₁ and V₂: ∫ρ₁V₂ dV = ∫ρ₂V₁ dV. Proof: ∫ρ₁V₂ = −ε₀∫(∇²V₁)V₂ = ε₀∫∇V₁·∇V₂ (IBP) = −ε₀∫(∇²V₂)V₁ = ∫ρ₂V₁. Application to image problem: charge q at position r₁ above grounded plane. V₁ = potential of actual configuration. Take ρ₂ = uniform charge σ on plane → V₂ = const on plane, V₂ = 0 for z&gt;0 (grounded). Reciprocity gives the charge distribution without computing it directly.</>}>
+        <Problem n={2} difficulty="easy"
+          solution={<>Green&apos;s reciprocity theorem: for two charge distributions ρ₁ and ρ₂ with potentials V₁ and V₂: ∫ρ₁V₂ dV = ∫ρ₂V₁ dV. Proof: ∫ρ₁V₂ = −ε₀∫(∇²V₁)V₂ = ε₀∫∇V₁·∇V₂ (IBP) = −ε₀∫(∇²V₂)V₁ = ∫ρ₂V₁. Application: a charge q sits a distance a from the first of two grounded plates that are d apart. How much charge does it induce on the second plate? For the comparison problem remove q and hold the second plate at V₀, so V₂ = V₀x/d. Then ∫ρ₂V₁ dV = 0, because the plates in problem 1 are grounded, and ∫ρ₁V₂ dV = qV₀a/d + Q₂V₀. Setting them equal gives Q₂ = −qa/d with no need to find the field.</>}>
           State Green&apos;s reciprocity theorem for electrostatics and prove it using integration by parts on Poisson&apos;s equation.
         </Problem>
 
-        <Problem n={2} difficulty="medium"
-          solution={<>Dielectric sphere in uniform field: <InlineMath latex="V_{\text{in}} = -\frac{3}{\varepsilon_r+2}E_0 r\cos\theta" /> (uniform field inside). <InlineMath latex="V_{\text{out}} = -E_0 r\cos\theta + \frac{\varepsilon_r-1}{\varepsilon_r+2}\,\frac{E_0R^3}{r^2}\cos\theta" />. Apply BC at r=R: V continuous and <InlineMath latex="\varepsilon_r\,\partial V_{\text{in}}/\partial r = \partial V_{\text{out}}/\partial r" /> (<InlineMath latex="D_n" /> continuous). <InlineMath latex="E_{\text{in}} = \frac{3E_0}{\varepsilon_r+2}" /> (reduced from E₀). <InlineMath latex="P = \varepsilon_0(\varepsilon_r-1)E_{\text{in}} = \frac{3\varepsilon_0(\varepsilon_r-1)}{\varepsilon_r+2}E_0" />. For εᵣ→∞ (conductor): <InlineMath latex="E_{\text{in}} \to 0" />, P → bound surface charge <InlineMath latex="\sigma_b = \mathbf{P}\cdot\hat{\mathbf{n}}" />.</>}>
+        <Problem n={3} difficulty="medium"
+          solution={<>Dielectric sphere in uniform field: <InlineMath latex="V_{\text{in}} = -\frac{3}{\varepsilon_r+2}E_0 r\cos\theta" /> (uniform field inside). <InlineMath latex="V_{\text{out}} = -E_0 r\cos\theta + \frac{\varepsilon_r-1}{\varepsilon_r+2}\,\frac{E_0R^3}{r^2}\cos\theta" />. Apply BC at r=R: V continuous and <InlineMath latex="\varepsilon_r\,\partial V_{\text{in}}/\partial r = \partial V_{\text{out}}/\partial r" /> (<InlineMath latex="D_n" /> continuous). <InlineMath latex="E_{\text{in}} = \frac{3E_0}{\varepsilon_r+2}" /> (reduced from E₀). <InlineMath latex="P = \varepsilon_0(\varepsilon_r-1)E_{\text{in}} = \frac{3\varepsilon_0(\varepsilon_r-1)}{\varepsilon_r+2}E_0" />. For εᵣ→∞ (conductor): <InlineMath latex="E_{\text{in}} \to 0" />, P → 3ε₀E₀, and its bound surface charge <InlineMath latex="\sigma_b = \mathbf{P}\cdot\hat{\mathbf{n}} = 3\varepsilon_0E_0\cos\theta" /> matches the charge induced on a conducting sphere.</>}>
           Solve for the potential of a dielectric sphere (relative permittivity εᵣ) in a uniform applied field E₀. Find the field inside and the polarization.
         </Problem>
 
-        <Problem n={3} difficulty="medium"
-          solution={<>Point charge q between two grounded planes at z=0 and z=d, charge at z=a. Needs infinite series of images to satisfy both BCs simultaneously. Image in z=0: −q at z=−a. Image in z=d: −q at z=2d−a. But these need further images to cancel each other: +q at z=2d+a, +q at z=−2d+a, −q at z=−2d−a, etc. Total image series: alternating signs at positions <InlineMath latex="\pm 2n\,d \pm a" />. Force on q is <InlineMath latex="F = \frac{q}{4\pi\varepsilon_0}\sum_{\text{images}} \frac{q_{\text{image}}}{(\text{distance})^2}" />. Converges conditionally — this is the same sum as appears in the energy of an ionic crystal. The Green&apos;s function for the strip is <InlineMath latex="G(\mathbf{r},\mathbf{r}') = \frac{1}{4\pi\varepsilon_0}\sum_n \left(\frac{1}{|\mathbf{r}-\mathbf{r}_n'|} - \frac{1}{|\mathbf{r}-\mathbf{r}_n''|}\right)" />.</>}>
+        <Problem n={4} difficulty="medium"
+          solution={<>Point charge q between two grounded planes at z=0 and z=d, charge at z=a. Needs infinite series of images to satisfy both BCs simultaneously. Image in z=0: −q at z=−a. Image in z=d: −q at z=2d−a. But these need further images to cancel each other: +q at z=2d+a, +q at z=−2d+a, −q at z=−2d−a, etc. Total image series: alternating signs at positions <InlineMath latex="\pm 2n\,d \pm a" />. Force on q is <InlineMath latex="F = \frac{q}{4\pi\varepsilon_0}\sum_{\text{images}} \frac{q_{\text{image}}}{(\text{distance})^2}" />. Converges conditionally — the energy of an ionic crystal involves the same kind of slowly converging alternating sum (the Madelung sum). The Green&apos;s function for the strip is <InlineMath latex="G(\mathbf{r},\mathbf{r}') = \frac{1}{4\pi\varepsilon_0}\sum_n \left(\frac{1}{|\mathbf{r}-\mathbf{r}_n'|} - \frac{1}{|\mathbf{r}-\mathbf{r}_n''|}\right)" />.</>}>
           A charge q is placed between two parallel grounded conducting planes separated by distance d. Set up the method of images (infinite series). How does this connect to electrostatic energy in ionic crystals?
         </Problem>
 
-        <Problem n={4} difficulty="hard"
+        <Problem n={5} difficulty="hard"
           solution={<>Multipole expansion: <InlineMath latex="V(\mathbf{r}) = \frac{1}{4\pi\varepsilon_0}\sum_l \frac{1}{r^{l+1}}\int r'^{\,l}\, P_l(\cos\theta')\,\rho(\mathbf{r}')\,dV'" />. l=0: Q/(4πε₀r) (total charge Q = ∫ρdV). l=1: p·r̂/(4πε₀r²) where p = ∫r&apos;ρdV&apos; (dipole moment). l=2: quadrupole. A neutral system (Q=0) falls off as 1/r² minimum (unless p=0 too). Two charges +q,−q separated by d: Q=0, p=qd. V ≈ p·r̂/(4πε₀r²). E_r = p cos θ/(2πε₀r³), E_θ = p sin θ/(4πε₀r³). Force between two dipoles p₁, p₂: F ∝ 1/r⁴ (falls faster than Coulomb). Relevance: van der Waals forces between neutral atoms arise from induced dipole–dipole interactions.</>}>
           Derive the multipole expansion for the potential of a localized charge distribution. Find the leading terms for a neutral system and an electric dipole. What is the practical importance for intermolecular forces?
         </Problem>
@@ -197,7 +196,7 @@ export default function ElectrostaticsPage() {
         'Separation of variables: Cartesian → sines/exponentials; spherical → rˡ and Pₗ(cos θ).',
         'Legendre polynomials Pₗ(cos θ): monopole (l=0), dipole (l=1), quadrupole (l=2)...',
         'Method of images: replace conductors with image charges; uniqueness guarantees correctness.',
-        'Multipole expansion: V = Q/r + p·r̂/r² + ... Neutral systems → dipole falls as 1/r².',
+        'Multipole expansion: V = (1/4πε₀)[Q/r + p·r̂/r² + ...]. Neutral systems → dipole falls as 1/r².',
       ]} />
     </div>
   );

@@ -30,8 +30,8 @@ export default function NeutrinoPhysicsPage() {
       <p>
         The SM has three massless left-handed neutrinos: <InlineMath latex="\nu_e, \nu_\mu, \nu_\tau" /> (one per lepton family).
         Neutrinos interact only via the weak force (W±, Z) — cross section{' '}
-        <InlineMath latex="\sigma \sim G_F^2 s/\pi \approx 10^{-45}\ \text{cm}^2" /> at 1 MeV (10⁷ times smaller than electromagnetic).
-        Mean free path in water: <InlineMath latex="\lambda = 1/(n\sigma) \sim 10^{18}\ \text{km}" /> — the Earth is transparent to low-energy neutrinos.
+        <InlineMath latex="\sigma \sim G_F^2 s/\pi \approx 10^{-44}\ \text{cm}^2" /> at 1 MeV (some 10²⁰ times smaller than for light scattering off an electron).
+        Mean free path in water: <InlineMath latex="\lambda = 1/(n\sigma) \sim 3\times 10^{15}\ \text{km}" /> (about 300 light-years) — the Earth is transparent to low-energy neutrinos.
       </p>
 
       <p>
@@ -92,7 +92,7 @@ export default function NeutrinoPhysicsPage() {
 
       <p>
         <strong>Dirac mass</strong>: add right-handed <InlineMath latex="\nu_R" /> (sterile). Yukawa coupling y: <InlineMath latex="m_D = yv/\sqrt{2}" />{' '}
-        (v = Higgs VEV = 246 GeV). To get <InlineMath latex="m_\nu \sim 0.1" /> eV: y ~ 4×10⁻¹³ — unnaturally small.
+        (v = Higgs VEV = 246 GeV). To get <InlineMath latex="m_\nu \sim 0.1" /> eV: y ~ 6×10⁻¹³ — unnaturally small.
       </p>
 
       <p>
@@ -111,7 +111,7 @@ export default function NeutrinoPhysicsPage() {
       </p>
 
       <p>
-        <strong>Neutrinoless double beta decay</strong> (0νββ): N → N+2 + 2e⁻ (no neutrinos).
+        <strong>Neutrinoless double beta decay</strong> (0νββ): (A,Z) → (A,Z+2) + 2e⁻ (no neutrinos).
         Only possible if ν is Majorana. Half-life: <InlineMath latex="T_{1/2} \ge 10^{26}" /> yr (KamLAND-Zen).
         Discovery would confirm Majorana nature and measure <InlineMath latex="|m_{\beta\beta}| = \left|\sum_i U_{ei}^2 m_i\right|" />.
       </p>
@@ -120,7 +120,7 @@ export default function NeutrinoPhysicsPage() {
 
       <p>
         <strong>Solar neutrinos</strong>: pp chain dominates (<InlineMath latex="pp \to d + e^+ + \nu_e" />, E &lt; 0.42 MeV);
-        ⁸B neutrinos (E ~ 14 MeV) detected by SNO. Total flux: ~6×10¹⁰ cm⁻²s⁻¹.{' '}
+        ⁸B neutrinos (E up to ~15 MeV) detected by SNO. Total flux: ~6×10¹⁰ cm⁻²s⁻¹.{' '}
         <strong>Reactor antineutrinos</strong> (<InlineMath latex="\bar\nu_e" />): from β-decay of fission products.
         KamLAND: 180 km average baseline, measured θ₁₂ and <InlineMath latex="\Delta m^2_{12}" />.
         Daya Bay, RENO: short baseline (1-2 km), measured θ₁₃ = 8.5° (2012).

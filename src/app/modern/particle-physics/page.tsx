@@ -71,7 +71,7 @@ export default function ParticlePhysicsPage() {
       <p>
         <strong>Confinement:</strong> <InlineMath latex="\alpha_s \to" /> large at low Q² — color flux tubes form between
         quarks with energy density ~1 GeV/fm. If you try to separate a quark, the string
-        breaks and produces a new quark-antiquark pair. Isolated quarks cannot exist.
+        breaks and produces a new quark-antiquark pair. No isolated quark has ever been seen.
       </p>
 
       <h2>PP.3 Symmetries and Conservation Laws</h2>
@@ -85,8 +85,8 @@ export default function ParticlePhysicsPage() {
       <p>
         <strong>Conservation laws from symmetry (Noether):</strong>{' '}
         Gauge invariance → charge conservation.
-        Lorentz invariance → energy-momentum conservation.
-        Baryon number B, lepton numbers <InlineMath latex="L_e, L_\mu, L_\tau" /> conserved (at low energy).
+        Symmetry under shifts in time and space → energy-momentum conservation.
+        Baryon number B, lepton numbers <InlineMath latex="L_e, L_\mu, L_\tau" /> conserved in every reaction seen so far, except that neutrinos oscillate from one lepton type to another.
       </p>
 
       <p>
@@ -124,7 +124,7 @@ export default function ParticlePhysicsPage() {
 
       <p>
         where M is the Feynman amplitude. For e⁺e⁻ → μ⁺μ⁻ at center-of-mass energy <InlineMath latex="\sqrt{s} \gg m_\mu" />:{' '}
-        <InlineMath latex="\sigma = 4\pi\alpha^2/(3s)" /> — the classic QED result, confirmed to percent level at LEP. The ratio{' '}
+        <InlineMath latex="\sigma = 4\pi\alpha^2/(3s)" /> — the classic QED result, confirmed at the PETRA and PEP colliders. The ratio{' '}
         <InlineMath latex="R = \sigma(\text{hadrons})/\sigma(\mu^+\mu^-)" /> counts quark colors and flavors, proving quarks come in
         3 colors.
       </p>
@@ -140,7 +140,7 @@ export default function ParticlePhysicsPage() {
 
       <PracticeProblems section="PP.1–PP.4 Particle Physics">
         <Problem n={1} difficulty="easy"
-          solution={<>Particle identification: (a) Σ⁺ = uus (2/3+2/3−1/3=+1 ✓, baryon B=1). (b) K⁰ = ds̄ (−1/3+1/3=0 ✓, meson B=0, strangeness S=+1). (c) Ω⁻ = sss (3×(−1/3)=−1 ✓, B=1, S=−3). Ω⁻ was predicted by Gell-Mann&apos;s Eightfold Way (SU(3) flavor symmetry) in 1962 before its discovery in 1964 — a triumph of the quark model. (d) J/ψ = cc̄ (2/3−2/3=0, B=0, hidden charm C=0). Discovery in 1974 "November Revolution" confirmed charm quark existence. Width Γ=93 keV is narrow because J/ψ is below DD̄ threshold — can&apos;t decay to open-charm hadrons, so decays only through OZI-suppressed (three-gluon) or electromagnetic channels (slow). Compare ρ⁰ = (uū−dd̄)/√2: Γ=150 MeV (decays strongly, wide).</>}>
+          solution={<>Particle identification: (a) Σ⁺ = uus (2/3+2/3−1/3=+1 ✓, baryon B=1). (b) K⁰ = ds̄ (−1/3+1/3=0 ✓, meson B=0, strangeness S=+1). (c) Ω⁻ = sss (3×(−1/3)=−1 ✓, B=1, S=−3). Ω⁻ was predicted by Gell-Mann&apos;s Eightfold Way (SU(3) flavor symmetry) in 1962 before its discovery in 1964 — it established the pattern that the quark model, proposed in 1964, went on to explain. (d) J/ψ = cc̄ (2/3−2/3=0, B=0, hidden charm C=0). Discovery in 1974 "November Revolution" confirmed charm quark existence. Width Γ=93 keV is narrow because J/ψ is below DD̄ threshold — can&apos;t decay to open-charm hadrons, so decays only through OZI-suppressed (three-gluon) or electromagnetic channels (slow). Compare ρ⁰ = (uū−dd̄)/√2: Γ=150 MeV (decays strongly, wide).</>}>
           Identify the quark content of: (a) Σ⁺ (Q=+1, S=−1, B=1), (b) K⁰ (Q=0, S=+1, B=0), (c) Ω⁻ (Q=−1, S=−3, B=1). Why was the Ω⁻ discovery significant?
         </Problem>
 
@@ -149,7 +149,7 @@ export default function ParticlePhysicsPage() {
           answer={1.28e-4} unit="" tolerance={0.05}
           hints={['Helicity suppression: the rate is proportional to m_lepton²', 'Ratio = (m_e/m_μ)² × [(m_π² − m_e²)/(m_π² − m_μ²)]²; use m_e = 0.511 MeV, m_μ = 105.7 MeV, m_π = 139.6 MeV']}
           problemText="Calculate the ratio Γ(π⁺ → e⁺νe) / Γ(π⁺ → μ⁺νμ) using the helicity suppression formula. Use m_e = 0.511 MeV, m_μ = 105.7 MeV, m_π = 139.6 MeV."
-          solution={<>Pion lifetime: π⁺ → μ⁺ + νμ (dominant, ~99.99%). Weak decay through W⁺ (ud̄ → W⁺ → μ⁺νμ). Helicity suppression: W couples to left-handed particles (right-handed antiparticles). In π⁺ decay, conservation of angular momentum: π⁺ has J=0, so μ⁺ and νμ must be opposite helicity. νμ is always left-handed → μ⁺ must be right-handed. But W couples to left-handed muon/right-handed antimuon. Rate ∝ m_μ² (helicity suppression factor). Ratio: Γ(π→eν)/Γ(π→μν) = (m_e/m_μ)² × (m_π²−m_e²)²/(m_π²−m_μ²)² ≈ 1.28×10⁻⁴. Measured: 1.23×10⁻⁴ ✓ (the remaining 4% is radiative corrections) — helicity suppression verified. π⁰ lifetime ≈ 8×10⁻¹⁷ s (electromagnetic, via 2γ — much faster). π⁺ lifetime ≈ 2.6×10⁻⁸ s (weak).</>}>
+          solution={<>Pion lifetime: π⁺ → μ⁺ + νμ (dominant, ~99.99%). Weak decay through W⁺ (ud̄ → W⁺ → μ⁺νμ). Helicity suppression: W couples to left-handed particles (right-handed antiparticles). In π⁺ decay, conservation of angular momentum: π⁺ has J=0, so the μ⁺ and νμ, flying back to back, must have the same helicity. νμ is always left-handed → the μ⁺ is forced to be left-handed too. But the W couples to right-handed antiparticles, so the decay is possible only because the muon has mass. Rate ∝ m_μ² (helicity suppression factor). Ratio: Γ(π→eν)/Γ(π→μν) = (m_e/m_μ)² × (m_π²−m_e²)²/(m_π²−m_μ²)² ≈ 1.28×10⁻⁴. Measured: 1.23×10⁻⁴ ✓ (the remaining 4% is radiative corrections) — helicity suppression verified. π⁰ lifetime ≈ 8×10⁻¹⁷ s (electromagnetic, via 2γ — much faster). π⁺ lifetime ≈ 2.6×10⁻⁸ s (weak).</>}>
           Why does π⁺ → e⁺ + νe have a much smaller rate than π⁺ → μ⁺ + νμ, even though the electron is lighter? Calculate the ratio.
         </InteractiveProblem>
 
@@ -158,8 +158,8 @@ export default function ParticlePhysicsPage() {
           answer={80.0} unit="GeV" tolerance={0.02}
           hints={['From the Higgs mechanism: M_W = M_Z cos θ_W', 'Use M_Z = 91.19 GeV and sin²θ_W = 0.231, so cos θ_W = √(1 − 0.231)']}
           problemText="Predict the W boson mass (in GeV) from M_Z = 91.19 GeV and the Weinberg angle sin²θ_W = 0.231 using M_W = M_Z cos θ_W."
-          solution={<>Electroweak unification: Glashow-Salam-Weinberg theory. Weinberg angle θ_W: sin²θ_W = 0.231. Masses from Higgs mechanism: M_W = M_Z cos θ_W. M_Z = 91.19 GeV, M_W = 91.19×cos(28.7°) = 91.19×0.877 = 80.0 GeV (measured: 80.38 GeV ✓). Fermi constant G_F/(ℏc)³ = π α/(√2 M_W² sin²θ_W) = 1.166×10⁻⁵ GeV⁻². At low energies: G_F unified coupling; at E~M_W: W boson resolved. Running coupling: at M_Z: α = 1/128 (not 1/137 — vacuum polarization screens charge less at shorter distances). sin²θ_W = 1 − M_W²/M_Z² = 1 − 0.877² = 0.231 ✓. Charged current (W): quark flavor change; neutral current (Z): no flavor change. Discovery of neutral currents (Gargamelle 1973) confirmed unification.</>}>
-          Use the Weinberg angle (sin²θ_W = 0.231) to predict the W and Z masses from the Z mass. How does electroweak unification work?
+          solution={<>Electroweak unification: Glashow-Salam-Weinberg theory. Weinberg angle θ_W: sin²θ_W = 0.231. Masses from Higgs mechanism: M_W = M_Z cos θ_W. M_Z = 91.19 GeV, M_W = 91.19×cos(28.7°) = 91.19×0.877 = 80.0 GeV (measured: 80.38 GeV ✓). Fermi constant G_F/(ℏc)³ = π α/(√2 M_W² sin²θ_W) = 1.166×10⁻⁵ GeV⁻² (using α at M_Z, below). At low energies: G_F unified coupling; at E~M_W: W boson resolved. Running coupling: at M_Z: α = 1/128 (not 1/137 — vacuum polarization screens charge less at shorter distances). sin²θ_W = 1 − M_W²/M_Z² = 1 − 0.877² = 0.231 ✓. Charged current (W): quark flavor change; neutral current (Z): no flavor change. Discovery of neutral currents (Gargamelle 1973) confirmed unification.</>}>
+          Use the Weinberg angle (sin²θ_W = 0.231) to predict the W mass from the Z mass. How does electroweak unification work?
         </InteractiveProblem>
 
         <Problem n={4} difficulty="hard"

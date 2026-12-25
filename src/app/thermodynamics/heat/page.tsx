@@ -55,15 +55,14 @@ export default function HeatPage() {
       <EqNumbered number="12.1" latex="T_K=T_C+273.15 \qquad T_F=\frac{9}{5}T_C+32" />
 
       <p>
-        The Kelvin scale is the fundamental one — it starts at <em>absolute zero</em>, the temperature at
-        which thermal motion would theoretically cease. All thermodynamic formulas require Kelvin.
+        The Kelvin scale is the fundamental one — it starts at <em>absolute zero</em>, the temperature at which a system has the least energy it can have. All thermodynamic formulas require Kelvin.
       </p>
 
       <h2>12.2 Heat Transfer and Specific Heat</h2>
 
       <p>
         <strong>Heat</strong> Q is energy in transit — it flows from a hotter body to a cooler one until
-        thermal equilibrium is reached. Heat is not stored; temperature is. When Q joules of heat enter
+        thermal equilibrium is reached. Heat is not something a body contains; what a body stores is internal energy. When Q joules of heat enter
         a substance of mass m, the temperature change ΔT depends on the material:
       </p>
 
@@ -108,7 +107,7 @@ export default function HeatPage() {
       <p>
         where L is the <strong>latent heat</strong> (J/kg). For water: <InlineMath latex="L_{\text{fusion}} = 334\ \text{kJ/kg}" /> (melting ice),{' '}
         <InlineMath latex="L_{\text{vaporization}} = 2257\ \text{kJ/kg}" /> (boiling water). The enormous <InlineMath latex="L_{\text{vap}}" /> is why sweating cools you so
-        effectively — evaporating 1 g of sweat removes 2257 J from your skin.
+        effectively — evaporating 1 g of sweat removes about 2,400 J from your skin (the latent heat is slightly larger at body temperature than at 100°C).
       </p>
 
       <Definition number="12.2" title="Thermal Equilibrium Condition">

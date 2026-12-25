@@ -59,8 +59,7 @@ export default function LasersPage() {
       <p>
         In thermal equilibrium (Boltzmann): <InlineMath latex="N_2/N_1 = e^{-\hbar\omega/k_BT} < 1" />. More atoms are always
         in the ground state. For net stimulated emission (gain), we need <strong>population
-        inversion</strong>: N₂ &gt; N₁. This is impossible in a two-level system at equilibrium
-        (saturation makes N₁ = N₂ at most). Real lasers use three- or four-level schemes:
+        inversion</strong>: N₂ &gt; N₁. Steady optical pumping cannot achieve this in a two-level system: however strong the light, the populations at best become equal. Real lasers use three- or four-level schemes:
       </p>
 
       <p>
@@ -89,8 +88,8 @@ export default function LasersPage() {
         </p>
         <Step label="Round-trip condition:">R₁ R₂ e^(2gL) = 1 (gain must overcome mirror losses)</Step>
         <Step label="Solve for g:">e^(2gL) = 1/(R₁R₂) = 1/0.99</Step>
-        <Step label="g:">2gL = ln(1/0.99) = 0.01005 → g = 0.01005/(2×0.30) = 0.0167 m⁻¹ = 1.67 ×10⁻² m⁻¹</Step>
-        <Step label="Inversion:">ΔN = N₂ − N₁ = g/σ. For He-Ne at 633 nm: σ ≈ 3×10⁻¹⁷ m². ΔN = 0.0167/3×10⁻¹⁷ ≈ 5.6×10¹⁴ m⁻³ — extremely small compared to gas density ~10²³ m⁻³!</Step>
+        <Step label="g:">2gL = ln(1/0.99) = 0.01005 → g = 0.01005/(2×0.30) = 0.0167 m⁻¹</Step>
+        <Step label="Inversion:">ΔN = N₂ − N₁ = g/σ. For He-Ne at 633 nm: σ ≈ 3×10⁻¹⁷ m². ΔN = 0.0167/(3×10⁻¹⁷) ≈ 5.6×10¹⁴ m⁻³ — extremely small compared to gas density ~10²³ m⁻³!</Step>
       </WorkedExample>
 
       <h2>LZ.3 Optical Resonators and Modes</h2>
@@ -128,8 +127,7 @@ export default function LasersPage() {
         Here w₀ is the beam waist radius and <InlineMath latex="z_R" /> is the Rayleigh range — the distance over which
         the beam area doubles. The divergence half-angle for large z: θ ≈ λ/(πw₀) — a smaller
         waist means faster divergence (diffraction limit). The beam parameter product
-        w₀ × θ = λ/π is invariant and equals ℏ/2 of the uncertainty principle (position ×
-        momentum for a photon).
+        w₀ × θ = λ/π does not change when the beam is focused. It is the uncertainty principle at work: squeeze a photon&apos;s position and its sideways momentum spreads.
       </p>
 
       <Theorem number="LZ.1" title="Coherence">
@@ -178,12 +176,12 @@ export default function LasersPage() {
         </Problem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>Gaussian beam focusing: beam waist w₀, wavelength λ. Rayleigh range z_R = πw₀²/λ. After thin lens (focal length f) at beam waist: new waist w₀&apos; = λf/(πw₀). New Rayleigh range z_R&apos; = πw₀&apos;²/λ = λf²/(πw₀²). Depth of focus: 2z_R&apos; = 2λf²/(πw₀²). For f=100mm, w₀=5mm, λ=633nm: w₀&apos; = 633×10⁻⁹×0.1/(π×0.005) = 4.03 μm. z_R&apos; = π(4.03μm)²/633nm = 80.6 μm. This 4μm spot with 80μm depth of focus is used in optical disk writing (CD/DVD/Blu-ray). Blu-ray: λ=405nm → smaller spot → higher density. Numerical aperture NA = w₀/f = sin θ; w₀&apos; = λ/(πNA).</>}>
+          solution={<>Gaussian beam focusing: beam waist w₀, wavelength λ. Rayleigh range z_R = πw₀²/λ. After thin lens (focal length f) at beam waist: new waist w₀&apos; = λf/(πw₀). New Rayleigh range z_R&apos; = πw₀&apos;²/λ = λf²/(πw₀²). Depth of focus: 2z_R&apos; = 2λf²/(πw₀²). For f=100mm, w₀=5mm, λ=633nm: w₀&apos; = 633×10⁻⁹×0.1/(π×0.005) = 4.03 μm. z_R&apos; = π(4.03μm)²/633nm = 80.6 μm. That is a 4 μm spot radius with a depth of focus 2z_R' ≈ 160 μm. Optical disks use the same idea with much shorter focal lengths, reaching spots below 1 μm. Blu-ray: λ=405nm → smaller spot → higher density. Numerical aperture NA = w₀/f = sin θ; w₀&apos; = λ/(πNA).</>}>
           A Gaussian beam with waist w₀ = 5 mm is focused by a lens of focal length f = 100 mm at λ = 633 nm. Find the focused spot size and depth of focus. Relate to optical storage technology.
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>Rate equations for 4-level laser: <InlineMath latex="dN_2/dt = R_p N_1 - A_{21}N_2 - B_{21}\rho N_2 + B_{12}\rho N_1" />. <InlineMath latex="d\rho/dt = (c/L_{\text{eff}})\left(B_{21}(N_2-N_1)\rho - \rho/\tau_c\right)" /> where <InlineMath latex="\tau_c" /> = cavity photon lifetime. Below threshold: ρ≈0, steady state <InlineMath latex="N_2 = R_p\tau_{\text{sp}}" /> where <InlineMath latex="\tau_{\text{sp}} = 1/A_{21}" />. At threshold: <InlineMath latex="B_{21}\,\Delta N_{\text{th}} = 1/\tau_c" />. Above threshold: N₂ clamped at <InlineMath latex="N_{\text{th}}" /> (gain clamping). <InlineMath latex="\rho_{\text{ss}} = \frac{\tau_c\tau_{\text{sp}}}{\hbar\omega V}\left(P_{\text{pump}} - P_{\text{threshold}}\right)" />. Output power ∝ (pump − threshold) — linear L-I curve. Slope efficiency: <InlineMath latex="dP_{\text{out}}/dP_{\text{pump}} = \eta_q \times \eta_{\text{output}} \times \eta_{\text{pump}} \times \cdots" /> product of quantum, output coupling, pump efficiencies. Threshold increases with: scattering losses, mirror loss, gain bandwidth, temperature (due to line broadening).</>}>
+          solution={<>Rate equations for 4-level laser: <InlineMath latex="dN_2/dt = R_p - A_{21}N_2 - B_{21}\rho\,(N_2 - N_1)" />. <InlineMath latex="d\rho/dt = (c/L_{\text{eff}})\left(B_{21}(N_2-N_1)\rho - \rho/\tau_c\right)" /> where <InlineMath latex="\tau_c" /> = cavity photon lifetime. Below threshold: ρ≈0, steady state <InlineMath latex="N_2 = R_p\tau_{\text{sp}}" /> where <InlineMath latex="\tau_{\text{sp}} = 1/A_{21}" />. At threshold: <InlineMath latex="B_{21}\,\Delta N_{\text{th}} = 1/\tau_c" />. Above threshold: N₂ clamped at <InlineMath latex="N_{\text{th}}" /> (gain clamping). <InlineMath latex="\rho_{\text{ss}} = \frac{\tau_c\tau_{\text{sp}}}{\hbar\omega V}\left(P_{\text{pump}} - P_{\text{threshold}}\right)" />. Output power ∝ (pump − threshold) — linear L-I curve. Slope efficiency: <InlineMath latex="dP_{\text{out}}/dP_{\text{pump}} = \eta_q \times \eta_{\text{output}} \times \eta_{\text{pump}} \times \cdots" /> product of quantum, output coupling, pump efficiencies. Threshold increases with: scattering losses, mirror loss, gain bandwidth, temperature (due to line broadening).</>}>
           Write rate equations for a 4-level laser. Solve for photon density above threshold. What determines the threshold and slope efficiency?
         </Problem>
       </PracticeProblems>

@@ -98,8 +98,7 @@ export default function TopologicalPage() {
       <p>
         Key feature: <strong>spin-momentum locking</strong>. The surface Dirac cone has
         spin perpendicular to momentum — spin up goes right, spin down goes left. Backscattering
-        (k → −k) requires flipping spin, which is forbidden by time-reversal. This makes the
-        surface states immune to non-magnetic disorder.
+        (k → −k) requires flipping spin, which is forbidden by time-reversal. So non-magnetic disorder cannot turn a surface electron straight back.
       </p>
 
       <p>
@@ -114,10 +113,10 @@ export default function TopologicalPage() {
           and t₂ (intercell). Find the bulk invariant and edge states.
         </p>
         <Step label="Bloch Hamiltonian:">H(k) = (t₁ + t₂ cos k)σ_x + t₂ sin k σ_y (2×2 matrix, two sites per unit cell). Eigenvalues: E = ±√((t₁+t₂cos k)² + t₂²sin²k).</Step>
-        <Step label="Gap condition:">Gap closes at k = 0: t₁ + t₂ = 0 → |t₁| = t₂. Gap closes at k = π: t₁ − t₂ = 0 → t₁ = t₂. Phase transition at |t₁| = |t₂|.</Step>
+        <Step label="Gap condition:">Gap closes at k = 0: t₁ + t₂ = 0 → t₁ = −t₂. Gap closes at k = π: t₁ − t₂ = 0 → t₁ = t₂. Phase transition at |t₁| = |t₂|.</Step>
         <Step label="Winding number:">The Hamiltonian H(k) = d(k)·σ. As k: 0 → 2π, d(k) = (t₁+t₂cos k, t₂sin k) traces a circle. Winding number W = number of times it winds around origin. W = 0 for t₁ &gt; t₂ (trivial); W = 1 for t₁ &lt; t₂ (topological).</Step>
         <Step label="Edge states:">Topological phase (t₂ &gt; t₁): semi-infinite chain has zero-energy edge state localized at the boundary, with wavefunction decaying as (t₁/t₂)ⁿ. Two edge states at opposite ends — robust to perturbations that preserve chiral symmetry.</Step>
-        <Step label="Physical realization:">Polyacetylene (CH)_n in dimerized (Peierls) phase — the SSH model. Soliton defects carry charge e/2 (fractionalization). Modern realizations: photonic lattices, ultracold atoms, acoustic metamaterials.</Step>
+        <Step label="Physical realization:">Polyacetylene (CH)_n in dimerized (Peierls) phase — the SSH model. Soliton defects carry charge e/2 for each spin species (fractionalization). Modern realizations: photonic lattices, ultracold atoms, acoustic metamaterials.</Step>
       </WorkedExample>
 
       <h2>TP.4 Topological Superconductors and Majorana Fermions</h2>
@@ -133,7 +132,7 @@ export default function TopologicalPage() {
         pairing Δ. Topological phase for |μ| &lt; 2t. Majorana modes at each end:
         γ₁ = c₁ + c₁†, <InlineMath latex="\gamma_2 = i(c_N - c_N^\dagger)" />. The two Majoranas form a zero-energy
         non-local fermion c = (γ₁ + iγ₂)/2 — the ground state is degenerate (two-fold:
-        c|0⟩ and |0⟩).
+        c†|0⟩ and |0⟩).
       </p>
 
       <p>
@@ -148,7 +147,7 @@ export default function TopologicalPage() {
         Experimental candidates: semiconductor nanowires (InAs, InSb) with strong spin-orbit
         coupling, proximity-coupled to s-wave superconductors and in a magnetic field.
         Zero-bias conductance peak signatures observed but not yet conclusively proven to be
-        Majorana (2012–2024). Recent Microsoft experiments (2023) show promising signatures.
+        Majorana (2012–2024). Microsoft&apos;s claims of 2023 and 2025 remain disputed.
       </p>
 
       <h2>TP.5 Weyl Semimetals</h2>
@@ -169,8 +168,7 @@ export default function TopologicalPage() {
 
       <p>
         The <strong>chiral anomaly</strong>: in a parallel E and B field, charge is pumped
-        between Weyl nodes of opposite chirality → negative magnetoresistance. First observed
-        in TaAs (2015). Weyl semimetals are 3D analogues of graphene&apos;s Dirac points, but
+        between Weyl nodes of opposite chirality → negative magnetoresistance. The Weyl points and Fermi arcs themselves were first seen in TaAs (2015). Weyl semimetals are 3D analogues of graphene&apos;s Dirac points, but
         topologically protected in 3D.
       </p>
 
@@ -189,7 +187,7 @@ export default function TopologicalPage() {
           answer={3.14159} unit="radians" tolerance={0.05}
           hints={['The Berry phase for a spin-½ around a loop subtending solid angle Ω is γ = −Ω/2', 'An equatorial loop (θ = π/2) on the unit sphere subtends solid angle Ω = 2π']}
           problemText="Calculate the Berry phase γ acquired by a spin-½ particle when its quantization axis traces an equatorial loop (solid angle Ω = 2π) on the Bloch sphere. Give its size."
-          solution={<>Berry phase for a spin-½ in a magnetic field B = B(sin θ cos φ, sin θ sin φ, cos θ). The ground state |+;n̂⟩ precesses as B rotates. Berry phase for a closed loop C on the unit sphere: γ = −½ Ω(C) where Ω is the solid angle subtended. For equatorial loop (θ = π/2): Ω = 2π → γ = −π. For general solid angle Ω: γ = −Ω/2. This half-integer is the signature of spin-½. Berry curvature: Ω_k = −σ/(2r³) — monopole of strength −½ at origin in parameter space (the Dirac monopole in disguise). Physical consequence: Aharonov-Bohm-like phase in spin systems; measured via neutron interferometry. The ±π phase difference between spin-up and spin-down after a 2π rotation (spinor sign change) is this Berry phase.</>}>
+          solution={<>Berry phase for a spin-½ in a magnetic field B = B(sin θ cos φ, sin θ sin φ, cos θ). The ground state |+;n̂⟩ precesses as B rotates. Berry phase for a closed loop C on the unit sphere: γ = −½ Ω(C) where Ω is the solid angle subtended. For equatorial loop (θ = π/2): Ω = 2π → γ = −π. For general solid angle Ω: γ = −Ω/2. This half-integer is the signature of spin-½. Berry curvature: Ω = −r̂/(2r²) — monopole of strength −½ at origin in parameter space (the Dirac monopole in disguise). Physical consequence: Aharonov-Bohm-like phase in spin systems; measured via neutron interferometry. The ±π phase difference between spin-up and spin-down after a 2π rotation (spinor sign change) is this Berry phase.</>}>
           Calculate the Berry phase for a spin-½ particle when its quantization axis traces a closed loop of solid angle Ω on the Bloch sphere. What is the result for an equatorial loop?
         </InteractiveProblem>
 
@@ -203,7 +201,7 @@ export default function TopologicalPage() {
           answer={16.5} unit="meV" tolerance={0.05}
           hints={['Cyclotron frequency: ω_c = eB/m* with m* = 0.07×9.11×10⁻³¹ kg and B = 10 T', 'Landau level spacing: ℏω_c, then convert joules to meV by dividing by 1.6×10⁻²²']}
           problemText="Calculate the Landau level spacing ℏω_c in meV for GaAs (m* = 0.07 m_e) in a perpendicular magnetic field B = 10 T."
-          solution={<>Landau levels in a magnetic field B = Bẑ. Hamiltonian: H = (p + eA)²/(2m). In Landau gauge A = (0, Bx, 0): H = p_x²/(2m) + (p_y + eBx)²/(2m). Let ky = k (good quantum number). H = p_x²/(2m) + ½m ω_c²(x − k l_B²)² where l_B = √(ℏ/eB) (magnetic length), ω_c = eB/m. This is SHO centered at X_0 = k l_B². Energy: E_n = ℏω_c(n + ½), n = 0,1,2... (Landau levels). Degeneracy: N = Area/(2π l_B²) = eBArea/(h) per Landau level per spin. Filling factor ν = n_e/(eB/h) = number of filled Landau levels = integer for IQHE. For B=10T, m*=0.07m_e (GaAs): ω_c = 1.6×10⁻¹⁹×10/(0.07×9.11×10⁻³¹) = 2.5×10¹³ rad/s. Level spacing ℏω_c = 17 meV ≫ k_BT at T=4K (0.35 meV). IQHE requires T ≪ ℏω_c/k_B ≈ 200 K.</>}>
+          solution={<>Landau levels in a magnetic field B = Bẑ. Hamiltonian: H = (p + eA)²/(2m). In Landau gauge A = (0, Bx, 0): H = p_x²/(2m) + (p_y + eBx)²/(2m). Let ky = k (good quantum number). H = p_x²/(2m) + ½m ω_c²(x + k l_B²)² where l_B = √(ℏ/eB) (magnetic length), ω_c = eB/m. This is SHO centered at X_0 = −k l_B². Energy: E_n = ℏω_c(n + ½), n = 0,1,2... (Landau levels). Degeneracy: N = Area/(2π l_B²) = eBArea/(h) per Landau level per spin. Filling factor ν = n_e/(eB/h) = number of filled Landau levels = integer for IQHE. For B=10T, m*=0.07m_e (GaAs): ω_c = 1.6×10⁻¹⁹×10/(0.07×9.11×10⁻³¹) = 2.5×10¹³ rad/s. Level spacing ℏω_c = 16.5 meV ≫ k_BT at T=4K (0.35 meV). IQHE requires T ≪ ℏω_c/k_B ≈ 200 K.</>}>
           Derive the Landau level spectrum in a perpendicular magnetic field. What is the degeneracy per level? At what temperature does the IQHE occur for GaAs (m* = 0.07m_e) in B = 10 T?
         </InteractiveProblem>
 

@@ -9,8 +9,7 @@ export default function WaveEquationPage() {
       <div className="chapter-label">Waves &amp; Oscillations · Upper Division</div>
       <h1>The Wave Equation</h1>
       <p className="subtitle">
-        The wave equation is the PDE that governs sound, light, vibrating strings, water waves,
-        and quantum probability amplitudes. Its solutions — d&apos;Alembert&apos;s formula, standing waves,
+        The wave equation is the PDE that governs sound, light and vibrating strings. Water waves and quantum matter waves obey close relatives of it. Its solutions — d&apos;Alembert&apos;s formula, standing waves,
         and dispersive packets — appear across all of physics.
       </p>
 
@@ -35,8 +34,7 @@ export default function WaveEquationPage() {
 
       <p>
         This is the canonical form of the wave equation with wave speed v. The same equation
-        governs longitudinal sound waves (v = √(B/ρ), B = bulk modulus), EM waves
-        (v = 1/√(με)), and quantum mechanical free particles (v → operator, giving Schrödinger).
+        governs longitudinal sound waves (v = √(B/ρ), B = bulk modulus), and EM waves (v = 1/√(με)). Matter waves in quantum mechanics obey a different equation, Schrödinger's, which is first order in time.
       </p>
 
       <h2>WE.2 D&apos;Alembert&apos;s Solution</h2>
@@ -109,7 +107,7 @@ export default function WaveEquationPage() {
         Examples of dispersion relations:
       </p>
 
-      <EqNumbered number="WE.5" latex="\omega^2=v^2k^2+\omega_p^2 \qquad \text{(plasma, where }\omega_p\text{ is the plasma frequency)}" />
+      <EqNumbered number="WE.5" latex="\omega^2=c^2k^2+\omega_p^2 \qquad \text{(plasma, where }\omega_p\text{ is the plasma frequency)}" />
 
       <EqNumbered number="WE.6" latex="\omega^2=gk+\frac{\gamma k^3}{\rho} \qquad \text{(deep water: gravity + surface tension)}" />
 
@@ -130,16 +128,14 @@ export default function WaveEquationPage() {
       <h2>WE.5 Energy and Power in Waves</h2>
 
       <p>
-        For a traveling wave on a string y = A sin(kx − ωt), the power transmitted past any
-        point is:
+        For a traveling wave on a string y = A sin(kx − ωt), the average power transmitted past any point is:
       </p>
 
       <EqNumbered number="WE.8" latex="P=\frac{1}{2}\mu\omega^2A^2v=\frac{1}{2}TkA^2\omega" />
 
       <p>
         More usefully: P = ½μvω²A². The energy per wavelength is <InlineMath latex="E_\lambda = P\cdot(\lambda/v) = \tfrac{1}{2}\mu\omega^2A^2\lambda" />.
-        The energy density (energy per unit length) is u = ½μω²A² — equally divided between
-        kinetic (½μẏ²) and potential (½T(∂y/∂x)²) at each instant, averaged over time.
+        The energy density (energy per unit length) is u = ½μω²A² averaged over a cycle, shared equally between kinetic (½μẏ²) and potential (½T(∂y/∂x)²).
       </p>
 
       <Definition number="WE.2" title="Common Traps">
@@ -147,7 +143,7 @@ export default function WaveEquationPage() {
           <li><strong>Boundary conditions choose the modes:</strong> the PDE alone does not decide whether sine, cosine, or mixed modes appear.</li>
           <li><strong>Phase velocity is not always signal speed:</strong> in dispersive media, energy and information travel with group velocity.</li>
           <li><strong>Fourier coefficients are set by initial conditions:</strong> normal modes are the basis, not the full answer by themselves.</li>
-          <li><strong>Average power is cycle-averaged:</strong> instantaneous energy density oscillates between kinetic and potential forms.</li>
+          <li><strong>Average power is cycle-averaged:</strong> in a traveling wave the instantaneous power pulses between zero and twice the average.</li>
         </ul>
       </Definition>
 
@@ -157,12 +153,12 @@ export default function WaveEquationPage() {
           answer={374} unit="m/s" tolerance={0.02}
           hints={['Wave speed on a string: v = √(T/μ). T = 70 N, μ = 5×10⁻⁴ kg/m.']}
           problemText="A guitar string (L = 65 cm, tension = 70 N, μ = 5×10⁻⁴ kg/m). Find the wave speed in m/s."
-          solution={<>v = √(T/μ) = √(70 / 5×10⁻⁴) = √(1.4×10⁵) = <strong>374 m/s</strong>. Fundamental: f₁ = v/(2L) = 374/1.3 = 288 Hz.</>}>
+          solution={<>v = √(T/μ) = √(70 / 5×10⁻⁴) = √(1.4×10⁵) = <strong>374 m/s</strong>. Fundamental: f₁ = v/(2L) = 374/1.3 = 288 Hz. The next two harmonics are 2f₁ = 576 Hz and 3f₁ = 863 Hz.</>}>
           A guitar string is 65 cm long, under 70 N tension, with linear density μ = 5×10⁻⁴ kg/m. Find the wave speed, fundamental frequency, and first three harmonics.
         </InteractiveProblem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>Gaussian pulse y(x,0) = exp(−x²/2σ²) in dispersive medium ω = ck + αk³ (cubic dispersion). At t=0: FT is Ŷ(k) = σ√(2π) exp(−k²σ²/2). At time t: Ŷ(k,t) = σ√(2π) exp(−k²σ²/2) exp(−iωt) = exp(−k²σ²/2) exp(−i(ckt + αk³t)). The linear term ck gives group delay (packet moves at c). The cubic term αk³t gives phase shift ∝ k³ — different frequencies arrive at slightly different times, spreading the pulse. Width grows: σ_eff ≈ √(σ² + (3α t/σ)²). In optical fibers: group velocity dispersion (GVD) is characterized by β₂ = d²k/dω² in ps²/km — a 1ps pulse in standard fiber spreads ~10× in 1km.</>}>
+          solution={<>Gaussian pulse y(x,0) = exp(−x²/2σ²) in dispersive medium ω = ck + αk³ (cubic dispersion). At t=0: FT is Ŷ(k) = σ√(2π) exp(−k²σ²/2). At time t: Ŷ(k,t) = σ√(2π) exp(−k²σ²/2) exp(−iωt) = exp(−k²σ²/2) exp(−i(ckt + αk³t)). The linear term ck gives group delay (packet moves at c). The cubic term αk³t gives phase shift ∝ k³ — different frequencies arrive at slightly different times, spreading the pulse. Width grows: σ_eff ≈ √(σ² + (3αt/σ²)²), and the pulse becomes lopsided, with ripples on one side. In fiber optics this is third-order dispersion. It usually matters less than ordinary group velocity dispersion (GVD), β₂ = d²k/dω², which at the 1550 nm telecom wavelength (about −22 ps²/km) stretches a 1 ps pulse by a factor of 20 or more in 1 km.</>}>
           A Gaussian pulse travels in a medium with cubic dispersion ω = ck + αk³. Describe qualitatively how the pulse shape changes over time. What is this called in fiber optics?
         </Problem>
 
@@ -178,7 +174,7 @@ export default function WaveEquationPage() {
       </PracticeProblems>
 
       <Takeaways items={[
-        'Wave equation: ∂²y/∂t² = v²∂²y/∂x². Applies to strings (v=√(T/μ)), sound, EM, QM.',
+        'Wave equation: ∂²y/∂t² = v²∂²y/∂x². Applies to strings (v=√(T/μ)), sound and light.',
         'D\'Alembert: general solution = f(x−vt) + g(x+vt) — rightward plus leftward waves.',
         'Normal modes: sin(nπx/L) with ωₙ = nπv/L. Superpose with Fourier coefficients.',
         'Phase velocity vₚ = ω/k (crest speed); group velocity v_g = dω/dk (packet speed, carries energy).',

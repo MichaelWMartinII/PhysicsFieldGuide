@@ -48,8 +48,7 @@ export default function AstrophysicsPage() {
       <EqNumbered number="AS.3" latex="\tau_{\text{KH}} = \frac{GM^2}{RL} \approx 3\times 10^{7}\ \text{yr (Sun)} \qquad \text{(Kelvin-Helmholtz timescale)}" />
 
       <p>
-        The Sun&apos;s actual age is 4.6×10⁹ yr — 150× longer. This proved that nuclear burning,
-        not gravity, powers the Sun (Thomson/Kelvin&apos;s classical estimate was wrong).
+        The Sun&apos;s actual age is 4.6×10⁹ yr — 150× longer. So gravity alone cannot have powered the Sun this long, as Kelvin had assumed: the energy comes from nuclear burning.
       </p>
 
       <h2>AS.2 Energy Transport</h2>
@@ -98,7 +97,7 @@ export default function AstrophysicsPage() {
 
       <p>
         where <InlineMath latex="f_H \approx 10\%" /> of the mass is burned (core hydrogen fraction). Since L ∝ M³ to M⁴,
-        massive stars (10 M☉) live only ∼30 Myr; low-mass stars (0.1 M☉) live &gt; 100 Gyr.
+        massive stars (10 M☉) live only ∼30 Myr; the smallest stars (0.1 M☉) live for trillions of years.
       </p>
 
       <WorkedExample number="AS.1" title="The Mass-Luminosity Relation">
@@ -149,9 +148,7 @@ export default function AstrophysicsPage() {
           M_Ch = (3.10/μ_e²) (ℏc/G)^(3/2) m_H^(−2) ≈ 1.44 M☉
         </span>
         where μ_e is the mean molecular weight per electron (≈2 for C/O). At M = M_Ch,
-        the radius goes to zero — no stable configuration. Type Ia supernovae occur when
-        a white dwarf accretes to this limit and undergoes thermonuclear explosion — they are
-        standard candles (discovered dark energy, Nobel 2011).
+        the radius goes to zero — no stable configuration. Type Ia supernovae can occur when a white dwarf nears this limit (or merges with another) and undergoes a thermonuclear explosion — once corrected for how fast they fade, they are standard candles (discovered dark energy, Nobel 2011).
       </Theorem>
 
       <h2>AS.5 Cosmological Distance Ladder</h2>
@@ -161,9 +158,9 @@ export default function AstrophysicsPage() {
       </p>
 
       <p>
-        <strong>Parallax</strong> (up to ∼1 kpc, Gaia satellite): d = 1/p arcsec (parsec).{' '}
+        Parallax (out to several kpc with the Gaia satellite): d = 1/p arcsec (parsec).{' '}
         <strong>Cepheids</strong>: period-luminosity relation (Leavitt 1912): log L = a log P + b,
-        P = 1–100 days. Used to ∼100 Mpc (HST Key Project, H₀ calibration).{' '}
+        P = 1–100 days. Used to ∼40 Mpc (Hubble and Webb, to calibrate supernovae).{' '}
         <strong>Type Ia supernovae</strong>: standard candles (<InlineMath latex="M_V \approx -19.3" />), usable to z ∼ 2.
         Used to discover accelerating expansion (dark energy).
       </p>
@@ -189,7 +186,7 @@ export default function AstrophysicsPage() {
           answer={8.97e37} unit="reactions/s" tolerance={0.05}
           hints={['Use N = L☉/E where L☉ = 3.83×10²⁶ W and E = 26.7 MeV per pp-chain cycle', 'Convert 26.7 MeV to joules: multiply by 1.6×10⁻¹⁹ J/eV then by 10⁶']}
           problemText="Calculate the number of pp-chain reactions per second in the Sun needed to power its luminosity L☉ = 3.83×10²⁶ W, given that each cycle releases 26.7 MeV."
-          solution={<>Solar luminosity from pp chain: 4p → ⁴He + 2e⁺ + 2ν_e + 26.7 MeV. Mass deficit per cycle: Δm = 4m_p − m_He − 2m_e = 4×1.00728 − 4.00150 − 2×0.000549 = 4.02912 − 4.00150 − 0.001098 = 0.02652 u = 4.40×10⁻²⁹ kg, i.e. Δmc² = 24.7 MeV; the two positrons then annihilate with electrons (+4m_ec² = 2.04 MeV), giving E = 26.7 MeV (includes 2ν_e loss ≈ 2% → 26.2 MeV deposited). Rate to power L☉ = 3.83×10²⁶ W: N = L☉/E = 3.83×10²⁶/(26.7×10⁶×1.6×10⁻¹⁹) = 3.83×10²⁶/4.27×10⁻¹² = 8.97×10³⁷ reactions/s. Mass converted: dm/dt = L☉/c² = 3.83×10²⁶/(3×10⁸)² = 4.25×10⁹ kg/s = 4.25 million tonnes/s. In 4.6 Gyr: total mass converted = 4.25×10⁹×1.45×10¹⁷ = 6.2×10²⁶ kg ≈ 0.03% of M☉. Neutrino flux at Earth: N_ν = 2 × 8.97×10³⁷/(4π(1.5×10¹¹)²) ≈ 6.4×10¹⁴ m⁻² s⁻¹ (solar neutrino units 1 SNU = 10⁻³⁶ captures/target atom/s).</>}>
+          solution={<>Solar luminosity from pp chain: 4p → ⁴He + 2e⁺ + 2ν_e + 26.7 MeV. Mass deficit per cycle: Δm = 4m_p − m_He − 2m_e = 4×1.00728 − 4.00150 − 2×0.000549 = 4.02912 − 4.00150 − 0.001098 = 0.02652 u = 4.40×10⁻²⁹ kg, i.e. Δmc² = 24.7 MeV; the two positrons then annihilate with electrons (+4m_ec² = 2.04 MeV), giving E = 26.7 MeV (includes 2ν_e loss ≈ 2% → 26.2 MeV deposited). Rate to power L☉ = 3.83×10²⁶ W: N = L☉/E = 3.83×10²⁶/(26.7×10⁶×1.6×10⁻¹⁹) = 3.83×10²⁶/4.27×10⁻¹² = 8.97×10³⁷ reactions/s. Mass converted: dm/dt = L☉/c² = 3.83×10²⁶/(3×10⁸)² = 4.25×10⁹ kg/s = 4.25 million tonnes/s, or about 1.3×10¹⁷ kg per year. In 4.6 Gyr: total mass converted = 4.25×10⁹×1.45×10¹⁷ = 6.2×10²⁶ kg ≈ 0.03% of M☉. Neutrino flux at Earth: N_ν = 2 × 8.97×10³⁷/(4π(1.5×10¹¹)²) ≈ 6.4×10¹⁴ m⁻² s⁻¹ — about 60 billion through every square centimeter each second.</>}>
           Calculate the number of pp-chain reactions per second in the Sun, the mass converted to energy per year, and the neutrino flux at Earth.
         </InteractiveProblem>
 
@@ -198,12 +195,12 @@ export default function AstrophysicsPage() {
           answer={9.95e8} unit="kg/m³" tolerance={0.05}
           hints={['Estimate the white dwarf radius using R_WD ≈ 0.0126 R☉ × (M/M☉)^(-1/3) with R☉ = 6.96×10⁸ m', 'Compute mean density: ρ = 3M/(4πR³) with M = 1.2×1.99×10³⁰ kg']}
           problemText="Estimate the mean density of a white dwarf with mass M = 1.2 M☉ composed of C/O (μ_e = 2), using the non-relativistic degeneracy pressure mass-radius relation."
-          solution={<>White dwarf: M = 1.2 M☉ = 2.38×10³⁰ kg of C/O (μ_e = 2). Non-relativistic electron degeneracy pressure: P = K_NR (ρ/(μ_e m_H))^(5/3), K_NR = (ℏ²/5m_e)(3π²)^(2/3). Virial theorem: P_c ∼ GM²/R⁴ (from hydrostatic). Mass-radius: R ∝ M^(-1/3) → R = R☉(M/M_Ch)^(-1/3) × correction. Exact: R_WD = 0.0127 R☉ (M_Ch/M)^(1/3) − ..., non-rel limit: R_WD = 0.0126 R☉ × (1.2)^(-1/3) = 0.0126 × 0.942 = 0.0119 R☉ ≈ 8300 km. Mean density: ρ = 3M/(4πR³) = 3×2.38×10³⁰/(4π(8.3×10⁶)³) = 7.14×10³⁰/7.19×10²¹ = 9.95×10⁸ kg/m³ ≈ 10⁶ g/cm³. Sirius B (actual 1.0 M☉ WD): R = 0.0084 R☉, ρ = 2.4×10⁹ kg/m³. The Fermi energy of electrons: E_F = (ℏ²/2m_e)(3π²n_e)^(2/3) ≈ 0.3 MeV (relativistic!). Near Chandrasekhar limit, R → 0 and collapse is inevitable.</>}>
+          solution={<>White dwarf: M = 1.2 M☉ = 2.38×10³⁰ kg of C/O (μ_e = 2). Non-relativistic electron degeneracy pressure: P = K_NR (ρ/(μ_e m_H))^(5/3), K_NR = (ℏ²/5m_e)(3π²)^(2/3). Virial theorem: P_c ∼ GM²/R⁴ (from hydrostatic). Mass-radius in the non-relativistic limit, R ∝ M^(-1/3): R_WD = 0.0126 R☉ × (1.2)^(-1/3) = 0.0126 × 0.942 = 0.0119 R☉ ≈ 8300 km. Mean density: ρ = 3M/(4πR³) = 3×2.38×10³⁰/(4π(8.3×10⁶)³) = 7.14×10³⁰/7.19×10²¹ = 9.95×10⁸ kg/m³ ≈ 10⁶ g/cm³. Sirius B (actual 1.0 M☉ WD): R = 0.0084 R☉, ρ = 2.4×10⁹ kg/m³. At this density the electrons&apos; Fermi momentum is p_F c = ℏc(3π²n_e)^(1/3) ≈ 0.4 MeV, close to m_ec² = 0.51 MeV, so they are becoming relativistic. That weakens the pressure: a real 1.2 M☉ white dwarf is only about half this radius and several times denser. As M → 1.44 M☉, R → 0 and collapse is inevitable.</>}>
           Estimate the radius and mean density of a white dwarf with mass M = 1.2 M☉ (composed of C/O, μ_e = 2). How does this compare to the Chandrasekhar limit?
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Neutron star: M = 1.4 M☉ = 2.78×10³⁰ kg, R ≈ 10 km (nuclear density). Surface gravity: g = GM/R² = 6.67×10⁻¹¹×2.78×10³⁰/(10⁴)² = 1.85×10²⁰/10⁸ = 1.85×10¹² m/s² ≈ 2×10¹¹ g_Earth. Escape velocity: v_esc = √(2GM/R) = √(2×6.67×10⁻¹¹×2.78×10³⁰/10⁴) = √(3.70×10¹⁶) = 1.93×10⁸ m/s = 0.64c. Gravitational redshift: z = 1/√(1−2GM/Rc²) − 1 = 1/√(1−0.415) − 1 = 1/0.766 − 1 = 0.306 → 30% gravitational redshift at surface. Rotation period: angular momentum conserved from progenitor. If R_progenitor = R☉, P_progenitor = 30 days: J = I ω = 2MR²/5 × 2π/P = const. P_NS = P_progenitor × (R_NS/R_progenitor)² = 30×86400 × (10⁴/6.96×10⁸)² = 2.59×10⁶ × 2.06×10⁻¹⁰ = 5.3×10⁻⁴ s = 0.53 ms. Millisecond pulsars (B1937+21, P = 1.6 ms) are spun up by accretion.</>}>
+          solution={<>Neutron star: M = 1.4 M☉ = 2.78×10³⁰ kg, R ≈ 10 km (nuclear density). Surface gravity: g = GM/R² = 6.67×10⁻¹¹×2.78×10³⁰/(10⁴)² = 1.85×10²⁰/10⁸ = 1.85×10¹² m/s² ≈ 2×10¹¹ g_Earth. Escape velocity: v_esc = √(2GM/R) = √(2×6.67×10⁻¹¹×2.78×10³⁰/10⁴) = √(3.70×10¹⁶) = 1.93×10⁸ m/s = 0.64c. Gravitational redshift: z = 1/√(1−2GM/Rc²) − 1 = 1/√(1−0.415) − 1 = 1/0.766 − 1 = 0.306 → 30% gravitational redshift at surface. Rotation period: angular momentum conserved from progenitor. If R_progenitor = R☉, P_progenitor = 30 days: J = I ω = 2MR²/5 × 2π/P = const. P_NS = P_progenitor × (R_NS/R_progenitor)² = 30×86400 × (10⁴/6.96×10⁸)² = 2.59×10⁶ × 2.06×10⁻¹⁰ = 5.3×10⁻⁴ s = 0.53 ms. That is about as fast as a neutron star can spin without flying apart, so this simple estimate is an upper limit: real cores shed angular momentum, and newborn pulsars spin in tens of milliseconds. Millisecond pulsars (B1937+21, P = 1.6 ms) are spun up by accretion.</>}>
           Calculate the surface gravity, escape velocity, and gravitational redshift at the surface of a neutron star (M = 1.4 M☉, R = 10 km). Estimate its rotation period.
         </Problem>
 

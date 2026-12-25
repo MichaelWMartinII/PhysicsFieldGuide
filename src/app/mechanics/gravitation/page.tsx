@@ -37,9 +37,8 @@ export default function GravitationPage() {
           furtherReading={[{ label: "Johannes Kepler", url: "https://en.wikipedia.org/wiki/Johannes_Kepler" }, { label: "Astronomia Nova", url: "https://en.wikipedia.org/wiki/Astronomia_nova" }]}
         >
           Johannes Kepler inherited Tycho Brahe's observations under contentious circumstances — Brahe had died suddenly, and there were disputes over who controlled the data. Kepler spent
-          six years fitting Mars to every circular model he could invent. The best left an error of eight arc minutes — smaller than a fingernail held at arm's length. But Tycho's
-          instruments were accurate to five arc minutes, and Kepler trusted the data over his models. He abandoned the circle, tried an oval, then an ellipse. The ellipse worked.
-          He later wrote that those eight minutes of error had pointed the way to the complete reform of astronomy.
+          six years fitting Mars to every circular model he could invent. The best left an error of eight arc minutes — about a quarter of the width of the full Moon. But Tycho's observations were good to one or two arc minutes, and Kepler trusted the data over his models. He abandoned the circle, tried an oval, then an ellipse. The ellipse worked.
+          He wrote that those eight minutes of error had pointed the way to the complete reform of astronomy.
         </HistoryNote> from Tycho Brahe&apos;s planetary data.
       </p>
 
@@ -121,9 +120,9 @@ export default function GravitationPage() {
       <WorkedExample number="7.2" title="Period of a Geostationary Satellite">
         <p>Find the altitude of a geostationary orbit (T = 24 h = 86,400 s). M_E = 5.97 × 10²⁴ kg.</p>
         <Step label="Kepler's 3rd:">T² = 4π²a³/GM_E → a³ = GM_E T²/(4π²)</Step>
-        <Step label="Calculate:">a³ = (6.674×10⁻¹¹)(5.97×10²⁴)(86400)² / (4π²) = 7.54×10²² m³</Step>
-        <Step label="Solve:">a = (7.54×10²²)^(1/3) = 4.22×10⁷ m = 42,200 km</Step>
-        <Step label="Altitude:">h = a − R_E = 42,200 − 6,370 = <strong style={{ color: 'var(--thm-accent)' }}>35,830 km</strong> above Earth&apos;s surface</Step>
+        <Step label="Calculate:">a³ = (6.674×10⁻¹¹)(5.97×10²⁴)(86400)² / (4π²) = 7.53×10²² m³</Step>
+        <Step label="Solve:">a = (7.53×10²²)^(1/3) = 4.22×10⁷ m = 42,200 km</Step>
+        <Step label="Altitude:">h = a − R_E ≈ 42,200 − 6,400 ≈ <strong style={{ color: 'var(--thm-accent)' }}>35,800 km</strong> above Earth&apos;s surface</Step>
       </WorkedExample>
 
       <Definition number="7.2" title="Common Traps">
@@ -159,12 +158,12 @@ export default function GravitationPage() {
         </Problem>
 
         <Problem n={4} difficulty="medium"
-          solution={<><InlineMath latex="T^2 \propto a^3 \Rightarrow (T_M/T_E)^2 = (a_M/a_E)^3 \Rightarrow T_M = T_E\,(a_M/a_E)^{3/2} = 1\ \text{year} \times (1.52)^{3/2} = 1 \times 1.874" /> = <strong>1.87 years</strong> ≈ 687 Earth days.</>}>
-          Mars&apos;s orbital semi-major axis is 1.52 AU. Using Kepler&apos;s Third Law, find Mars&apos;s orbital period in Earth years.
+          solution={<><InlineMath latex="T^2 \propto a^3 \Rightarrow (T_S/T_E)^2 = (a_S/a_E)^3 \Rightarrow T_S = T_E\,(a_S/a_E)^{3/2} = 1\ \text{year} \times (9.58)^{3/2}" /> = <strong>29.7 years</strong>. That is why Saturn seems to creep through the constellations.</>}>
+          Saturn&apos;s orbital semi-major axis is 9.58 AU. Using Kepler&apos;s Third Law, find Saturn&apos;s orbital period in Earth years.
         </Problem>
 
         <Problem n={5} difficulty="medium"
-          solution={<>Angular momentum L = mr²ω = mr²(2π/T). By Kepler&apos;s 2nd law L = const. At perihelion r_p = a(1−e), at aphelion r_a = a(1+e). Since r_p v_p = r_a v_a (L/m = const): v_p/v_a = r_a/r_p = (1+e)/(1−e). For e = 0.5: ratio = 1.5/0.5 = <strong>3</strong>.</>}>
+          solution={<>At perihelion and aphelion the velocity is perpendicular to the radius, so angular momentum is L = mrv. By Kepler&apos;s 2nd law L = const. At perihelion r_p = a(1−e), at aphelion r_a = a(1+e). Since r_p v_p = r_a v_a (L/m = const): v_p/v_a = r_a/r_p = (1+e)/(1−e). For e = 0.5: ratio = 1.5/0.5 = <strong>3</strong>.</>}>
           A comet has orbital eccentricity e = 0.5. What is the ratio of its speed at perihelion to its speed at aphelion?
         </Problem>
 

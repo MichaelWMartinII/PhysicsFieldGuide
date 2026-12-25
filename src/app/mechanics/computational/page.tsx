@@ -22,7 +22,7 @@ export default function ComputationalPage() {
         'Implement and compare Euler, Verlet, and RK4 integrators and explain why symplectic methods conserve energy over long times.',
         'Derive the von Neumann stability condition for explicit finite-difference schemes and state when Crank-Nicolson is preferred.',
         'Apply the Metropolis algorithm to sample the Boltzmann distribution and identify the role of the acceptance probability exp(−ΔE/kT).',
-        'Describe molecular dynamics simulations: force evaluation, Nosé-Hoover thermostats, and the O(N log N) neighbor-list optimisation.',
+        'Describe molecular dynamics simulations: force evaluation, Nosé-Hoover thermostats, and the neighbor lists and Ewald sums that tame the O(N²) force calculation.',
         'Explain spectral (pseudospectral) methods and why they achieve exponential convergence for smooth periodic problems.',
       ]} />
 
@@ -72,23 +72,23 @@ export default function ComputationalPage() {
         <strong>1D Heat equation</strong> ∂u/∂t = D ∂²u/∂x²:
         Explicit FTCS: <InlineMath latex="u_{i,n+1} = u_{i,n} + r\,(u_{i-1,n} - 2u_{i,n} + u_{i+1,n})" />{' '}
         where r = DΔt/Δx². Stability requires r ≤ 1/2 (von Neumann analysis).
-        Implicit Crank-Nicolson: r ≤ ∞ (unconditionally stable, second order in both t and x).
+        Implicit Crank-Nicolson: any r (unconditionally stable, second order in both t and x).
       </p>
 
       <p>
         <strong>Wave equation</strong> ∂²u/∂t² = c² ∂²u/∂x²:
-        FTCS explicit: <InlineMath latex="u_{i,n+1} = 2u_{i,n} - u_{i,n-1} + s^2(u_{i+1,n} - 2u_{i,n} + u_{i-1,n})" />{' '}
+        Explicit leapfrog: <InlineMath latex="u_{i,n+1} = 2u_{i,n} - u_{i,n-1} + s^2(u_{i+1,n} - 2u_{i,n} + u_{i-1,n})" />{' '}
         where s = cΔt/Δx (CFL number). Stability requires s ≤ 1 (Courant-Friedrichs-Lewy condition).
       </p>
 
       <WorkedExample number="CP.1" title="Orbital Mechanics with Verlet Integration">
         <p>
-          Simulate Earth&apos;s orbit around the Sun using Störmer-Verlet with adaptive timestep.
+          Simulate Earth&apos;s orbit around the Sun using Störmer-Verlet with a fixed timestep. (Changing the step mid-run spoils the energy behavior that makes Verlet attractive.)
         </p>
         <Step label="Units:">Astronomical units: 1 AU = 1.496×10¹¹ m, 1 yr = 3.156×10⁷ s. In these units: <InlineMath latex="GM_\odot = 4\pi^2\ \text{AU}^3/\text{yr}^2" /> (from <InlineMath latex="T^2 = (4\pi^2/GM)\,a^3" /> with T = 1 yr, a = 1 AU).</Step>
         <Step label="Verlet:"><InlineMath latex="x_{n+1} = 2x_n - x_{n-1} + h^2 a(x_n)" />, with <InlineMath latex="\mathbf{a} = -GM\,\mathbf{r}/r^3" />. For Earth: starts at (1,0) AU with velocity (0, 2π) AU/yr.</Step>
         <Step label="Energy conservation:">E = ½v² − GM/r. With Euler: E drifts linearly. With Verlet: E oscillates but remains bounded — crucial for multi-year integrations. For Mercury precession: need GR correction <InlineMath latex="a_{\text{GR}} = a_{\text{Newton}}\,(1 + 3v^2/c^2 + \cdots)" /> to get 43″/century.</Step>
-        <Step label="Accuracy:">With h = 0.01 yr and Verlet: period error ~10⁻⁶. With h = 0.01 yr and Euler: period error ~10⁻³. For the full Solar System (N-body), use REBOUND or similar symplectic N-body code. Mercury&apos;s orbit unstable on 10⁹ yr timescales (Laskar & Gastineau, 2009).</Step>
+        <Step label="Accuracy:">With h = 0.01 yr and Verlet: period error ~10⁻⁴, and the orbit stays closed. With h = 0.01 yr and Euler: the planet visibly spirals outward within the first year. For the full Solar System (N-body), use REBOUND or similar symplectic N-body code. Such runs give Mercury&apos;s orbit about a 1% chance of going unstable within 5 billion years (Laskar & Gastineau, 2009).</Step>
       </WorkedExample>
 
       <h2>CP.3 Monte Carlo Methods</h2>
@@ -113,10 +113,9 @@ export default function ComputationalPage() {
       </p>
 
       <p>
-        <strong>Quantum Monte Carlo</strong> (diffusion Monte Carlo, variational MC): computes
-        exact ground state energies for quantum many-body systems. The Schrödinger equation
+        <strong>Quantum Monte Carlo</strong> (diffusion Monte Carlo, variational MC): estimates ground state energies of quantum many-body systems, often very accurately. The Schrödinger equation
         in imaginary time τ = it: ∂ψ/∂τ = −Hψ → the long-time solution is the ground state
-        (exponentially grows for ground state, decays for excited states). Treat this as a
+        (excited states die away faster than the ground state). Treat this as a
         diffusion equation with source/sink from the potential.
       </p>
 
@@ -131,7 +130,7 @@ export default function ComputationalPage() {
       <p>
         Typical MD: N = 10⁴–10⁷ atoms, timestep h = 1 fs (10⁻¹⁵ s),
         total time 1 ns–1 μs. The key challenge: force calculation scales as O(N²) naively
-        → reduced to O(N log N) with Verlet neighbor lists and particle-mesh Ewald for electrostatics.
+        → neighbor lists cut short-range forces to O(N), and particle-mesh Ewald handles electrostatics in O(N log N).
       </p>
 
       <p>
@@ -149,8 +148,7 @@ export default function ComputationalPage() {
       </p>
 
       <p>
-        <strong>Pseudospectral method</strong>: advance in time in real space (simple);
-        compute derivatives in k-space (accurate). For Navier-Stokes turbulence:
+        <strong>Pseudospectral method</strong>: multiply nonlinear terms in real space (simple); compute derivatives in k-space (accurate). For Navier-Stokes turbulence:
         dealiasing (2/3 rule removes aliasing error). Spectral accuracy: error <InlineMath latex="\propto e^{-cN}" /> for
         smooth functions (exponential convergence vs. algebraic for finite differences).
       </p>
@@ -158,8 +156,8 @@ export default function ComputationalPage() {
       <p>
         <strong>DMRG (Density Matrix Renormalization Group):</strong> O(D³) algorithm to
         find ground states of 1D quantum systems with matrix product states (MPS). D is the
-        bond dimension. For gapped systems: D grows slowly with system size (area law of entanglement).
-        Extends to 2D (PEPS) and to finite T (MERA, MPO thermofield). State of the art for
+        bond dimension. For gapped systems: a fixed D is enough however long the chain (area law of entanglement).
+        Relatives handle 2D (PEPS), critical systems (MERA) and finite T (matrix product operators). State of the art for
         1D quantum chemistry.
       </p>
 
@@ -194,14 +192,14 @@ export default function ComputationalPage() {
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>FFT and pseudospectral for 1D Burgers equation: ∂u/∂t + u ∂u/∂x = ν ∂²u/∂x². In k-space: <InlineMath latex="\partial \hat{u}_k/\partial t = -(u\,\partial u/\partial x)_k - \nu k^2 \hat{u}_k" />. The nonlinear term: compute u and u_x in real space, multiply, FFT back. Pseudospectral: dealiasing by zeroing modes |k| &gt; N/3 (2/3 rule prevents aliasing from convolution). Time integration: RK4 in k-space (stiff ν k² term → integrating factor: <InlineMath latex="\hat{u}_k(t) = e^{-\nu k^2 t}\, v_k(t)" />, compute <InlineMath latex="dv_k/dt" /> = RHS without the stiff term). For ν → 0 (inviscid Burgers): shock develops at <InlineMath latex="t_{\text{shock}} = 1/\max|du_0/dx|" />. Shock width scales as ν (diffusion must balance nonlinear steepening in Burgers). Resolution N must satisfy <InlineMath latex="k_{\max} \times \delta_{\text{shock}} \sim 1 \Rightarrow N \sim L/(\nu\, t_{\text{shock}})" />. For turbulence: similar structure, 3D, additional stretching term ω·∇u in vorticity. DNS requires <InlineMath latex="N^3 \propto \mathrm{Re}^{9/4}" /> grid points → impractical for <InlineMath latex="\mathrm{Re} > 10^4" /> → need LES or turbulence models.</>}>
+          solution={<>FFT and pseudospectral for 1D Burgers equation: ∂u/∂t + u ∂u/∂x = ν ∂²u/∂x². In k-space: <InlineMath latex="\partial \hat{u}_k/\partial t = -(u\,\partial u/\partial x)_k - \nu k^2 \hat{u}_k" />. The nonlinear term: compute u and u_x in real space, multiply, FFT back. Pseudospectral: dealiasing by zeroing modes |k| &gt; N/3 (2/3 rule prevents aliasing from convolution). Time integration: RK4 in k-space (stiff ν k² term → integrating factor: <InlineMath latex="\hat{u}_k(t) = e^{-\nu k^2 t}\, v_k(t)" />, compute <InlineMath latex="dv_k/dt" /> = RHS without the stiff term). For ν → 0 (inviscid Burgers): shock develops at <InlineMath latex="t_{\text{shock}} = 1/\max(-du_0/dx)" />. Shock width scales as ν (diffusion must balance nonlinear steepening in Burgers). Resolution N must satisfy <InlineMath latex="k_{\max} \times \delta_{\text{shock}} \sim 1 \Rightarrow N \sim L/(\nu\, t_{\text{shock}})" />. For turbulence: similar structure, 3D, additional stretching term ω·∇u in vorticity. DNS requires <InlineMath latex="N^3 \propto \mathrm{Re}^{9/4}" /> grid points → impractical for <InlineMath latex="\mathrm{Re} > 10^4" /> → need LES or turbulence models.</>}>
           Describe a pseudospectral method for the 1D Burgers equation ∂u/∂t + u∂u/∂x = ν∂²u/∂x². How is the stiff viscous term handled? What is the resolution requirement as ν → 0?
         </Problem>
       </PracticeProblems>
 
       <Takeaways items={[
         'Verlet/leapfrog: symplectic integrator preserving phase space volume. Essential for Hamiltonian systems.',
-        'RK4: fourth-order, general purpose. Adaptive step-size (RK45) controls global error automatically.',
+        'RK4: fourth-order, general purpose. Adaptive step-size (RK45) controls the error of each step automatically.',
         'FD stability: FTCS heat eq requires r ≤ 1/2. Wave eq: CFL s ≤ 1. Crank-Nicolson: unconditionally stable.',
         'Metropolis MCMC: accept always if ΔE ≤ 0; accept exp(−ΔE/kT) if ΔE > 0. Samples Boltzmann distribution.',
         'FFT: O(N log N). Pseudospectral: exponential accuracy for smooth problems + 2/3 dealiasing rule.',

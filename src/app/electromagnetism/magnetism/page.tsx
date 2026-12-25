@@ -35,7 +35,7 @@ export default function MagnetismPage() {
       >
         Hans Christian Oersted had suspected for years that electricity and magnetism were related. In April 1820, during a lecture demonstration, he laid a wire carrying current near a compass.
         The needle turned perpendicular to the wire and held its strange angle as long as the current flowed. Within months, Ampère had the force law between current-carrying wires;
-        within a generation, Faraday had electromagnetic induction. Oersted had discovered the connection everyone was looking for — and he nearly did not try the experiment at all.
+        within a generation, Faraday had electromagnetic induction. A twitch of a compass needle had opened a new branch of physics.
       </HistoryNote>
 
       <p>
@@ -122,7 +122,7 @@ export default function MagnetismPage() {
         <Step label="Field from wire 1:"><InlineMath latex="B_1 = \frac{\mu_0I_1}{2\pi d} = \frac{(4\pi\times10^{-7})(10)}{2\pi(0.5)} = 4\times10^{-6}\,\mathrm{T}" /></Step>
         <Step label="Force on wire 2:"><InlineMath latex="F/L = I_2B_1 = 20(4\times10^{-6}) = 8\times10^{-5}\,\mathrm{N/m}" /></Step>
         <Step label="Direction:">Same-direction currents attract (opposite-direction repel).</Step>
-        <Step label="Note:">This experiment defined the ampere until the 2019 SI redefinition: 2×10⁻⁷ N/m force per meter between wires 1 m apart carrying 1 A each.</Step>
+        <Step label="Note:">This experiment defined the ampere until the 2019 SI redefinition: a force of 2×10⁻⁷ N per meter of length between wires 1 m apart carrying 1 A each.</Step>
       </WorkedExample>
 
       <WorkedExample number="17.2" title="Cyclotron Radius of a Proton">
@@ -147,7 +147,7 @@ export default function MagnetismPage() {
 
       <p>
         This is the operating principle of every electric motor: a current loop in a magnetic
-        field experiences a torque <InlineMath latex="\tau = NIAB\sin\theta" /> (<InlineMath latex="N" /> turns, area <InlineMath latex="A" />, tilt angle <InlineMath latex="\theta" />), which causes
+        field experiences a torque <InlineMath latex="\tau = NIAB\sin\theta" /> (<InlineMath latex="N" /> turns, area <InlineMath latex="A" />, and <InlineMath latex="\theta" /> the angle between the field and the line perpendicular to the loop), which causes
         rotation. The torque is maximized when the loop is parallel to the field (<InlineMath latex="\theta = 90^\circ" />) and
         zero when it is perpendicular (aligned with <InlineMath latex="\mathbf{B}" />) — requiring a commutator to maintain
         continuous rotation.
@@ -194,7 +194,7 @@ export default function MagnetismPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>A mass spectrometer uses a velocity selector (E×B drift: only particles with v = E/B pass) followed by a uniform magnetic field. In the field, the radius r = mv/qB. Two ions of the same charge but masses m₁ and m₂ have radii r₁ and r₂ with r₁/r₂ = m₁/m₂. The separation on the detector is Δx = 2(r₁−r₂) = 2v(m₁−m₂)/(qB). For ¹²C and ¹³C: Δm/m ≈ 1/12, i.e. Δm = 1 u, so <InlineMath latex="\Delta x = 2v\,m_{\text{u}}/(qB)" />, which for typical parameters gives mm-scale separation.</>}>
+          solution={<>A mass spectrometer uses a velocity selector (crossed E and B fields: only particles with v = E/B go straight through) followed by a uniform magnetic field. In the field, the radius r = mv/qB. Two ions of the same charge but masses m₁ and m₂ have radii r₁ and r₂ with r₁/r₂ = m₁/m₂. The separation on the detector is Δx = 2(r₁−r₂) = 2v(m₁−m₂)/(qB). For ¹²C and ¹³C: Δm/m ≈ 1/12, i.e. Δm = 1 u, so <InlineMath latex="\Delta x = 2v\,m_{\text{u}}/(qB)" />, which for typical parameters gives mm-scale separation.</>}>
           Describe how a mass spectrometer separates ions by mass-to-charge ratio. Derive the detector separation Δx for two ions of the same charge differing in mass by Δm.
         </Problem>
       </PracticeProblems>

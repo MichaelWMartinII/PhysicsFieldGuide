@@ -57,7 +57,7 @@ export default function CosmologyPage() {
 
       <p>
         The cosmological constant Λ (dark energy) drives acceleration (ä &gt; 0) when
-        Λc²/3 &gt; 4πG(ρ + 3P/c²). The <strong>critical density</strong> (k = 0, Λ = 0):
+        Λc² &gt; 4πG(ρ + 3P/c²). The <strong>critical density</strong> (k = 0, Λ = 0):
       </p>
 
       <EqNumbered number="CO.4" latex="\rho_c = \frac{3H_0^2}{8\pi G} \approx 8.5\times 10^{-27}\ \text{kg/m}^3 \approx 5.1\ \text{protons/m}^3 \quad (H_0 = 67.4\ \text{km/s/Mpc})" />
@@ -89,11 +89,11 @@ export default function CosmologyPage() {
 
       <p>
         <strong>t ∼ 1 s – 3 min: Big Bang Nucleosynthesis (BBN)</strong> — T falls to ∼1 MeV.
-        Free neutrons freeze out (n/p ≈ 1/7). Protons and neutrons fuse:
-        p + n → d + γ, then ²H + ²H → ³He + n → ⁴He + γ. Final abundances:
+        Free neutrons freeze out at n/p ≈ 1/6, and decay trims that to 1/7. Protons and neutrons fuse:
+        p + n → d + γ, then ²H + ²H → ³H + p and ²H + ³H → ⁴He + n. Final abundances:
         ⁴He: 25% by mass, ²H/H ≈ 2.5×10⁻⁵, ³He/H ≈ 10⁻⁵, ⁷Li/H ≈ 10⁻¹⁰.
         Predicted from one parameter (baryon-to-photon ratio η): match with observed primordial
-        abundances is a triumph of Big Bang cosmology.
+        abundances is a triumph of Big Bang cosmology (lithium is the exception: about three times less is seen than predicted).
       </p>
 
       <p>
@@ -103,7 +103,7 @@ export default function CosmologyPage() {
       </p>
 
       <p>
-        <strong>t ∼ 10⁸ yr: Reionization</strong> — first stars and quasars reionize the
+        <strong>t ∼ 10⁸–10⁹ yr: Reionization</strong> — first stars and quasars reionize the
         intergalactic medium. Absorption spectra of distant quasars show the Gunn-Peterson trough.
       </p>
 
@@ -128,7 +128,7 @@ export default function CosmologyPage() {
       <p>
         <strong>Acoustic peaks</strong>: the primordial plasma was a photon-baryon fluid.
         Pressure waves (sound) oscillated until recombination. Modes caught at maximum
-        compression/rarefaction appear as peaks at l ≈ 200, 500, 800... The first peak
+        compression/rarefaction appear as peaks at l ≈ 220, 540, 810... The first peak
         location θ ∼ 1° determines the curvature: flat universe. The peak heights determine{' '}
         <InlineMath latex="\Omega_b" /> (baryons) and <InlineMath latex="\Omega_m" /> (total matter).
       </p>
@@ -155,7 +155,7 @@ export default function CosmologyPage() {
 
       <p>
         <strong>Dark energy</strong>: <InlineMath latex="\Omega_\Lambda = 0.685" />, equation of state <InlineMath latex="w = P/(\rho c^2) \approx -1" /> (consistent
-        with Λ). The cosmological constant problem: why is Λ ≈ 10⁻¹²³ × (Planck scale)? The
+        with Λ). The cosmological constant problem: why is the dark energy density 10⁻¹²³ of the Planck density? The
         worst prediction in physics. Alternatives: quintessence (w(t) varies), phantom energy
         (w &lt; −1, leads to Big Rip), modifications of gravity.
       </p>
@@ -175,22 +175,22 @@ export default function CosmologyPage() {
           answer={4.08e8} unit="m⁻³" tolerance={0.05}
           hints={['Use n_γ = 2ζ(3)/π² × (k_B T/ℏc)³ with ζ(3) = 1.202', 'First compute k_B T/(ℏc) = 1.38×10⁻²³ × 2.7255 / (1.055×10⁻³⁴ × 3×10⁸) ≈ 1188 m⁻¹']}
           problemText="Calculate the CMB photon number density at T₀ = 2.7255 K using the Bose-Einstein formula n_γ = 2ζ(3)/π² × (k_BT/ℏc)³."
-          solution={<>CMB temperature today T₀ = 2.7255 K. Photon number density: n_γ = 2ζ(3)/π² × (k_B T/ℏc)³. ζ(3) = 1.202. First k_B T/(ℏc) = 1.38×10⁻²³×2.7255/(1.055×10⁻³⁴×3×10⁸) = 3.76×10⁻²³/3.165×10⁻²⁶ = 1188 m⁻¹. n_γ = 2×1.202/π² × 1188³ = 0.2436 × 1.676×10⁹ = 4.08×10⁸ m⁻³ ≈ 411/cm³. Baryon number density: Ω_b = 0.049, ρ_b = 0.049×8.53×10⁻²⁷ = 4.2×10⁻²⁸ kg/m³. n_b = ρ_b/m_p = 4.2×10⁻²⁸/1.67×10⁻²⁷ = 0.25 m⁻³. Baryon-to-photon ratio: η = n_b/n_γ = 0.25/4.08×10⁸ = 6.1×10⁻¹⁰. This is the same η that BBN predicts from primordial ⁴He abundance — a beautiful consistency check.</>}>
+          solution={<>CMB temperature today T₀ = 2.7255 K. Photon number density: n_γ = 2ζ(3)/π² × (k_B T/ℏc)³. ζ(3) = 1.202. First k_B T/(ℏc) = 1.38×10⁻²³×2.7255/(1.055×10⁻³⁴×3×10⁸) = 3.76×10⁻²³/3.165×10⁻²⁶ = 1188 m⁻¹. n_γ = 2×1.202/π² × 1188³ = 0.2436 × 1.676×10⁹ = 4.08×10⁸ m⁻³ ≈ 410/cm³. Baryon number density: Ω_b = 0.049, ρ_b = 0.049×8.53×10⁻²⁷ = 4.2×10⁻²⁸ kg/m³. n_b = ρ_b/m_p = 4.2×10⁻²⁸/1.67×10⁻²⁷ = 0.25 m⁻³. Baryon-to-photon ratio: η = n_b/n_γ = 0.25/4.08×10⁸ = 6.1×10⁻¹⁰. This is the same η that BBN needs to explain the primordial deuterium abundance — a beautiful consistency check.</>}>
           Calculate the CMB photon number density at T₀ = 2.7255 K. What is the baryon-to-photon ratio η given Ω_b = 0.049?
         </InteractiveProblem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>Inflation solves the horizon problem: at recombination, the particle horizon was d_H ∼ c/H(z_rec). The angular size of the horizon on the CMB sky: θ_H ∼ 1°−2°. But the CMB is uniform to 10⁻⁵ across the full sky (360°). In standard Big Bang without inflation: regions more than ∼1° apart were never in causal contact — yet they have the same temperature. Inflation: before the hot Big Bang, the universe underwent ∼60+ e-folds of exponential expansion. All observed regions emerged from a causally connected pre-inflationary patch. Flatness problem: without inflation, Ω must be fine-tuned to 10⁻⁵⁰ at Planck time for Ω₀ ≈ 1 today (any deviation grows as t). During inflation: the spatial curvature term k/a² is exponentially diluted → forced to near-perfect flatness. Monopole problem: GUT phase transition produces magnetic monopoles. Inflation dilutes their density to one per Hubble volume → effectively zero monopoles today. The inflationary predictions: n_s ≈ 0.965 (slightly red-tilted spectrum) and r = T/S &lt; 0.064 (tensor-to-scalar ratio, BICEP/Keck).</>}>
+          solution={<>Inflation solves the horizon problem: at recombination, the particle horizon was d_H ∼ c/H(z_rec). The angular size of the horizon on the CMB sky: θ_H ∼ 1°−2°. But the CMB is uniform to 10⁻⁵ across the full sky (360°). In standard Big Bang without inflation: regions more than ∼1° apart were never in causal contact — yet they have the same temperature. Inflation: before the hot Big Bang, the universe underwent ∼60+ e-folds of exponential expansion. All observed regions emerged from a causally connected pre-inflationary patch. Flatness problem: without inflation, Ω must be fine-tuned to about one part in 10⁶⁰ at the Planck time for Ω₀ ≈ 1 today (any deviation grows as t). During inflation: the spatial curvature term k/a² is exponentially diluted → forced to near-perfect flatness. Monopole problem: GUT phase transition produces magnetic monopoles. Inflation dilutes their density to one per Hubble volume → effectively zero monopoles today. The inflationary predictions: n_s ≈ 0.965 (slightly red-tilted spectrum) and r = T/S &lt; 0.036 (tensor-to-scalar ratio, BICEP/Keck).</>}>
           Explain how inflation solves the horizon problem, flatness problem, and monopole problem. What observational signatures of inflation have been confirmed?
         </Problem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Baryon Acoustic Oscillations (BAO): the same acoustic oscillations that produce CMB peaks leave an imprint in the matter distribution. The sound horizon at recombination: r_s = ∫(0 to t_rec) c_s dt/a ≈ 147 Mpc (comoving). At recombination, the photon-baryon plasma freezes → a preferred galaxy separation of 147 Mpc. The BAO peak in the galaxy correlation function at 100 h⁻¹ Mpc (∼150 Mpc) was detected by SDSS (2005, Eisenstein et al.). Uses: (1) Standard ruler — measure r_s/d_A(z) and r_s H(z)/c → constrain H₀ and dark energy w(z). (2) At z = 0.1 (2dFGRS): BAO constrains Ω_m h² = 0.135. (3) DESI (2024): high-precision BAO at z = 0.3–3.5, confirms ΛCDM but hints at w &gt; −1. BAO is immune to galaxy bias (same absolute scale regardless of how galaxies form) → clean cosmological probe. Combined with CMB: H₀ discrepancy measured to 5σ.</>}>
+          solution={<>Baryon Acoustic Oscillations (BAO): the same acoustic oscillations that produce CMB peaks leave an imprint in the matter distribution. The sound horizon at recombination: r_s = ∫(0 to t_rec) c_s dt/a ≈ 147 Mpc (comoving). At recombination, the photon-baryon plasma freezes → a preferred galaxy separation of 147 Mpc. The BAO peak in the galaxy correlation function at 100 h⁻¹ Mpc (∼150 Mpc) was detected by SDSS (2005, Eisenstein et al.). Uses: (1) Standard ruler — measure r_s/d_A(z) and r_s H(z)/c → constrain H₀ and dark energy w(z). (2) The 2dF survey reported the same feature in 2005. (3) DESI (2024–25): high-precision BAO out to z ≈ 4, with hints that dark energy may be weakening over time. BAO is largely insensitive to galaxy bias (the scale stays put however galaxies form) → clean cosmological probe. Combined with BBN it gives H₀ ≈ 68 km/s/Mpc without using the CMB, on the lower side of the Hubble tension.</>}>
           Explain baryon acoustic oscillations (BAO) as a cosmological standard ruler. What is the BAO scale and how is it used to measure dark energy?
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Large-scale structure growth: perturbation δ = δρ/ρ. In matter domination (Ω_m ≈ 1, a ∝ t^(2/3)): δ̈ + 2Hδ̇ − 4πGρδ = 0 (density perturbation equation). Growing mode: δ ∝ a ∝ t^(2/3) (linear growth in matter era). In Λ domination: growth suppresses (universe accelerates, perturbations freeze). Growth factor D(z): δ(z) = δ₀ D(z)/D(0). Matter power spectrum: P(k,z) = A k^(n_s) T²(k) D²(z) where T(k) is the transfer function (encodes BAO, damping). The matter-radiation equality sets the peak of P(k) at k_eq = H_eq/c ≈ 0.014 Mpc⁻¹. Below this scale (smaller k): P(k) ∝ k^(n_s) (Harrison-Zel&apos;dovich). Above (larger k, sub-Hubble in radiation era): T(k) ∝ k⁻² ln(k) → P(k) ∝ k^(n_s−4) ln²(k). N-body simulations: solve N-particle gravitational dynamics. Navarro-Frenk-White profile: ρ ∝ 1/[(r/r_s)(1+r/r_s)²] for dark matter halos — universal profile independent of halo mass. Halo mass function (Press-Schechter): dn/dM gives number of halos per comoving volume per mass interval.</>}>
+          solution={<>Large-scale structure growth: perturbation δ = δρ/ρ. In matter domination (Ω_m ≈ 1, a ∝ t^(2/3)): δ̈ + 2Hδ̇ − 4πGρδ = 0 (density perturbation equation). Growing mode: δ ∝ a ∝ t^(2/3) (linear growth in matter era). In Λ domination: growth suppresses (universe accelerates, perturbations freeze). Growth factor D(z): δ(z) = δ₀ D(z)/D(0). Matter power spectrum: P(k,z) = A k^(n_s) T²(k) D²(z) where T(k) is the transfer function (encodes BAO, damping). The matter-radiation equality sets the peak of P(k) at k_eq = H_eq/c ≈ 0.010 Mpc⁻¹. Below this scale (smaller k): P(k) ∝ k^(n_s) (Harrison-Zel&apos;dovich). Above (larger k, sub-Hubble in radiation era): T(k) ∝ k⁻² ln(k) → P(k) ∝ k^(n_s−4) ln²(k). N-body simulations: solve N-particle gravitational dynamics. Navarro-Frenk-White profile: ρ ∝ 1/[(r/r_s)(1+r/r_s)²] for dark matter halos — universal profile independent of halo mass. Halo mass function (Press-Schechter): dn/dM gives number of halos per comoving volume per mass interval.</>}>
           Describe the growth of structure from linear perturbation theory to N-body simulations. What determines the shape of the matter power spectrum P(k)?
         </Problem>
       </PracticeProblems>

@@ -43,7 +43,7 @@ export default function VectorsPage() {
         >
           Before Gibbs, physicists who needed three-dimensional quantities often used quaternions — Hamilton's four-dimensional algebra. It worked but was clumsy, and the quaternion
           community guarded it fiercely. Gibbs quietly developed a cleaner vector analysis and circulated his notes informally for years before Edwin Wilson turned them into a textbook
-          in 1901. The dot product, cross product, gradient, divergence, and curl — the notation physics still uses — all come from that book. The quaternionists never quite forgave him.
+          in 1901. The dot and cross notation physics still uses was made standard by that book. Oliver Heaviside had built much the same system independently in England. The quaternionists never quite forgave him.
         </HistoryNote> The magnitude of <strong>v</strong> is |v| or v.
       </p>
 
@@ -212,7 +212,7 @@ export default function VectorsPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>The triple scalar product A·(B×C) gives the volume of the parallelepiped formed by the three vectors. It equals the determinant of the 3×3 matrix with A, B, C as rows. If A·(B×C) = 0, the three vectors are coplanar (lie in the same plane). Applications: if E·(r×dl) = 0 for all infinitesimal paths, the field is conservative; the volume element in cylindrical coordinates r dr dθ dz comes from the Jacobian, which is the triple product of the partial derivative vectors.</>}>
+          solution={<>The triple scalar product A·(B×C) gives the volume of the parallelepiped formed by the three vectors. It equals the determinant of the 3×3 matrix with A, B, C as rows. If A·(B×C) = 0, the three vectors are coplanar (lie in the same plane). Proof: |B×C| is the area of the base parallelogram, and B×C points perpendicular to it. Dotting with A multiplies that area by |A|cos φ, the height above the base. Base area × height = volume (take the absolute value, since the sign only records handedness). One use: the volume element in cylindrical coordinates r dr dθ dz comes from the Jacobian, which is the triple product of the partial derivative vectors.</>}>
           Define the triple scalar product A·(B×C) and prove it equals the volume of the parallelepiped spanned by A, B, C. What does it mean if this product is zero?
         </Problem>
       </PracticeProblems>

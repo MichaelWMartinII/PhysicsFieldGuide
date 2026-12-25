@@ -62,17 +62,15 @@ export default function ElectricFieldsPage() {
           furtherReading={[{ label: "Michael Faraday", url: "https://en.wikipedia.org/wiki/Michael_Faraday" }]}
         >
           Faraday drew lines of force because he could not write the mathematics. His notebooks are full of diagrams — loops around magnets, curves between charges — that he understood
-          physically without being able to formalize. When Maxwell finally read those notebooks, he said they were more precise than most mathematical treatments. Faraday was embarrassed by
-          the praise, but Maxwell was right: the pictures encoded genuine structure that nobody else had seen.
+          physically without being able to formalize. When Maxwell read Faraday&apos;s published researches in the 1850s, he recognized that this way of thinking was itself mathematical, just not written in the usual symbols. He spent the next decade turning the pictures into equations.
         </HistoryNote> introduced the <strong>electric field</strong>:
         a charge creates a field everywhere in space, and other charges respond to that field locally.
         The field <InlineMath latex="\mathbf{E}" /> at a point is the force per unit positive test charge placed there:
       </p>
 
       <HistoryNote year="1785" title="Coulomb's torsion balance" furtherReading={[{ label: "Charles-Augustin de Coulomb", url: "https://en.wikipedia.org/wiki/Charles-Augustin_de_Coulomb" }]}>
-        Coulomb's torsion balance was a marvel of precision for its era — a delicate wire from which a rod was suspended, with charged spheres at each end. He could measure forces
-        smaller than anyone before him by watching how much the fiber twisted. A military engineer by training, he brought that care for measurement to physics. When the result came out
-        inverse-square, he knew immediately it paralleled Newton's law of gravity. The universe had given the same answer twice.
+        Coulomb's torsion balance was a marvel of precision for its era — a delicate wire holding a light rod with a small charged ball at one end, and a second charged ball fixed nearby. He could measure forces
+        smaller than anyone before him by watching how much the fiber twisted. A military engineer by training, he brought that care for measurement to physics. The result came out inverse-square, the same form as Newton&apos;s law of gravity.
       </HistoryNote>
 
       <EqNumbered number="15.1" latex="\mathbf{E} = \frac{\mathbf{F}}{q_0} \qquad |\mathbf{E}| = \frac{kq}{r^2} \qquad \text{(point charge)}" />
@@ -106,7 +104,7 @@ export default function ElectricFieldsPage() {
       <EqNumbered number="15.2" latex="U = \frac{kq_1q_2}{r}" />
 
       <p>
-        The <strong>electric potential</strong> V (not to be confused with voltage) is potential energy per unit charge:
+        The <strong>electric potential</strong> V (voltage is the difference in V between two points) is potential energy per unit charge:
       </p>
 
       <EqNumbered number="15.3" latex="V = \frac{U}{q_0} = \frac{kq}{r} \qquad \text{(point charge)} \qquad \Delta V = -\int \mathbf{E}\cdot d\mathbf{l}" />
@@ -138,7 +136,7 @@ export default function ElectricFieldsPage() {
         <ul style={{ marginTop: '0.4rem' }}>
           <li><strong>Force and field are not the same:</strong> E is force per unit test charge; F = qE depends on the charge placed in the field.</li>
           <li><strong>Potential is a scalar:</strong> add potentials algebraically, but add electric fields as vectors.</li>
-          <li><strong>Signs matter for potential energy:</strong> opposite charges have negative U and are bound by attraction.</li>
+          <li><strong>Signs matter for potential energy:</strong> opposite charges have negative U, because they attract and U is zero at infinite separation.</li>
           <li><strong>Field lines are a model:</strong> they visualize direction and density, not physical strings in space.</li>
           <li><strong>Gauss&apos;s law is always true:</strong> it is only easy to use when symmetry makes E constant on a chosen surface.</li>
         </ul>

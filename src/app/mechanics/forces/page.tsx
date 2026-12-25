@@ -27,7 +27,7 @@ export default function ForcesPage() {
       <HistoryNote year="1687" title="Why Newton's laws felt so radical" furtherReading={[{ label: "Isaac Newton", url: "https://en.wikipedia.org/wiki/Isaac_Newton" }, { label: "Principia Mathematica", url: "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica" }]}>
         Isaac Newton wrote most of the Principia in roughly eighteen months, spurred by Halley's visit in 1684 and a question about what force law would produce elliptical orbits.
         The deeper audacity of the book was its universality: the same force governing a falling apple also governed the Moon and Jupiter's moons. Before Newton, earthly and celestial
-        physics were philosophically separate worlds. He had written (to Hooke, in 1676) that he had seen further by standing on the shoulders of giants — Kepler, Galileo, Huygens. The synthesis was his own,
+        physics were philosophically separate worlds. He had written (to Hooke, in 1676) that he had seen further by standing on the shoulders of giants. The synthesis was his own,
         and it held for two and a quarter centuries before Einstein revised it.
       </HistoryNote>
 
@@ -87,7 +87,7 @@ export default function ForcesPage() {
         Friction is the contact force that opposes relative sliding between surfaces.
         <ul style={{ marginTop: '0.5rem' }}>
           <li><strong>Static friction</strong> f_s ≤ μ_s N: prevents sliding. Adjusts to match applied force up to a maximum.</li>
-          <li><strong>Kinetic friction</strong> f_k = μ_k N: constant once sliding begins. Always μ_k &lt; μ_s.</li>
+          <li><strong>Kinetic friction</strong> f_k = μ_k N: roughly constant once sliding begins. Usually μ_k &lt; μ_s.</li>
         </ul>
         <span style={{ display: 'block', margin: '0.5rem 0 0.25rem 1rem', fontStyle: 'italic' }}>
           <InlineMath latex="f_k=\mu_k N=\mu_k mg" /> (on a flat surface) &nbsp;&nbsp;&nbsp; direction: opposes motion
@@ -177,7 +177,7 @@ export default function ForcesPage() {
         "Newton's 2nd: F_net = ma is the quantitative link between force and motion.",
         "Newton's 3rd: Forces come in pairs — but they act on different objects, so they don't cancel.",
         'Free body diagrams: isolate one object, draw all forces acting ON it, resolve components.',
-        'Static friction ≤ μ_s N prevents motion; kinetic friction = μ_k N (always < μ_s) resists sliding.',
+        'Static friction ≤ μ_s N prevents motion; kinetic friction = μ_k N (usually < μ_s) resists sliding.',
       ]} />
     </div>
   );

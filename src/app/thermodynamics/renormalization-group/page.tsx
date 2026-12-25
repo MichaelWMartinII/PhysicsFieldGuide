@@ -76,7 +76,7 @@ export default function RenormalizationGroupPage() {
         <Step label="Partition function:"><InlineMath latex="Z = \sum_{\{s\}} e^{K \sum_i s_i s_{i+1}}" />. Integrate out even spins s₂, s₄, ... (b = 2 decimation).</Step>
         <Step label="Sum s₂:">For each s₂: <InlineMath latex="\sum_{s_2 = \pm 1} e^{K s_1 s_2 + K s_2 s_3} = 2\cosh\bigl(K(s_1 + s_3)\bigr)" />. This depends on s₁s₃ only. Write as <InlineMath latex="e^{K' s_1 s_3 + \text{const}}" />.</Step>
         <Step label="New coupling:">Comparing: 2 cosh(2K) = A e^(K') (if s₁=s₃=+1). 2 cosh(0) = A e^(−K') (if s₁=−s₃). Dividing: tanh(K') = tanh²(K). So K' = arctanh(tanh²(K)) &lt; K.</Step>
-        <Step label="Fixed points:">K' = K only for K = 0 (trivial) or K = ∞ (trivial). No finite fixed point → no phase transition in 1D Ising at finite T! RG confirms the exact result (Peierls argument).</Step>
+        <Step label="Fixed points:">K' = K only for K = 0 (trivial) or K = ∞ (trivial). No finite fixed point → no phase transition in 1D Ising at finite T! RG confirms Ising&apos;s exact solution of 1925.</Step>
         <Step label="Physical:">K → 0 under RG: the system always flows to disorder at any finite T. Long-range order requires T = 0. The 2D Ising model has a nontrivial fixed point (K_c = ln(1+√2)/2) — gives the phase transition.</Step>
       </WorkedExample>
 
@@ -133,7 +133,7 @@ export default function RenormalizationGroupPage() {
       </p>
       <p>
         <strong>Marginal:</strong> <InlineMath latex="y_i = 0" /> — needs higher-order analysis. Leads to logarithmic corrections
-        (2D Ising at <InlineMath latex="T_c" />, or QCD asymptotic freedom).
+        (φ⁴ theory in exactly d = 4, or the XY model in 2D below <InlineMath latex="T_c" />, or QCD asymptotic freedom).
       </p>
 
       <Theorem number="RG.1" title="Scaling Hypothesis and Exponent Relations">
@@ -161,7 +161,7 @@ export default function RenormalizationGroupPage() {
 
       <p>
         <strong>Chaotic systems</strong>: Feigenbaum constants (δ = 4.669..., α = 2.502...)
-        in the period-doubling route to chaos — universal regardless of the map.
+        in the period-doubling route to chaos — the same for every map with a smooth, rounded maximum.
         Explained by a fixed point of the RG acting on maps.
       </p>
 
@@ -173,8 +173,7 @@ export default function RenormalizationGroupPage() {
 
       <p>
         <strong>Disordered systems</strong>: random systems have infinite-randomness fixed points
-        where quantum fluctuations are amplified — describes random quantum spin chains,
-        many-body localization.
+        where the disorder grows without limit as you zoom out — describes random quantum spin chains, and has been proposed for the many-body localization transition.
       </p>
 
       <Definition number="RG.2" title="Common Traps">
@@ -206,7 +205,7 @@ export default function RenormalizationGroupPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Renormalization group for the XY model in 2D (Berezinskii-Kosterlitz-Thouless transition). The XY model has O(2) symmetry (spin in plane, angle θ). At low T: quasi-long-range order (correlation decays as power law <InlineMath latex="r^{-\eta(T)}" />). At <InlineMath latex="T_{\text{BKT}}" />: proliferation of topological vortices drives a transition. Vortex pair: bound pairs at low T (logarithmic interaction E = πK ln(R/a), K = J/(k_B T)), unbound above <InlineMath latex="T_{\text{BKT}}" />. RG equations (Kosterlitz, 1974): <InlineMath latex="dK^{-1}/dl = 4\pi^3 y^2 + O(y^4)" />. dy/dl = (2 − πK)y + O(y³). Here y = vortex fugacity = e^(-πK/2) for a single vortex. Fixed line K = 2/π (for y = 0): η = 1/(2πK) = 1/(4). Jump: <InlineMath latex="\eta(T_{\text{BKT}}) = 1/4" />; above <InlineMath latex="T_{\text{BKT}}" /> correlations decay exponentially. Universal jump in superfluid density <InlineMath latex="\rho_s" />: <InlineMath latex="\rho_s(T_{\text{BKT}}) = 2mk_B T_{\text{BKT}}/\pi\hbar^2" /> — measured by Nelson-Kosterlitz prediction, confirmed in He-4 films.</>}>
+          solution={<>Renormalization group for the XY model in 2D (Berezinskii-Kosterlitz-Thouless transition). The XY model has O(2) symmetry (spin in plane, angle θ). At low T: quasi-long-range order (correlation decays as power law <InlineMath latex="r^{-\eta(T)}" />). At <InlineMath latex="T_{\text{BKT}}" />: proliferation of topological vortices drives a transition. Vortex pair: bound pairs at low T (logarithmic interaction E/k_B T = 2πK ln(R/a), K = J/(k_B T)), unbound above <InlineMath latex="T_{\text{BKT}}" />. RG equations (Kosterlitz, 1974): <InlineMath latex="dK^{-1}/dl = 4\pi^3 y^2 + O(y^4)" />. dy/dl = (2 − πK)y + O(y³). Here y = e^(−E_core/k_B T) is the vortex fugacity. Fixed line K = 2/π (for y = 0): η = 1/(2πK) = 1/(4). Jump: <InlineMath latex="\eta(T_{\text{BKT}}) = 1/4" />; above <InlineMath latex="T_{\text{BKT}}" /> correlations decay exponentially. Universal jump in superfluid density <InlineMath latex="\rho_s" />: <InlineMath latex="\rho_s(T_{\text{BKT}}) = 2mk_B T_{\text{BKT}}/\pi\hbar^2" /> — predicted by Nelson and Kosterlitz (1977) and confirmed in ⁴He films by Bishop and Reppy (1978).</>}>
           Describe the Berezinskii-Kosterlitz-Thouless (BKT) transition using the RG. What is the role of vortices and what is the universal jump in the superfluid density?
         </Problem>
 

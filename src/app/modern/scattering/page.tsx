@@ -63,15 +63,14 @@ export default function ScatteringPage() {
       <EqNumbered number="SC.4" latex="f(\mathbf{q}) = -\frac{m}{2\pi\hbar^2} \int e^{-i\mathbf{q}\cdot\mathbf{r}}\, V(\mathbf{r})\, d^3r = -\frac{m}{2\pi\hbar^2}\, \tilde{V}(\mathbf{q})" />
 
       <p>
-        where q = k − k&apos; is the momentum transfer (|q| = 2k sin(θ/2)).
+        where q = k&apos; − k is the momentum transfer (|q| = 2k sin(θ/2)).
         The scattering amplitude is the Fourier transform of V at the momentum transfer.
       </p>
 
       <p>
         For Coulomb potential <InlineMath latex="V = Ze^2/(4\pi\varepsilon_0 r)" />: <InlineMath latex="\tilde{V}(q) = Ze^2/(\varepsilon_0 q^2)" />.
         Born cross section: <InlineMath latex="\dfrac{d\sigma}{d\Omega} = \dfrac{\left(\frac{2mZe^2}{4\pi\varepsilon_0\hbar^2}\right)^2}{(2k\sin(\theta/2))^4} = \left(\dfrac{Ze^2}{16\pi\varepsilon_0 E}\right)^2 \dfrac{1}{\sin^4(\theta/2)}" />.
-        This is the <strong>Rutherford formula</strong> — and it is exact for Coulomb scattering
-        (higher-order Born terms are zero due to the long range of Coulomb).
+        This is the <strong>Rutherford formula</strong> — and it happens to be exact for Coulomb scattering: summing all the higher-order terms changes only the phase of f, not |f|².
       </p>
 
       <h2>SC.3 Partial Waves</h2>
@@ -105,7 +104,7 @@ export default function ScatteringPage() {
         </p>
         <Step label="Radial equation:">For l=0, the radial equation gives u(r) = r ψ_0(r). Outside: u = A sin(kr + δ₀). At r=a: u(a) = 0 → ka + δ₀ = nπ → δ₀ = −ka (for small ka).</Step>
         <Step label="Scattering length:">Define the scattering length <InlineMath latex="a_s = -\lim_{k\to 0} \delta_0/k = a" /> (positive for hard sphere). Low-energy limit: f ≈ −a_s = −a. σ_total = 4πa² (at low energy, four times the geometric cross section!).</Step>
-        <Step label="Physical:">The factor of 4 arises because quantum diffraction occurs in all directions, not just the shadow. At ka ≫ 1 (high energy): σ → 2πa² (geometric πa² from shadow + πa² from diffraction ring).</Step>
+        <Step label="Physical:">The factor of 4 arises because quantum diffraction occurs in all directions, not just the shadow. At ka ≫ 1 (high energy): σ → 2πa² (πa² reflected off the sphere + πa² diffracted to cast its shadow).</Step>
         <Step label="Universality:">All short-range potentials with the same scattering length a_s have the same low-energy cross section σ → 4πa_s². The scattering length fully characterizes low-energy scattering — this is why ultracold atoms can be described by just a_s regardless of the microscopic potential details.</Step>
       </WorkedExample>
 
@@ -118,7 +117,7 @@ export default function ScatteringPage() {
       </p>
 
       <p>
-        The T-matrix: S = 1 + 2iT. The cross section: <InlineMath latex="d\sigma/d\Omega = |\langle k'|T|k\rangle|^2" />. Lippmann-Schwinger
+        The T-matrix: S = 1 + 2iT. The cross section: <InlineMath latex="d\sigma/d\Omega \propto |\langle k'|T|k\rangle|^2" />. Lippmann-Schwinger
         equation:
       </p>
 
@@ -141,10 +140,10 @@ export default function ScatteringPage() {
 
       <p>
         At small q: F(q) ≈ 1 − q²⟨r²⟩/6 + ... where ⟨r²⟩ is the mean-square radius.
-        The proton charge radius was measured by electron-proton scattering (Hofstadter, 1961):{' '}
+        Hofstadter first measured the proton&apos;s charge radius by electron scattering in the 1950s (Nobel 1961). Today&apos;s value is{' '}
         <InlineMath latex="r_p \approx 0.84" /> fm. This became the <strong>proton radius puzzle</strong> when muonic hydrogen
-        measurements gave <InlineMath latex="r_p = 0.84087" /> fm vs ordinary hydrogen spectroscopy giving 0.8775 fm —
-        a 7σ discrepancy (since resolved to ~0.84 fm by 2019 CODATA).
+        measurements gave <InlineMath latex="r_p = 0.84087" /> fm against the accepted 0.8775 fm from electron scattering and ordinary hydrogen —
+        a 7σ discrepancy (newer measurements mostly favor ~0.84 fm, which CODATA adopted in its 2018 values).
       </p>
 
       <Definition number="SC.1" title="Common Traps">
@@ -176,12 +175,12 @@ export default function ScatteringPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Resonance scattering: s-wave, V = attractive square well of depth V₀ and radius a. Phase shift: δ₀ = −ka + arctan[k/κ × tan(κa)] where κ = √(2m(E+V₀)/ℏ²). Resonances at E_n where δ₀ = (n+½)π → κa = (n+½)π (approximate). Near resonance E ≈ E_r: expand δ₀ in Taylor series → Breit-Wigner form δ₀ = π/2 + (E−E_r)/Γ × 2. σ_0 = 4π/k² × sin²δ₀ = 4π/k² × (Γ²/4)/((E−E_r)²+Γ²/4). Maximum σ_0 = 4π/k_r² at resonance (unitarity bound). Width Γ = 2/|dδ₀/dE|(E_r). Physical example: thermal neutron scattering on ¹¹³Cd has resonance at E_r = 0.178 eV with Γ_n = 0.113 eV (partial wave l=0) → σ_max = 6.5×10⁴ barns (vs σ_geom ≈ 2.5 barns). This huge cross section makes cadmium control rods effective in nuclear reactors.</>}>
+          solution={<>Resonance scattering: s-wave, V = attractive square well of depth V₀ and radius a. Phase shift: δ₀ = −ka + arctan[k/κ × tan(κa)] where κ = √(2m(E+V₀)/ℏ²). Resonances at E_n where δ₀ = (n+½)π → κa = (n+½)π (approximate). Near resonance E ≈ E_r: expand δ₀ in Taylor series → Breit-Wigner form δ₀ = π/2 + (E−E_r)/Γ × 2. σ_0 = 4π/k² × sin²δ₀ = 4π/k² × (Γ²/4)/((E−E_r)²+Γ²/4). Maximum σ_0 = 4π/k_r² at resonance (unitarity bound). Width Γ = 2/|dδ₀/dE|(E_r). Physical example: slow neutrons on ¹¹³Cd have an l=0 resonance at E_r = 0.178 eV with total width Γ = 0.113 eV. There the neutron is almost always captured rather than scattered, with σ_max ≈ 6×10⁴ barns (vs πR² ≈ 1 barn). This huge cross section makes cadmium control rods effective in nuclear reactors.</>}>
           Describe s-wave resonance scattering from an attractive square well. Derive the Breit-Wigner form for the cross section and explain why nuclear resonances can have σ ≫ πR².
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Eikonal approximation: valid for high energy (ka ≫ 1) and forward scattering (small θ). For a potential localized in the transverse plane b (impact parameter): <InlineMath latex="\chi(b) = -\frac{1}{\hbar v}\int_{-\infty}^{\infty} V(b,z)\, dz" /> (eikonal phase). Scattering amplitude: <InlineMath latex="f(q) = \frac{ik}{2\pi}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}\left(1 - e^{i\chi(b)}\right)" />. Born limit: <InlineMath latex="e^{i\chi} \approx 1 + i\chi \to f = \frac{ik}{2\pi}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}(-i\chi) = -\frac{k}{2\pi\hbar v}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}\int dz\, V(b,z) = -\frac{m}{2\pi\hbar^2}" /> × (Fourier transform of V in 3D) → agrees with Born. For Coulomb: χ(b) = (2Ze²/ℏv) ln(1/bμ). f(θ) → Rutherford exactly (all orders) for Coulomb. For nuclear (sharp edge): absorption → |e^(iχ)| &lt; 1 → diffractive peak at θ = 1.22λ/(2R). Eikonal = geometric optics of quantum scattering. Valid when dV/dr ≪ ℏv/a (weak scattering per de Broglie wavelength).</>}>
+          solution={<>Eikonal approximation: valid for high energy (ka ≫ 1) and forward scattering (small θ). For a potential localized in the transverse plane b (impact parameter): <InlineMath latex="\chi(b) = -\frac{1}{\hbar v}\int_{-\infty}^{\infty} V(b,z)\, dz" /> (eikonal phase). Scattering amplitude: <InlineMath latex="f(q) = \frac{ik}{2\pi}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}\left(1 - e^{i\chi(b)}\right)" />. Born limit: <InlineMath latex="e^{i\chi} \approx 1 + i\chi \to f = \frac{ik}{2\pi}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}(-i\chi) = -\frac{k}{2\pi\hbar v}\int d^2b\, e^{-i\mathbf{q}\cdot\mathbf{b}}\int dz\, V(b,z) = -\frac{m}{2\pi\hbar^2}" /> × (Fourier transform of V in 3D) → agrees with Born. For Coulomb: χ(b) = (2Ze²/4πε₀ℏv) ln(bμ), with 1/μ a large screening length. f(θ) → Rutherford exactly (all orders) for Coulomb. For nuclear (sharp edge): absorption → |e^(iχ)| &lt; 1 → diffraction peak around θ = 0, with its first dark ring at θ = 1.22λ/(2R). Eikonal = geometric optics of quantum scattering. Valid when V ≪ E and V varies slowly over a de Broglie wavelength.</>}>
           Derive the eikonal approximation for scattering at high energy (ka ≫ 1). Show how it reduces to the Born approximation for weak potentials, and to Rutherford for Coulomb.
         </Problem>
       </PracticeProblems>

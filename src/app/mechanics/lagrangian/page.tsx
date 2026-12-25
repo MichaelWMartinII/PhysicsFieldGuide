@@ -10,7 +10,7 @@ export default function LagrangianPage() {
       <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Lagrangian Mechanics</h1>
       <p className="subtitle">
-        Instead of forces, Lagrangian mechanics asks: what path minimizes the action?
+        Instead of forces, Lagrangian mechanics asks: what path makes the action stationary?
         This single variational principle contains all of classical mechanics — and
         generalizes naturally to quantum fields and general relativity.
       </p>
@@ -84,7 +84,7 @@ export default function LagrangianPage() {
           Use the angle θ as the generalized coordinate.
         </p>
         <Step label="Kinetic energy:">T = ½m(lθ̇)² = ½ml²θ̇²</Step>
-        <Step label="Potential energy:">V = −mgl cos θ (taking pivot as origin, downward positive)</Step>
+        <Step label="Potential energy:">V = −mgl cos θ (height measured upward from the pivot, so the bob sits at −l cos θ)</Step>
         <Step label="Lagrangian:">L = T − V = ½ml²θ̇² + mgl cos θ</Step>
         <Step label="∂L/∂θ̇:">= ml²θ̇ &nbsp;&nbsp; → d/dt(ml²θ̇) = ml²θ̈</Step>
         <Step label="∂L/∂θ:">= −mgl sin θ</Step>
@@ -165,7 +165,7 @@ export default function LagrangianPage() {
         </InteractiveProblem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>Double pendulum: q₁ = θ₁, q₂ = θ₂. Position of m₁: (l₁ sin θ₁, −l₁ cos θ₁). Position of m₂: (l₁ sin θ₁ + l₂ sin θ₂, −l₁ cos θ₁ − l₂ cos θ₂). T₁ = ½m₁l₁²θ̇₁². T₂ = ½m₂[(l₁θ̇₁ cos θ₁ + l₂θ̇₂ cos θ₂)² + (l₁θ̇₁ sin θ₁ + l₂θ̇₂ sin θ₂)²]. For small angles, this linearizes to coupled oscillator. The full equations are nonlinear and exhibit chaos for large angles.</>}>
+          solution={<>Double pendulum: q₁ = θ₁, q₂ = θ₂. Position of m₁: (l₁ sin θ₁, −l₁ cos θ₁). Position of m₂: (l₁ sin θ₁ + l₂ sin θ₂, −l₁ cos θ₁ − l₂ cos θ₂). T₁ = ½m₁l₁²θ̇₁². T₂ = ½m₂[(l₁θ̇₁ cos θ₁ + l₂θ̇₂ cos θ₂)² + (l₁θ̇₁ sin θ₁ + l₂θ̇₂ sin θ₂)²]. V = −(m₁+m₂)gl₁ cos θ₁ − m₂gl₂ cos θ₂. Expanding T₁ + T₂ − V gives L = ½(m₁+m₂)l₁²θ̇₁² + ½m₂l₂²θ̇₂² + m₂l₁l₂θ̇₁θ̇₂ cos(θ₁−θ₂) + (m₁+m₂)gl₁ cos θ₁ + m₂gl₂ cos θ₂. For small angles this reduces to two coupled linear oscillators, which are perfectly regular. At large angles the cos(θ₁−θ₂) coupling and the sin θ gravity terms are strongly nonlinear, and energy is the only conserved quantity for two degrees of freedom. That is one too few to keep the motion regular, so it becomes chaotic.</>}>
           Write the Lagrangian for a double pendulum (m₁,l₁) and (m₂,l₂). What makes this system chaotic at large amplitudes?
         </Problem>
 

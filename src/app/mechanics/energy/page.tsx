@@ -106,7 +106,7 @@ export default function EnergyPage() {
       <EqNumbered number="4.3" latex="\theta'' = -\frac{g}{L}\sin\theta" />
 
       <p>
-        For small angles (θ &lt; ~15°), sin(θ) ≈ θ and we get simple harmonic motion with exact period:
+        For small angles (θ &lt; ~15°), sin(θ) ≈ θ and we get simple harmonic motion with period:
       </p>
 
       <EqNumbered number="4.4" latex="T = 2\pi\sqrt{\frac{L}{g}} \qquad \text{(small-angle approximation)}" />
@@ -119,7 +119,7 @@ export default function EnergyPage() {
 
       <EqNumbered number="4.5" latex="\theta'' = -\frac{g}{L}\sin\theta - b\theta'" />
 
-      <Figure number="4.1" caption="Pendulum simulation with RK4 integration. The phase space plot (θ vs θ̇) in the upper right traces the energy state — undamped motion is a closed ellipse; damping spirals inward.">
+      <Figure number="4.1" caption="Pendulum simulation with RK4 integration. The phase space plot (θ vs θ̇) in the upper right traces the energy state — undamped motion is a closed curve (nearly an ellipse for small swings); damping spirals inward.">
         <Pendulum />
       </Figure>
 
@@ -186,7 +186,7 @@ export default function EnergyPage() {
         'Conservative forces permit potential energy; total mechanical energy is conserved when only conservative forces act.',
         'Pendulum period T = 2π√(L/g) depends only on length and gravity, not mass or amplitude (small-angle approx).',
         'For large-angle pendulums, the period is longer than the formula predicts — the motion is nonlinear.',
-        'The phase space portrait captures the entire energy state: ellipse = undamped, inward spiral = damped.',
+        'The phase space portrait captures the entire energy state: closed curve = undamped, inward spiral = damped.',
       ]} />
     </div>
   );

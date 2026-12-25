@@ -145,7 +145,7 @@ export default function ElasticityPage() {
 
       <p>
         Each unit of <InlineMath latex="M_w" /> is a factor of 31.6 in seismic moment (and in radiated energy).{' '}
-        <InlineMath latex="M_w = 9.0" /> (Tohoku 2011): M₀ ≈ 3.5×10²² N·m, energy ∼10¹⁸ J ≈ 16,000 Hiroshima bombs.
+        <InlineMath latex="M_w = 9.0" /> (Tohoku 2011): M₀ ≈ 3.5×10²² N·m, radiated energy ∼2×10¹⁸ J ≈ 30,000 Hiroshima bombs.
       </p>
 
       <p>
@@ -206,7 +206,7 @@ export default function ElasticityPage() {
           answer={96} unit="MPa" tolerance={0.05}
           hints={['Thermal stress: σ = −E α ΔT for a fully clamped rod.', 'Use E = 200 GPa, α = 12×10⁻⁶ /K, ΔT = 40°C. The minus sign means compression; enter the size.']}
           problemText="A steel rail (E = 200 GPa, α = 12e-6 /K) is clamped between rigid supports at 20°C. Find the stress in MPa at 60°C (ΔT = 40°C). Enter its size as a positive number."
-          solution={<>Thermal stress: rod of length L, linear expansion coefficient α, Young&apos;s modulus E, clamped at both ends. Temperature change ΔT. Free thermal strain: <InlineMath latex="\varepsilon_{\text{thermal}} = \alpha\,\Delta T" />. Constrained: total strain = 0. Mechanical strain = −α ΔT (compression). Thermal stress: σ = E × (−α ΔT) = −Eα ΔT (compressive for ΔT &gt; 0). For steel rail (E = 200 GPa, α = 12×10⁻⁶/K, ΔT = 40°C summer): σ = −200×10⁹×12×10⁻⁶×40 = −96 MPa. Yield strength of rail steel: σ_Y ≈ 700 MPa — no yielding. But if foundation settles, additional bending stress can cause buckling (sun kink). Rail gaps: traditional track has 0.64 cm gap per 12 m rail: δL = αLΔT = 12×10⁻⁶×12×40 = 5.76 mm ≈ gap. Welded rail: deliberately prestressed (neutral temperature chosen to minimize compression in summer + tension in winter).</>}>
+          solution={<>Thermal stress: rod of length L, linear expansion coefficient α, Young&apos;s modulus E, clamped at both ends. Temperature change ΔT. Free thermal strain: <InlineMath latex="\varepsilon_{\text{thermal}} = \alpha\,\Delta T" />. Constrained: total strain = 0. Mechanical strain = −α ΔT (compression). Thermal stress: σ = E × (−α ΔT) = −Eα ΔT (compressive for ΔT &gt; 0). For steel rail (E = 200 GPa, α = 12×10⁻⁶/K, ΔT = 40°C summer): σ = −200×10⁹×12×10⁻⁶×40 = −96 MPa. Yield strength of rail steel: σ_Y ≈ 700 MPa — no yielding. Reaching it would take ΔT = 700/2.4 ≈ 290°C, or about 310°C. Long before that, a poorly held track buckles sideways (a sun kink). Rail gaps: traditional track has 0.64 cm gap per 12 m rail: δL = αLΔT = 12×10⁻⁶×12×40 = 5.76 mm ≈ gap. Welded rail: deliberately prestressed (neutral temperature chosen to minimize compression in summer + tension in winter).</>}>
           A steel railway rail is clamped between two rigid supports at 20°C. Find the compressive stress (MPa) at 60°C (ΔT = 40°C). At what temperature would it yield?
         </InteractiveProblem>
 

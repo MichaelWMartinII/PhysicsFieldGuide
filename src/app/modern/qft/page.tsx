@@ -69,7 +69,7 @@ export default function QFTPage() {
         Expanding in Fourier modes — each mode is a harmonic oscillator:
       </p>
 
-      <EqNumbered number="QF.4" latex="\hat\phi(x) = \int \frac{d^3p}{(2\pi)^3} \frac{1}{\sqrt{2E_p}} \left[\hat a_p\, e^{ip\cdot x} + \hat a^\dagger_p\, e^{-ip\cdot x}\right]" />
+      <EqNumbered number="QF.4" latex="\hat\phi(x) = \int \frac{d^3p}{(2\pi)^3} \frac{1}{\sqrt{2E_p}} \left[\hat a_p\, e^{-ip\cdot x} + \hat a^\dagger_p\, e^{ip\cdot x}\right]" />
 
       <p>
         where <InlineMath latex="\hat a_p" /> and <InlineMath latex="\hat a^\dagger_p" /> are annihilation and creation operators satisfying{' '}
@@ -159,8 +159,8 @@ export default function QFTPage() {
           Compute the leading-order amplitude for e⁻μ⁻ → e⁻μ⁻ scattering via photon exchange.
         </p>
         <Step label="Diagram:">One photon exchanged (t-channel): one vertex on electron line, one on muon line, connected by photon propagator. This is O(α) — one power of the coupling e² = 4πα.</Step>
-        <Step label="Amplitude:"><InlineMath latex="\mathcal{M} = \left(\bar u(p_3)(-ie\gamma^\mu) u(p_1)\right) \frac{-ig_{\mu\nu}}{q^2} \left(\bar u(p_4)(-ie\gamma^\nu) u(p_2)\right)" /> where q = p₁ - p₃ is the momentum transfer.</Step>
-        <Step label="Simplify:"><InlineMath latex="\mathcal{M} = ie^2\, \frac{(\bar u(p_3)\gamma^\mu u(p_1))(\bar u(p_4)\gamma_\mu u(p_2))}{q^2}" /></Step>
+        <Step label="Amplitude:"><InlineMath latex="i\mathcal{M} = \left(\bar u(p_3)(-ie\gamma^\mu) u(p_1)\right) \frac{-ig_{\mu\nu}}{q^2} \left(\bar u(p_4)(-ie\gamma^\nu) u(p_2)\right)" /> where q = p₁ - p₃ is the momentum transfer.</Step>
+        <Step label="Simplify:"><InlineMath latex="i\mathcal{M} = ie^2\, \frac{(\bar u(p_3)\gamma^\mu u(p_1))(\bar u(p_4)\gamma_\mu u(p_2))}{q^2}" /></Step>
         <Step label="Cross section:">|M|² averaged/summed over spins using trace techniques: <InlineMath latex="\operatorname{Tr}[(\not{p}_1 + m)\gamma^\mu(\not{p}_3 + m)\gamma^\nu] \times \cdots" /> The result gives the Mott scattering cross section, reducing to Rutherford at low energy.</Step>
         <Step label="QED precision:">Higher-order corrections (loops) give α/π ≈ 0.23% corrections. QED predictions tested to 10 significant figures — no other theory matches this precision.</Step>
       </WorkedExample>
@@ -184,7 +184,7 @@ export default function QFTPage() {
 
       <p>
         A theory is <strong>renormalizable</strong> if only finitely many counterterms are needed.
-        QED, QCD, and the electroweak theory are all renormalizable (proved by 't Hooft, 1971 —
+        QED, QCD, and the electroweak theory are all renormalizable ('t Hooft and Veltman showed it for the last two in 1971–72 —
         Nobel Prize 1999). Gravity is non-renormalizable — this is why quantum gravity is hard.
       </p>
 
@@ -265,7 +265,7 @@ export default function QFTPage() {
             'α/(2π) = (1/137)/(2π) = 1/(137 × 6.283) ≈ 1.16×10⁻³.',
           ]}
           problemText="Explain why the electron g-factor differs from 2 in QED and identify the one-loop diagram. Calculate the Schwinger correction Δ(g/2) = α/(2π) numerically using α = 1/137.036."
-          solution={<>Anomalous magnetic moment: g-factor of the electron. Tree-level (Dirac): g = 2. First loop correction (one-loop QED): Δ(g/2) = α/(2π) (Schwinger, 1948). This is the most famous result in QFT — computed from the one-loop vertex correction diagram. Numerically: Δg/2 = α/(2π) ≈ 1.16×10⁻³. Full QED series through 5 loops: g/2 = 1 + α/(2π) − 0.328α²/π² + 1.181α³/π³ − ... = 1.001159652181643(764) (theoretical). Experimental: g/2 = 1.00115965218059(13) (Harvard 2023). Agreement to 10 significant figures — the most precise test of any physical theory. The key diagram: fermion emits a virtual photon, propagates, reabsorbs. The photon loop gives log divergence regulated by dim-reg, with the finite part yielding α/2π after renormalization. Higher-order terms involve hundreds of Feynman diagrams (5-loop: 12,672 diagrams computed numerically).</>}>
+          solution={<>Anomalous magnetic moment: g-factor of the electron. Tree-level (Dirac): g = 2. First loop correction (one-loop QED): Δ(g/2) = α/(2π) (Schwinger, 1948). This is the most famous result in QFT — computed from the one-loop vertex correction diagram. Numerically: Δg/2 = α/(2π) ≈ 1.16×10⁻³. Full QED series through 5 loops: g/2 = 1 + α/(2π) − 0.328α²/π² + 1.181α³/π³ − ... = 1.001159652181643(764) (theoretical). Experimental: g/2 = 1.00115965218059(13) (Northwestern 2023). Agreement to 10 significant figures — the most precise test of any physical theory. The key diagram: fermion emits a virtual photon, propagates, reabsorbs. The loop as a whole diverges and must be renormalized, but the part that shifts the magnetic moment is finite: α/2π. Higher-order terms involve hundreds of Feynman diagrams (5-loop: 12,672 diagrams computed numerically).</>}>
           Explain why the electron&apos;s g-factor differs from 2 in QED. What diagram contributes at lowest order? Why is the result g/2 = 1 + α/(2π) + ... considered the greatest triumph of theoretical physics?
         </InteractiveProblem>
       </PracticeProblems>

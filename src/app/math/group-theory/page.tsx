@@ -134,7 +134,7 @@ export default function GroupTheoryPage() {
         <strong>Selection rules:</strong> A matrix element <InlineMath latex="\langle \psi_f | O | \psi_i \rangle" /> is zero unless the
         direct product of representations of ψ_f, O, and ψ_i contains the trivial (totally
         symmetric) representation. For electric dipole transitions (O transforms as vector):
-        Δl = ±1, Δm = 0, ±1 — directly from the group theory of SO(3) irreps.
+        Δl = ±1, Δm = 0, ±1 — SO(3) allows Δl = 0, ±1, and parity rules out Δl = 0.
       </p>
 
       <p>
@@ -171,7 +171,7 @@ export default function GroupTheoryPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"
-          solution={<>The dihedral group D₃ ≅ C₃ᵥ has 6 elements: {'{'}e, r, r², s, sr, sr²{'}'} where r = rotation by 120°, s = reflection. Multiplication table: r³=e, s²=e, srs=r⁻¹. Non-Abelian (sr ≠ rs). Subgroups: {'{'}e{'}'}, {'{'}e,r,r²{'}'} (cyclic C₃), {'{'}e,s{'}'}, {'{'}e,sr{'}'}, {'{'}e,sr²{'}'} (three C₂). Normal subgroups: {'{'}e{'}'}, {'{'}e,r,r²{'}'} (C₃ is normal since index 2), D₃. Factor group D₃/C₃ ≅ C₂. Lagrange theorem: |H| divides |G|. Subgroup C₃ has order 3, which divides 6 ✓. Subgroups {'{'}e,s{'}'} have order 2 divides 6 ✓. Physical: D₃ is the symmetry of an equilateral triangle (molecule BF₃, graphene unit cell).</>}>
+          solution={<>The dihedral group D₃ ≅ C₃ᵥ has 6 elements: {'{'}e, r, r², s, sr, sr²{'}'} where r = rotation by 120°, s = reflection. Multiplication table: r³=e, s²=e, srs=r⁻¹. Non-Abelian (sr ≠ rs). Subgroups: {'{'}e{'}'}, {'{'}e,r,r²{'}'} (cyclic C₃), {'{'}e,s{'}'}, {'{'}e,sr{'}'}, {'{'}e,sr²{'}'} (three C₂). Normal subgroups: {'{'}e{'}'}, {'{'}e,r,r²{'}'} (C₃ is normal since index 2), D₃. Factor group D₃/C₃ ≅ C₂. Lagrange theorem: |H| divides |G|. Subgroup C₃ has order 3, which divides 6 ✓. Subgroups {'{'}e,s{'}'} have order 2 divides 6 ✓. Physical: D₃ is the symmetry of an equilateral triangle. The flat molecule BF₃ has it too, plus reflection in its own plane (D₃ₕ).</>}>
           Write the multiplication table for D₃ (symmetry of equilateral triangle). Find all subgroups. Which are normal? What is the factor group D₃/C₃?
         </Problem>
 
@@ -186,7 +186,7 @@ export default function GroupTheoryPage() {
         </Problem>
 
         <Problem n={6} difficulty="hard"
-          solution={<>SO(4) symmetry of hydrogen: H = p²/2m − e²/r. In addition to L (angular momentum, SO(3)), the Laplace-Runge-Lenz vector A = p×L/m − e²r̂ is conserved: dA/dt = 0. Together L and A form 6 conserved quantities — generators of SO(4). Algebra: [L_i, L_j] = iεᵢⱼₖ L_k, [L_i, A_j] = iεᵢⱼₖ A_k, [A_i, A_j] = −iℏ(2H/m)εᵢⱼₖ L_k. For bound states (H→negative): define K = A/√(−2H/m). Then L and K satisfy two commuting SU(2) algebras: M = (L+K)/2, N = (L−K)/2. [M_i,M_j]=iεᵢⱼₖ M_k, [N_i,N_j]=iεᵢⱼₖ N_k, [M,N]=0. Irreps: m=n=j → E_n = −me⁴/(2ℏ²n²), n=2j+1=1,2,3... and l=0,1,...,n−1. The SO(4) symmetry explains why all levels with same n are degenerate (n² states, versus the 2l+1 that SO(3) alone would predict).</>}>
+          solution={<>SO(4) symmetry of hydrogen: H = p²/2m − e²/r. In addition to L (angular momentum, SO(3)), the Laplace-Runge-Lenz vector A = p×L/m − e²r̂ is conserved: dA/dt = 0. Together L and A form 6 conserved quantities — generators of SO(4). Algebra: [L_i, L_j] = iℏεᵢⱼₖ L_k, [L_i, A_j] = iℏεᵢⱼₖ A_k, [A_i, A_j] = −iℏ(2H/m)εᵢⱼₖ L_k. For bound states (H→negative): define K = A/√(−2H/m). Then L and K combine into two commuting SU(2) algebras: M = (L+K)/2, N = (L−K)/2. [M_i,M_j]=iℏεᵢⱼₖ M_k, [N_i,N_j]=iℏεᵢⱼₖ N_k, [M,N]=0. L·A = 0 forces both SU(2)s to have the same spin j → E_n = −me⁴/(2ℏ²n²), n=2j+1=1,2,3... and l=0,1,...,n−1. The SO(4) symmetry explains why all levels with same n are degenerate (n² states, versus the 2l+1 that SO(3) alone would predict).</>}>
           Show that hydrogen has a hidden SO(4) symmetry by constructing the Laplace-Runge-Lenz vector. How does this explain the n² degeneracy?
         </Problem>
       </PracticeProblems>

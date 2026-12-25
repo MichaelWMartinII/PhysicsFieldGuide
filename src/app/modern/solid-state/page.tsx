@@ -11,7 +11,7 @@ export default function SolidStatePage() {
       <p className="subtitle">
         Solids are quantum many-body systems where the Pauli exclusion principle, periodic
         symmetry, and collective behavior produce emergent phenomena — metals, insulators,
-        semiconductors, and superconductors — unreachable in any single-particle picture.
+        semiconductors, and superconductors — that no single atom shows.
       </p>
 
       <Prerequisites items={['Quantum mechanics (Ch. 22)', 'Statistical mechanics (Ch. S)', 'Fourier analysis (Ch. F)']} />
@@ -81,7 +81,7 @@ export default function SolidStatePage() {
         <Step label="Matrix element:">V₁₂ = ⟨k|V|k−G⟩ = V₁ (first Fourier component of potential).</Step>
         <Step label="Diagonalize:"><InlineMath latex="H = \begin{pmatrix} E_0 & V_1 \\ V_1 & E_0 \end{pmatrix}" />. Eigenvalues: E₀ ± |V₁|.</Step>
         <Step label="Band gap:">E_gap = 2|V₁|. The gap equals twice the first Fourier component of the periodic potential. Larger potential → wider gap.</Step>
-        <Step label="Bonding/antibonding:">Lower state: ψ = cos(πx/a) (peaks at ion cores → lower energy). Upper: sin(πx/a) (peaks between ions → higher energy).</Step>
+        <Step label="Bonding/antibonding:">Lower state: for attractive ions at x = 0 (V₁ negative), ψ = cos(πx/a) peaks at the ion cores → lower energy. Upper: sin(πx/a) peaks between ions → higher energy.</Step>
       </WorkedExample>
 
       <h2>SS.3 Semiconductors and the p-n Junction</h2>
@@ -106,8 +106,7 @@ export default function SolidStatePage() {
 
       <p>
         This exponential behavior is the basis of diodes, transistors (BJT, MOSFET),
-        solar cells, and LEDs. A solar cell is a reverse-biased p-n junction illuminated with
-        photons — the photocurrent drives the junction into forward bias.
+        solar cells, and LEDs. In a solar cell, light creates electron-hole pairs, the built-in field pulls them apart, and the charge that collects on each side forward-biases the junction. That is the cell&apos;s output voltage.
       </p>
 
       <h2>SS.4 Superconductivity</h2>
@@ -127,7 +126,7 @@ export default function SolidStatePage() {
         Key signatures: energy gap Δ(T) at the Fermi surface (<InlineMath latex="2\Delta \approx 3.52\, k_B T_c" />), quantized
         magnetic flux Φ = n × Φ₀ (Φ₀ = h/2e = 2.07×10⁻¹⁵ Wb), and the Josephson effect
         (supercurrent across a tunneling barrier). High-<InlineMath latex="T_c" /> superconductors (cuprates,{' '}
-        <InlineMath latex="T_c" /> up to 135 K; hydrogen sulfide under pressure: 203 K) are not fully explained by BCS.
+        <InlineMath latex="T_c" /> up to 135 K) are not explained by phonon-mediated BCS pairing. Hydrogen sulfide under extreme pressure, 203 K, does appear to be a conventional phonon superconductor.
       </p>
 
       <Definition number="SS.1" title="Common Traps">
@@ -167,12 +166,12 @@ export default function SolidStatePage() {
         </Problem>
 
         <Problem n={5} difficulty="medium"
-          solution={<>Phonon dispersion for monatomic chain: mass m, spring constant K, lattice constant a. Equation of motion: m ü_n = K(u_(n+1) − 2u_n + u_(n-1)). Ansatz: <InlineMath latex="u_n = u_0 e^{i(kna - \omega t)}" />. Dispersion: <InlineMath latex="\omega(k) = 2\sqrt{K/m}\,|\sin(ka/2)|" />. Properties: (1) linear at small k: ω = k×a√(K/m) — sound waves. (2) Maximum at k=π/a: ω_max = 2√(K/m) — zone boundary, standing wave. (3) Periodicity: ω(k+2π/a) = ω(k) — only first BZ matters. Group velocity v_g = dω/dk = a√(K/m)cos(ka/2) → 0 at zone boundary (standing wave). For diatomic chain with masses M,m: optical and acoustic branches. Gap at zone boundary: ω² = 2K/m and 2K/M → gap = 2K√(1/m − 1/M)/... related to mass difference. Optical mode: masses oscillate against each other (infrared active). Acoustic mode: masses move together (Raman and infrared selection rules differ).</>}>
+          solution={<>Phonon dispersion for monatomic chain: mass m, spring constant K, lattice constant a. Equation of motion: m ü_n = K(u_(n+1) − 2u_n + u_(n-1)). Ansatz: <InlineMath latex="u_n = u_0 e^{i(kna - \omega t)}" />. Dispersion: <InlineMath latex="\omega(k) = 2\sqrt{K/m}\,|\sin(ka/2)|" />. Properties: (1) linear at small k: ω = k×a√(K/m) — sound waves. (2) Maximum at k=π/a: ω_max = 2√(K/m) — zone boundary, standing wave. (3) Periodicity: ω(k+2π/a) = ω(k) — only first BZ matters. Group velocity v_g = dω/dk = a√(K/m)cos(ka/2) → 0 at zone boundary (standing wave). For diatomic chain with masses M,m: optical and acoustic branches. Gap at zone boundary: between ω = √(2K/M) and ω = √(2K/m) for M &gt; m, which closes when the masses are equal. Optical mode: masses oscillate against each other (infrared active). Acoustic mode: neighboring masses move together.</>}>
           Derive the phonon dispersion relation for a monatomic linear chain. What happens at the zone boundary? How does a diatomic chain differ?
         </Problem>
 
         <Problem n={6} difficulty="hard"
-          solution={<>Quantum Hall effect (integer): 2DEG in magnetic field B at low T. Landau levels: E_n = ℏω_c(n+1/2), ω_c = eB/m. Degeneracy per level: N_Φ = eBA/(2πℏ) = BA/Φ₀ (flux quanta per unit area). Filling factor ν = N_e/N_Φ = nh/(eB). When ν = integer, Fermi level in gap between Landau levels. All states in filled level: σ_xy = νe²/h (EXACTLY). Localized states in gap don't contribute to transport but pin E_F → plateau as B varies. Fractional QHE: at ν = 1/3, 2/5, ... → Laughlin states — electron correlations form composite fermions. σ_xy = e²/(3h) etc. Topological origin: σ_xy = (e²/h) × (Chern number) — explains quantization to 1 part in 10⁸ without any impurity averaging. Used as the primary resistance standard: 1 Klitzing = h/e² = 25,812.807... Ω.</>}>
+          solution={<>Quantum Hall effect (integer): 2DEG in magnetic field B at low T. Landau levels: E_n = ℏω_c(n+1/2), ω_c = eB/m. Degeneracy per level: N_Φ = eBA/(2πℏ) = BA/Φ₀ (the number of flux quanta through the sample). Filling factor ν = N_e/N_Φ = nh/(eB). When ν = integer, Fermi level in gap between Landau levels. All states in filled level: σ_xy = νe²/h (EXACTLY). Localized states in gap don't contribute to transport but pin E_F → plateau as B varies. Fractional QHE: at ν = 1/3, 2/5, ... → Laughlin states — electron correlations form composite fermions. σ_xy = e²/(3h) etc. Topological origin: σ_xy = (e²/h) × (Chern number) — explains why the quantization holds to better than 1 part in 10⁹ even in imperfect samples. Used as the primary resistance standard: the von Klitzing constant is h/e² = 25,812.807... Ω.</>}>
           Explain the integer quantum Hall effect. Why is σ_xy = νe²/h quantized exactly? How does the fractional QHE differ?
         </Problem>
       </PracticeProblems>

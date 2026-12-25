@@ -38,13 +38,12 @@ export default function SoundPage() {
         ideal gas it is:
       </p>
 
-      <EqNumbered number="11.1" latex="v_s=\sqrt{\frac{\gamma RT}{M}}" />
+      <EqNumbered number="11.1" latex="v=\sqrt{\frac{\gamma RT}{M}}" />
 
       <p>
         where γ is the adiabatic index (≈1.4 for air), R = 8.314 J/(mol·K), T is the
-        absolute temperature, and M is the molar mass. At 20°C, <InlineMath latex="v_s \approx 343\ \mathrm{m/s}" /> in air.
-        Sound travels faster in denser solids — about 5100 m/s in steel — because the restoring
-        force (bulk modulus) increases faster than the density.
+        absolute temperature, and M is the molar mass. At 20°C, <InlineMath latex="v \approx 343\ \mathrm{m/s}" /> in air.
+        Sound travels faster in most solids — about 5100 m/s along a steel rod — because they are far stiffer than air. Stiffness raises the speed; density on its own lowers it.
       </p>
 
       <h2>11.2 Intensity and the Decibel Scale</h2>
@@ -64,7 +63,7 @@ export default function SoundPage() {
 
       <p>
         where I₀ = 10⁻¹² W/m² is the reference intensity. Ordinary conversation ≈ 60 dB,
-        a rock concert ≈ 110 dB, a jet engine at 30 m ≈ 140 dB (threshold of pain).
+        a rock concert ≈ 110 dB, a jet engine at 30 m ≈ 140 dB (past the threshold of pain, about 120–130 dB).
         Every 10 dB increase is a factor of 10 in intensity and roughly a factor of 2 in
         perceived loudness.
       </p>
@@ -211,7 +210,7 @@ export default function SoundPage() {
       </PracticeProblems>
 
       <Takeaways items={[
-        'Sound is a longitudinal pressure wave; speed in air ≈ 343 m/s at 20°C, faster in denser solids.',
+        'Sound is a longitudinal pressure wave; speed in air ≈ 343 m/s at 20°C, faster in stiff solids.',
         'Intensity I = P/(4πr²); decibel scale β = 10 log(I/I₀) compresses the 10¹² dynamic range.',
         'Doppler effect: f_obs = f₀(v+v_o)/(v−v_s) — approach raises pitch, recession lowers it.',
         'Resonance: open–open pipe has all harmonics; open–closed pipe has only odd harmonics.',

@@ -52,7 +52,7 @@ export default function FluidMechanicsPage() {
 
       <p>
         For an incompressible fluid (ρ = const): ∇·v = 0 — the flow is divergence-free.
-        This holds for liquids and subsonic gas flows.
+        This holds well for liquids, and for gases moving much slower than sound.
       </p>
 
       <h2>FM.2 Euler and Navier-Stokes Equations</h2>
@@ -78,7 +78,7 @@ export default function FluidMechanicsPage() {
         </span>
         Re ≪ 1: viscous dominates (Stokes flow — creeping, reversible, sperm swimming).
         Re ≫ 1: inertial dominates (turbulent, mixing, aircraft).
-        Transition: Re ≈ 2300 for pipe flow, ~10⁵ for flat plate boundary layer.
+        Transition: Re ≈ 2300 for pipe flow, ~5×10⁵ for flat plate boundary layer.
       </Definition>
 
       <h2>FM.3 Bernoulli&apos;s Equation</h2>

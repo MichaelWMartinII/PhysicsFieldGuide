@@ -50,7 +50,7 @@ export default function CircuitsPage() {
           source="Georg Simon Ohm, Die galvanische Kette, mathematisch bearbeitet."
           furtherReading={[{ label: "Georg Simon Ohm", url: "https://en.wikipedia.org/wiki/Georg_Ohm" }]}
         >
-          Georg Simon Ohm was a high school teacher in Cologne when he published his law in 1827. German scientific authorities called his work "a tissue of naked fantasy," and he lost his teaching position.
+          Georg Simon Ohm was a high school teacher in Cologne when he published his law in 1827. One German reviewer dismissed it as a web of naked fancies, and Ohm, stung by the reception, resigned his post.
           The Royal Society of London awarded him the Copley Medal in 1841, and by the end of his life V = IR appeared in every textbook. The law that was once a scandal became the grammar of circuit design.
         </HistoryNote> is the local rule that makes that algebra useful.
       </p>
@@ -206,7 +206,7 @@ export default function CircuitsPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>A Wheatstone bridge is balanced when R₁/R₂ = R₃/R₄, making V_AB = 0 (no current through galvanometer). This allows precise resistance measurement by adjusting a known variable resistor until balance is achieved. With R₁=100 Ω, R₂=50 Ω, R₃=200 Ω, balance requires R₄ = R₃(R₂/R₁) = 200(50/100) = 100 Ω.</>}>
+          solution={<>At balance no current flows through the galvanometer, so each branch is a simple voltage divider and the two midpoints sit at the same potential: V R₂/(R₁+R₂) = V R₄/(R₃+R₄). Cross-multiplying gives R₂R₃ = R₁R₄, or R₁/R₂ = R₃/R₄. This allows precise resistance measurement by adjusting a known variable resistor until balance is achieved. With R₁=100 Ω, R₂=50 Ω, R₃=200 Ω, balance requires R₄ = R₃(R₂/R₁) = 200(50/100) = 100 Ω.</>}>
           Derive the balance condition for a Wheatstone bridge (R₁, R₂ in one branch; R₃, R₄ in the other; galvanometer between midpoints). What unknown R₄ balances the bridge if R₁ = 100 Ω, R₂ = 50 Ω, R₃ = 200 Ω?
         </Problem>
       </PracticeProblems>

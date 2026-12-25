@@ -175,7 +175,7 @@ export default function LinearAlgebraPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"
-          solution={<>Orthonormal basis {'{'}e₁, e₂, e₃{'}'} for ℝ³: eᵢ·eⱼ = δᵢⱼ. Gram-Schmidt from {'{'}v₁=(1,1,0), v₂=(1,0,1), v₃=(0,1,1){'}'}. e₁ = v₁/‖v₁‖ = (1,1,0)/√2. u₂ = v₂ − (v₂·e₁)e₁ = (1,0,1) − (1/√2)(1/√2)(1,1,0) = (1,0,1)−(1/2,1/2,0) = (1/2,−1/2,1). e₂ = u₂/‖u₂‖ = (1/2,−1/2,1)/√(3/2) = (1,−1,2)/√6. u₃ = v₃ − (v₃·e₁)e₁ − (v₃·e₂)e₂ = (0,1,1) − (1/2)(1,1,0)/1 − (1/6)(1,−1,2)/1 ... = (−2/3,2/3,2/3), ‖u₃‖ = 2/√3. e₃ = (−1,1,1)/√3. Verify: e₃·e₁ = (−1+1+0)/√6 = 0 ✓, e₃·e₂ = (−1−1+2)/√18 = 0 ✓. This is Gram-Schmidt orthogonalization, the constructive proof that any basis can be orthonormalized.</>}>
+          solution={<>Orthonormal basis {'{'}e₁, e₂, e₃{'}'} for ℝ³: eᵢ·eⱼ = δᵢⱼ. Gram-Schmidt from {'{'}v₁=(1,1,0), v₂=(1,0,1), v₃=(0,1,1){'}'}. e₁ = v₁/‖v₁‖ = (1,1,0)/√2. u₂ = v₂ − (v₂·e₁)e₁ = (1,0,1) − (1/√2)(1/√2)(1,1,0) = (1,0,1)−(1/2,1/2,0) = (1/2,−1/2,1). e₂ = u₂/‖u₂‖ = (1/2,−1/2,1)/√(3/2) = (1,−1,2)/√6. u₃ = v₃ − (v₃·e₁)e₁ − (v₃·e₂)e₂ = (0,1,1) − (1/2)(1,1,0) − (1/6)(1,−1,2) = (−2/3,2/3,2/3), ‖u₃‖ = 2/√3. e₃ = (−1,1,1)/√3. Verify: e₃·e₁ = (−1+1+0)/√6 = 0 ✓, e₃·e₂ = (−1−1+2)/√18 = 0 ✓. This is Gram-Schmidt orthogonalization, the constructive proof that any basis can be orthonormalized.</>}>
           Apply Gram-Schmidt orthogonalization to the vectors v₁=(1,1,0), v₂=(1,0,1), v₃=(0,1,1) to produce an orthonormal basis.
         </Problem>
 

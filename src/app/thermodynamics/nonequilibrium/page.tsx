@@ -103,7 +103,7 @@ export default function NonequilibriumPage() {
 
       <p>
         For systems driven out of equilibrium, exact relations hold between fluctuations
-        of the entropy production σ over a time interval τ:
+        of the entropy production σ (in units of k_B) over a time interval τ:
       </p>
 
       <EqNumbered number="NE.5" latex="\frac{P(\sigma_\tau = A)}{P(\sigma_\tau = -A)} = e^{A} \qquad \text{(Crooks fluctuation theorem)}" />
@@ -137,7 +137,7 @@ export default function NonequilibriumPage() {
       <p>
         <strong>Trajectory entropy</strong>: <InlineMath latex="s(t) = -k_B \ln P(x(t), t)" />.{' '}
         <strong>Medium entropy</strong>: <InlineMath latex="\delta s_{\text{med}} = -\delta Q/T" /> (heat exchanged with bath).{' '}
-        <strong>Total entropy production</strong>: <InlineMath latex="\Delta s_{\text{tot}} = \Delta s + \Delta s_{\text{med}} \ge 0" /> (along any trajectory).
+        <strong>Total entropy production</strong>: <InlineMath latex="\Delta s_{\text{tot}} = \Delta s + \Delta s_{\text{med}}" /> can be negative along a single trajectory; only its average must satisfy ⟨Δs_tot⟩ ≥ 0.
       </p>
 
       <p>
@@ -167,12 +167,12 @@ export default function NonequilibriumPage() {
           answer={2.2e-13} unit="m²/s" tolerance={0.1}
           hints={['Use the Einstein-Stokes formula: D = k_B T / (6π η R).', 'With k_B = 1.38×10⁻²³ J/K, T = 300 K, η_water = 10⁻³ Pa·s, R = 1×10⁻⁶ m.']}
           problemText="Calculate the diffusion coefficient D (m²/s) for a pollen grain of radius R = 1 μm in water at T = 300 K. (η_water = 1e-3 Pa·s)"
-          solution={<>Langevin equation: m dv/dt = −mγv + ξ(t) where ξ is Gaussian white noise: ⟨ξ(t)⟩ = 0, ⟨ξ(t)ξ(t')⟩ = 2mγk_B T δ(t−t') (fluctuation-dissipation theorem, fixes noise amplitude). Solution: <InlineMath latex="v(t) = v_0 e^{-\gamma t} + \int_0^t e^{-\gamma(t - t')}\, \xi(t')/m\, dt'" />. Velocity autocorrelation: ⟨v(t)v(0)⟩ = ⟨v²⟩ e^(−γt) = k_B T/m × e^(−γt) (equipartition at t=0). Mean square displacement: <InlineMath latex="\langle x^2 \rangle = 2\int_0^t dt' \int_0^{t'} dt''\, \langle v(t')\, v(t'') \rangle" />. For t ≫ 1/γ: ⟨x²⟩ → 2(k_B T/(mγ))t = 2Dt where D = k_B T/(mγ) (Einstein-Stokes). For t ≪ 1/γ (ballistic): ⟨x²⟩ → (k_B T/m)t². Crossover at t* = 1/γ. For pollen in water (R=1μm, T=300K): D = k_B T/(6πηR) = 2.2×10⁻¹³ m²/s. γ = k_B T/(mD) = 6πηR/m ≈ 10⁶ s⁻¹. Ballistic time t* = 1 μs.</>}>
+          solution={<>Langevin equation: m dv/dt = −mγv + ξ(t) where ξ is Gaussian white noise: ⟨ξ(t)⟩ = 0, ⟨ξ(t)ξ(t')⟩ = 2mγk_B T δ(t−t') (fluctuation-dissipation theorem, fixes noise amplitude). Solution: <InlineMath latex="v(t) = v_0 e^{-\gamma t} + \int_0^t e^{-\gamma(t - t')}\, \xi(t')/m\, dt'" />. Velocity autocorrelation: ⟨v(t)v(0)⟩ = ⟨v²⟩ e^(−γt) = k_B T/m × e^(−γt) (equipartition at t=0). Mean square displacement: <InlineMath latex="\langle x^2 \rangle = 2\int_0^t dt' \int_0^{t'} dt''\, \langle v(t')\, v(t'') \rangle" />. For t ≫ 1/γ: ⟨x²⟩ → 2(k_B T/(mγ))t = 2Dt where D = k_B T/(mγ) (Einstein-Stokes). For t ≪ 1/γ (ballistic): ⟨x²⟩ → (k_B T/m)t². Crossover at t* = 1/γ. For pollen in water (R=1μm, T=300K): D = k_B T/(6πηR) = 2.2×10⁻¹³ m²/s. γ = k_B T/(mD) = 6πηR/m ≈ 4×10⁶ s⁻¹ for a grain of water&apos;s density. Ballistic time t* ≈ 0.2 μs.</>}>
           Solve the Langevin equation for a Brownian particle and find ⟨x²(t)⟩. Show the crossover from ballistic to diffusive behavior. Calculate D (m²/s) for a 1 μm pollen grain in water at 300 K.
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Jarzynski equality: ⟨e^(−W/k_B T)⟩ = e^(−ΔF/k_B T). Application to RNA hairpin unfolding: equilibrium: <InlineMath latex="\Delta F = -k_B T \ln(Z_{\text{unfolded}}/Z_{\text{folded}})" />. Non-equilibrium experiment: pull RNA at various speeds v. Slow pull: W ≈ ΔF (quasi-reversible, small dissipation). Fast pull: W ≫ ΔF (large dissipation, irreversible). To apply Jarzynski: collect many trajectories, compute ⟨e^(−W/k_B T)⟩ = e^(−ΔF/k_B T) → ΔF = −k_B T ln⟨e^(−W/k_B T)⟩. The exponential average weights rare low-W trajectories exponentially more → need many samples. Bias: for fast pulls, need ∼10³-10⁶ samples for convergence. Bennett acceptance ratio (BAR) is more efficient. Experimental issue: optical tweezers calibration, feedback time, non-ideal harmonic trap. The Liphardt experiment (2002): ΔF from Jarzynski agrees with equilibrium ΔF within 2%. Demonstrated thermodynamics at the single-molecule level.</>}>
+          solution={<>Jarzynski equality: ⟨e^(−W/k_B T)⟩ = e^(−ΔF/k_B T). Application to RNA hairpin unfolding: equilibrium: <InlineMath latex="\Delta F = -k_B T \ln(Z_{\text{unfolded}}/Z_{\text{folded}})" />. Non-equilibrium experiment: pull RNA at various speeds v. Slow pull: W ≈ ΔF (quasi-reversible, small dissipation). Fast pull: W ≫ ΔF (large dissipation, irreversible). To apply Jarzynski: collect many trajectories, compute ⟨e^(−W/k_B T)⟩ = e^(−ΔF/k_B T) → ΔF = −k_B T ln⟨e^(−W/k_B T)⟩. The exponential average weights rare low-W trajectories exponentially more → need many samples. Bias: for fast pulls, need ∼10³-10⁶ samples for convergence. Bennett acceptance ratio (BAR) is more efficient. Experimental issue: optical tweezers calibration, feedback time, non-ideal harmonic trap. The Liphardt experiment (2002): ΔF from Jarzynski agrees with the equilibrium ΔF to within about k_B T/2. Demonstrated thermodynamics at the single-molecule level.</>}>
           Describe the Jarzynski equality. How was it applied to single-molecule RNA unfolding experiments? What are the practical challenges in extracting ΔF from non-equilibrium work measurements?
         </Problem>
 

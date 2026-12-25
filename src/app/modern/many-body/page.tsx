@@ -104,8 +104,8 @@ export default function ManyBodyPage() {
         </p>
         <Step label="Bare polarization:">Lindhard function: Π₀(q, ω) = 2Σ_k (f_k − f_(k+q))/(ω − ε_(k+q) + ε_k + iη). At q→0, ω→0: Π₀ → −N(0) (density of states at E_F). At q→0, finite ω: Π₀ → +n_e q²/(mω²) (dynamical limit).</Step>
         <Step label="RPA dielectric function:">ε(q,ω) = 1 − V_q Π₀(q,ω) where V_q = e²/(ε₀ q²). ε(q,ω) = 1 + (e²/(ε₀ q²)) N(0) at static long-wavelength → Thomas-Fermi screening: ε = 1 + q_TF²/q² where q_TF² = e² N(0)/ε₀.</Step>
-        <Step label="Plasmon:">Poles of G_screened at ε(q,ω) = 0. At q→0: ε(q,ω) = 1 − ω_p²/ω² where ω_p² = n_e e²/(ε₀ m). Plasmon frequency: ω = ω_p (independent of q at long wavelength). For metals: ω_p ~ 10 eV (UV plasma edge — why metals reflect below ω_p and transmit above for ω &gt; ω_p). Dispersion at small q: ω = ω_p + (3v_F²/(10ω_p))q² + O(q⁴). The plasmon is a gapped collective mode (Goldstone if long-range forces were absent).</Step>
-        <Step label="Screening length:">Screened potential: V_scr = V_q/ε(q) → V(r) = (e²/r) e^(−q_TF r) (Yukawa). Thomas-Fermi screening length: λ_TF = 1/q_TF. For Cu: n_e = 8.4×10²⁸ m⁻³, N(0) = (3/2)n/E_F ≈ 1.13×10⁴⁷ J⁻¹m⁻³. λ_TF ≈ 0.55 Å — very short screening in metals.</Step>
+        <Step label="Plasmon:">Poles of G_screened at ε(q,ω) = 0. At q→0: ε(q,ω) = 1 − ω_p²/ω² where ω_p² = n_e e²/(ε₀ m). Plasmon frequency: ω = ω_p (independent of q at long wavelength). For metals: ω_p ~ 10 eV (UV plasma edge — why metals reflect below ω_p and transmit above for ω &gt; ω_p). Dispersion at small q: ω = ω_p + (3v_F²/(10ω_p))q² + O(q⁴). The plasmon is a gapped collective mode (it would be ordinary gapless sound if the Coulomb force were short-ranged).</Step>
+        <Step label="Screening length:">Screened potential: V_scr = V_q/ε(q) → V(r) = (e²/4πε₀r) e^(−q_TF r) (Yukawa). Thomas-Fermi screening length: λ_TF = 1/q_TF. For Cu: n_e = 8.4×10²⁸ m⁻³, N(0) = (3/2)n/E_F ≈ 1.13×10⁴⁷ J⁻¹m⁻³. λ_TF ≈ 0.55 Å — very short screening in metals.</Step>
       </WorkedExample>
 
       <h2>MB.4 Diagrammatic Perturbation Theory</h2>
@@ -149,7 +149,7 @@ export default function ManyBodyPage() {
       </p>
 
       <p>
-        <strong>High-<InlineMath latex="T_c" /> superconductors</strong>: cuprates (La₂CuO₄ doped with Sr) have <InlineMath latex="T_c" /> up to 138 K.
+        <strong>High-<InlineMath latex="T_c" /> superconductors</strong>: cuprates (La₂CuO₄ doped with Sr was the first family, near 38 K) have <InlineMath latex="T_c" /> up to 138 K.
         Undoped: Mott insulator (half-filled Cu 3d band, strong U). Doped: d-wave superconductivity
         (gap <InlineMath latex="\Delta_k = \Delta_0(\cos k_x - \cos k_y)" />), pseudogap phase, strange metal. Not fully explained.
       </p>
@@ -194,7 +194,7 @@ export default function ManyBodyPage() {
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Laughlin wavefunction: Ψ_m = Π_(i&lt;j) (z_i-z_j)^m exp(-Σ_k |z_k|²/(4ℓ²)) where z = x+iy, ℓ = √(ℏ/(eB)) is the magnetic length. For ν=1/m (m odd). Properties: (1) Analytical in z_i → all in lowest Landau level. (2) Antisymmetric for odd m (fermions). (3) Has zeros of order m when z_i → z_j (Pauli+correlations). (4) Normalization: ∫|Ψ|²d²r₁...d²r_N = 1 defines filling ν = 1/m. Quasihole at w: Ψ_qh = Π_i(z_i-w) Ψ_m. This inserts a flux quantum and has charge e* = e/m (fractional!). Proof: Aharonov-Bohm phase when quasihole circles another: γ = 2π(1/m) — fractional statistics (anyons, neither bosons nor fermions). Plasma analogy: |Ψ|² = exp(−β H_plasma) where H_plasma = −m² Σ_(i&lt;j) ln|z_i−z_j| + (m/4ℓ²) Σ_i |z_i|² corresponds to a 2D one-component plasma at β = 2/m with a uniform background. In the plasma, correlations are known — used to extract structure factor and ground state energy. Energy gap above Laughlin state: Δ ≈ 0.1 e²/(ε ℓ) from numerical exact diagonalization.</>}>
+          solution={<>Laughlin wavefunction: Ψ_m = Π_(i&lt;j) (z_i-z_j)^m exp(-Σ_k |z_k|²/(4ℓ²)) where z = x+iy, ℓ = √(ℏ/(eB)) is the magnetic length. For ν=1/m (m odd). Properties: (1) Analytical in z_i → all in lowest Landau level. (2) Antisymmetric for odd m (fermions). (3) Has zeros of order m when z_i → z_j (Pauli+correlations). (4) The highest power of each z_i sets the droplet&apos;s area, which gives filling ν = 1/m. Quasihole at w: Ψ_qh = Π_i(z_i-w) Ψ_m. This inserts a flux quantum and has charge e* = e/m (fractional!). Proof: Aharonov-Bohm phase when quasihole circles another: γ = 2π(1/m) — fractional statistics (anyons, neither bosons nor fermions). Plasma analogy: |Ψ|² = exp(−β H_plasma) where H_plasma = −m² Σ_(i&lt;j) ln|z_i−z_j| + (m/4ℓ²) Σ_i |z_i|² corresponds to a 2D one-component plasma at β = 2/m with a uniform background. A quasihole behaves like a unit test charge among particles of charge m. The plasma screens it perfectly by pushing away 1/m of a particle, so 1/m of an electron&apos;s charge is missing there: e* = e/m. Energy gap above Laughlin state: Δ ≈ 0.1 e²/(ε ℓ) from numerical exact diagonalization.</>}>
           Write down the Laughlin wavefunction for filling ν = 1/m. Show it describes fractional charge e/m quasiparticles using the plasma analogy. What is the energy gap?
         </Problem>
       </PracticeProblems>

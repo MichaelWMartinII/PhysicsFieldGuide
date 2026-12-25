@@ -39,7 +39,7 @@ export default function RelativityPage() {
         >
           Einstein was twenty-six and working as a patent examiner in Bern when he submitted his special relativity paper in June 1905. He had been thinking about a single question for
           ten years: what would light look like if you could chase it? The answer — that you cannot, that light's speed is the same for all observers — required abandoning the idea of
-          absolute time. He submitted the paper without citations, without a university position, and without having read most of the contemporary literature. In the same year he also
+          absolute time. He submitted the paper without a single citation and without a university position. In the same year he also
           explained Brownian motion and the photoelectric effect. Physicists still call 1905 his miracle year.
         </HistoryNote>
       </p>
@@ -198,7 +198,7 @@ export default function RelativityPage() {
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>A proton beam moving at 0.9c fires a proton forward at 0.9c in its own frame. Lab velocity: u = (0.9c + 0.9c)/(1 + 0.9×0.9) = 1.8c/1.81 = 0.9945c. Not 1.8c — the relativistic denominator prevents exceeding c. As u and v both → c, u_lab → c but never reaches it. This is the algebraic manifestation of Postulate II.</>}>
+          solution={<>The rocket moves at v = 0.9c and the missile at u = 0.9c in the rocket's frame. Speed relative to Earth: u = (0.9c + 0.9c)/(1 + 0.9×0.9) = 1.8c/1.81 = 0.9945c. Not 1.8c — the relativistic denominator prevents exceeding c. As u and v both → c, u_lab → c but never reaches it. This is the algebraic manifestation of Postulate II.</>}>
           A rocket moves at 0.9c relative to Earth and fires a missile forward at 0.9c relative to the rocket. What is the missile&apos;s speed relative to Earth? Why doesn&apos;t simple addition give 1.8c?
         </Problem>
 

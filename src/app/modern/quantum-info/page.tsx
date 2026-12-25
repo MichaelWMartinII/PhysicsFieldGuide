@@ -78,8 +78,7 @@ export default function QuantumInfoPage() {
       <p>
         <strong>Two-qubit gates:</strong> CNOT (controlled-NOT): flips target if control = |1⟩.
         Matrix: <InlineMath latex="\begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}" /> in the |00⟩, |01⟩, |10⟩, |11⟩ basis.
-        CNOT + single-qubit gates form a <strong>universal gate set</strong> — any unitary can
-        be approximated to arbitrary precision (Solovay-Kitaev theorem, <InlineMath latex="O(\log^3(1/\varepsilon))" /> gates).
+        CNOT + single-qubit gates form a universal gate set — they can build any unitary. Even a small finite set such as H, T and CNOT can approximate any unitary efficiently (Solovay-Kitaev theorem, <InlineMath latex="O(\log^3(1/\varepsilon))" /> gates).
       </p>
 
       <WorkedExample number="QI.1" title="Creating a Bell State">
@@ -147,8 +146,7 @@ export default function QuantumInfoPage() {
         The <strong>Shor code</strong> (1995): 9 physical qubits per logical qubit. Corrects
         any single-qubit error (bit flip OR phase flip). Modern surface codes: ∼1000 physical
         qubits per logical qubit for a logical error rate of 10⁻¹⁵ (fault-tolerant threshold:
-        physical error rate &lt; ∼1%). Google&apos;s 72-qubit Sycamore has ∼0.1% two-qubit gate error
-        — approaching but not yet at fault-tolerant threshold.
+        physical error rate &lt; ∼1%). In 2024 Google&apos;s 105-qubit Willow chip crossed that threshold for memory: making the code larger made the logical error rate smaller.
       </p>
 
       <h2>QI.5 Quantum Cryptography</h2>
@@ -193,7 +191,7 @@ export default function QuantumInfoPage() {
           answer={1} unit="Grover iterations" tolerance={0.01}
           hints={['For N items, the number of Grover iterations needed is ⌊π√N/4⌋', 'For N = 4: π√4/4 = π/2 ≈ 1.57, so floor to 1 iteration gives probability 1']}
           problemText="How many Grover iterations are needed to find a marked item with certainty when searching N = 4 items?"
-          solution={<>Grover iteration for N = 4 (2 qubits, 1 marked item |11⟩). Oracle O: flips phase of |11⟩ → O|x⟩ = −|x⟩ if x=11, else |x⟩. Diffusion operator D = 2|s⟩⟨s| − I where |s⟩ = H⊗²|00⟩ = (|00⟩+|01⟩+|10⟩+|11⟩)/2. Start: |s⟩ (uniform superposition). After O: (|00⟩+|01⟩+|10⟩−|11⟩)/2 (flip |11⟩ amplitude). After D (invert about mean): mean = (1+1+1−1)/(4×2) = 1/4 × amplitude... After 1 Grover step: |11⟩ amplitude becomes 1 (prob=1). For N=4: exact in 1 step. For general N: need π√N/4 iterations (rounded). For N=1000: 25 steps vs 500 classical average. Quantum speedup: quadratic O(√N) vs classical O(N). Cannot do better than √N (BBBV lower bound). Grover is optimal for unstructured search.</>}>
+          solution={<>Grover iteration for N = 4 (2 qubits, 1 marked item |11⟩). Oracle O: flips phase of |11⟩ → O|x⟩ = −|x⟩ if x=11, else |x⟩. Diffusion operator D = 2|s⟩⟨s| − I where |s⟩ = H⊗²|00⟩ = (|00⟩+|01⟩+|10⟩+|11⟩)/2. Start: |s⟩ (uniform superposition). After O: (|00⟩+|01⟩+|10⟩−|11⟩)/2 (flip |11⟩ amplitude). After D (invert about mean): mean = (½+½+½−½)/4 = ¼. Each amplitude a becomes 2(¼) − a: the unmarked ones go to ½ − ½ = 0 and |11⟩ goes to ½ + ½ = 1 (prob=1). For N=4: exact in 1 step. For general N: need π√N/4 iterations (rounded). For N=1000: 25 steps vs 500 classical average. Quantum speedup: quadratic O(√N) vs classical O(N). Cannot do better than √N (BBBV lower bound). Grover is optimal for unstructured search.</>}>
           Apply one step of Grover's algorithm to search N = 4 items for a marked state. Show that a single iteration is sufficient to find the answer.
         </InteractiveProblem>
 
@@ -202,7 +200,7 @@ export default function QuantumInfoPage() {
           answer={12e6} unit="physical qubits" tolerance={0.5}
           hints={['With surface code distance d, you need ~2d² physical qubits per logical qubit (data + ancilla)', 'For 2048-bit RSA factoring, estimate ~6000 logical qubits and find d ≈ 27 for p = 0.1%']}
           problemText="Estimate the total number of physical qubits required to factor a 2048-bit RSA key using surface codes at a physical gate error rate of p = 0.1%, given a fault-tolerance threshold of p_th = 1%."
-          solution={<>Quantum error correction threshold theorem: below a critical error rate p_th per gate (∼1%), arbitrarily long quantum computation possible with polynomial overhead. Surface code: arrange qubits on 2D grid with ancilla qubits for syndrome measurement. Logical qubit: d×d grid (d = code distance). Logical error rate: p_L ∼ (p/p_th)^(d/2). For p = 10⁻³, p_th = 10⁻², p_L ∼ (0.1)^(d/2). For d = 7: p_L ∼ 10⁻³·⁵ ≈ 3×10⁻⁴ (worse! — too few qubits). For d = 15: p_L ∼ 10⁻⁷·⁵ ≈ 3×10⁻⁸ (better). To factor a 2048-bit RSA key: ∼10¹⁰ gates, need p_L &lt; 10⁻¹¹ per gate → d ≈ 27 → (27)² ≈ 730 physical qubits per logical, plus ancillas ∼ 2000. Total: ∼6000 logical qubits × 2000 physical ≈ 12 million physical qubits at p=0.1%. Current state (2024): Google Willow 105 qubits, below threshold. Cryptographically relevant quantum computing: ∼10 years away at current pace.</>}>
+          solution={<>Quantum error correction threshold theorem: below a critical error rate p_th per gate (∼1%), arbitrarily long quantum computation possible with polynomial overhead. Surface code: arrange qubits on 2D grid with ancilla qubits for syndrome measurement. Logical qubit: d×d grid (d = code distance). Logical error rate: p_L ∼ (p/p_th)^(d/2). For p = 10⁻³, p_th = 10⁻², p_L ∼ (0.1)^(d/2). For d = 7: p_L ∼ 10⁻³·⁵ ≈ 3×10⁻⁴ (barely better than one bare gate). For d = 15: p_L ∼ 10⁻⁷·⁵ ≈ 3×10⁻⁸ (better). To factor a 2048-bit RSA key: ∼10¹⁰ gates, need p_L &lt; 10⁻¹¹ per gate → d ≈ 27 → (27)² ≈ 730 physical qubits per logical, plus ancillas ∼ 2000. Total: ∼6000 logical qubits × 2000 physical ≈ 12 million physical qubits at p=0.1%. Current state (2024): Google Willow 105 qubits, below threshold. Better algorithms keep shrinking the total: a 2025 estimate by Gidney is under one million qubits. Nobody knows when such a machine will exist.</>}>
           Estimate the number of physical qubits needed for fault-tolerant factoring of a 2048-bit RSA key using surface codes. What error rate threshold must physical gates satisfy?
         </InteractiveProblem>
       </PracticeProblems>

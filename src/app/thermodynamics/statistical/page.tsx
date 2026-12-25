@@ -40,9 +40,8 @@ export default function StatisticalPage() {
         sourceUrl="https://en.wikisource.org/wiki/Elementary_Principles_in_Statistical_Mechanics"
         furtherReading={[{ label: "Josiah Willard Gibbs", url: "https://en.wikipedia.org/wiki/Josiah_Willard_Gibbs" }, { label: "Ludwig Boltzmann", url: "https://en.wikipedia.org/wiki/Ludwig_Boltzmann" }]}
       >
-        Josiah Willard Gibbs spent most of his career at Yale, working quietly and publishing rarely, largely unknown outside a small circle of European mathematicians. His 1902 book
-        named the field and gave it the ensemble framework that textbooks still use. Boltzmann read it and wrote that Gibbs had surpassed everything previously done on the subject.
-        Boltzmann himself was fighting a losing battle against the scientific establishment over the reality of atoms — a dispute that wore him down deeply. Gibbs never engaged in the
+        Josiah Willard Gibbs spent most of his career at Yale, working quietly and publishing rarely, largely unknown outside a small circle of European scientists. His 1902 book
+        named the field and gave it the ensemble framework that textbooks still use. Boltzmann, whose ideas it built on, was meanwhile fighting a losing battle against the scientific establishment over the reality of atoms — a dispute that wore him down deeply. Gibbs never engaged in the
         controversy. He simply solved the problem and let the work speak.
       </HistoryNote>
 
@@ -108,7 +107,7 @@ export default function StatisticalPage() {
         In thermal equilibrium at temperature T, every quadratic degree of freedom contributes
         ½k_B T to the mean energy:
         <span style={{ display: 'block', textAlign: 'center', marginTop: '0.5rem', fontStyle: 'italic' }}>
-          <InlineMath latex="\left\langle \tfrac{1}{2} m\dot{x}^2 \right\rangle = \tfrac{1}{2} k_B T" /> &nbsp;&nbsp;&nbsp; for each translational, rotational, or vibrational mode
+          <InlineMath latex="\left\langle \tfrac{1}{2} m\dot{x}^2 \right\rangle = \tfrac{1}{2} k_B T" /> &nbsp;&nbsp;&nbsp; for each quadratic term in the energy (a vibration has two: kinetic and potential)
         </span>
         A monatomic ideal gas has 3 translational DOF → ⟨E⟩ = 3/2 k_B T per particle.
         A diatomic molecule has 3 translational + 2 rotational = 5 DOF → ⟨E⟩ = 5/2 k_B T.

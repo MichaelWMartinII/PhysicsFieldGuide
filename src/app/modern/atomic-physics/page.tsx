@@ -115,7 +115,7 @@ export default function AtomicPhysicsPage() {
         <Step label="Energy shift:">ΔE = g_J μ_B B mⱼ where g_J is the Landé g-factor: g_J = 1 + [J(J+1)+S(S+1)−L(L+1)]/(2J(J+1)).</Step>
         <Step label="g-factors:">For ²S_(1/2) (3s): L=0, S=1/2, J=1/2 → g_J = 2. For ²P_(1/2): L=1, S=1/2, J=1/2 → g_J = 2/3. For ²P_(3/2): L=1, S=1/2, J=3/2 → g_J = 4/3.</Step>
         <Step label="D₁ line (3s → 3p ²P₁/₂):">Transitions: mⱼ = +1/2 → mⱼ = +1/2, −1/2 (Δmⱼ = 0, −1); mⱼ = −1/2 → mⱼ = +1/2, −1/2. Splitting: Δν = μ_B B(g_u m_u − g_l m_l)/h, with g_u = 2/3 (upper ²P_(1/2)) and g_l = 2 (lower ²S_(1/2)) — gives 4 lines (anomalous Zeeman).</Step>
-        <Step label="Scale:">μ_B B/h = 1.4×10¹⁰ B Hz. For B = 1 T: splitting ≈ 14 GHz (0.016 nm at 589 nm). With B = 10 mT (lab magnet): 140 MHz → easily resolved by a spectrometer.</Step>
+        <Step label="Scale:">μ_B B/h = 1.4×10¹⁰ B Hz. For B = 1 T: splitting ≈ 14 GHz (0.016 nm at 589 nm). With B = 10 mT (lab magnet): 140 MHz, too small for an ordinary spectrometer but easy for Doppler-free laser spectroscopy.</Step>
       </WorkedExample>
 
       <h2>AT.4 Laser Cooling and Trapping</h2>
@@ -129,14 +129,12 @@ export default function AtomicPhysicsPage() {
 
       <p>
         Doppler cooling limit: <InlineMath latex="T_D = \hbar\Gamma/(2k_B)" /> where Γ is the natural linewidth. For Na
-        (Γ/2π = 10 MHz): <InlineMath latex="T_D = 240\ \mu\text{K}" />. Achieved in 1985 (Chu, Cohen-Tannoudji, Phillips;
-        Nobel 1997).
+        (Γ/2π = 10 MHz): <InlineMath latex="T_D = 240\ \mu\text{K}" />. Chu&apos;s group reached it in 1985 (Nobel 1997, shared by Chu, Cohen-Tannoudji and Phillips).
       </p>
 
       <p>
         <strong>Sub-Doppler cooling</strong> (polarization gradient, Sisyphus):{' '}
-        <InlineMath latex="T_{\text{min}} = \frac{\hbar\Gamma}{2k_B}\left(\frac{\Gamma}{4\Omega}\right)^2" /> where Ω is the Rabi frequency. Can reach
-        T ~ μK for weak fields.
+        <InlineMath latex="k_B T \approx \frac{\hbar\Omega^2}{8|\delta|}" /> where Ω is the Rabi frequency and δ the detuning. Weak, far-detuned light reaches T ~ μK, a few photon recoils.
       </p>
 
       <p>
@@ -164,7 +162,7 @@ export default function AtomicPhysicsPage() {
 
       <p>
         The <strong>quantum electrodynamics</strong> test: the electron g-factor g/2 = 1.001159652181643(764)
-        (theory) vs 1.00115965218059(13) (Harvard 2023). Agreement to 10 significant figures —
+        (theory) vs 1.00115965218059(13) (Northwestern 2023). Agreement to 10 significant figures —
         the most precise test of any theory in science.
       </p>
 
@@ -197,12 +195,12 @@ export default function AtomicPhysicsPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Doppler cooling: atom of mass m in 1D, laser detuning δ = ω_L − ω_0 &lt; 0 (red-detuned). Scattering rate: Γ_sc(v) = (Γ/2) × (Ω²/2)/((δ+kv)² + Γ²/2 + Ω²/2). Expanding for small v: Γ_sc ≈ Γ_sc(0) + dΓ_sc/dv × v. Cooling force: F = ℏk[Γ_sc(+k) − Γ_sc(−k)] for counter-propagating beams. F = −αv where α = 8ℏk²|δ|Γ(Ω/2)²/((δ²+Γ²/2+Ω²/2)²). Optimal detuning δ = −Γ/2: α_max = ℏk²Γ/2 × I/I_sat/(1+I/I_sat)². Doppler limit from heating (photon recoil): D_p = ℏ²k²Γ/2 (momentum diffusion). Equilibrium: αk_B T_D = D_p → T_D = ℏΓ/(2k_B). For Rb-87 (Γ = 2π×6.07 MHz): T_D = 1.055×10⁻³⁴×2π×6.07×10⁶/(2×1.38×10⁻²³) = 146 μK. For Na (Γ = 2π×9.8 MHz): T_D = 236 μK. Achieved temperatures routinely 2-3× T_D in 3D MOT (magneto-optical trap).</>}>
+          solution={<>Doppler cooling: atom of mass m in 1D, laser detuning δ = ω_L − ω_0 &lt; 0 (red-detuned). Scattering rate: Γ_sc(v) = (Γ/2) × (Ω²/2)/((δ+kv)² + Γ²/4 + Ω²/2). Expanding for small v: Γ_sc ≈ Γ_sc(0) + dΓ_sc/dv × v. Cooling force: F = ℏk[Γ_sc(+k) − Γ_sc(−k)] for counter-propagating beams. F = −αv where α = ℏk²|δ|ΓΩ²/(δ²+Γ²/4+Ω²/2)². The coldest result comes at δ = −Γ/2 in weak light, where α ≈ ℏk²s₀ with s₀ = 2Ω²/Γ². Doppler limit from heating (photon recoil): D_p = ℏ²k²Γs₀/2 (momentum diffusion). Equilibrium: αk_B T_D = D_p → T_D = ℏΓ/(2k_B). For Rb-87 (Γ = 2π×6.07 MHz): T_D = 1.055×10⁻³⁴×2π×6.07×10⁶/(2×1.38×10⁻²³) = 146 μK. For Na (Γ = 2π×9.8 MHz): T_D = 236 μK. A dense MOT (magneto-optical trap) often sits near or a little above T_D; adding sub-Doppler cooling brings Rb to about 10 μK or less.</>}>
           Derive the Doppler cooling force and the Doppler temperature limit T_D = ℏΓ/(2k_B) for rubidium (Γ = 2π × 6.07 MHz). What temperature is achieved in practice?
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Ramsey spectroscopy: two π/2 pulses separated by free precession time T. First pulse: rotate Bloch vector from |g⟩ to equator. Free precession: vector rotates at (ω₀ − ω_L)T. Second pulse: interference. Transition probability: P(T) = ½[1 − cos((ω₀−ω_L)T)]. Fringe width: Δω = π/T → Δν = 1/(2T). For Cs clock T = 0.1s: Δν = 5 Hz out of 9.19×10⁹ Hz → fractional accuracy 5×10⁻¹⁰. Modern fountain clocks: T = 1s → Δν = 0.5 Hz → 5×10⁻¹¹ per shot. After averaging for 1 day (√N improvement): 5×10⁻¹¹/√(10⁵) ≈ 1.6×10⁻¹³. Systematic effects (Zeeman, Stark, cavity pulling, gravitational redshift) limit to ~10⁻¹⁶. Optical lattice clock: ν ≈ 5×10¹⁴ Hz, T ~ 1s → Δν ~ 0.5 Hz / 5×10¹⁴ = 10⁻¹⁵ per shot. Sr clock frequency uncertainty: 2×10⁻¹⁸ — can measure gravitational redshift from 2 cm height difference. Network of optical clocks → relativistic geodesy (monitor height changes of Earth's surface with 1 cm precision via redshift).</>}>
+          solution={<>Ramsey spectroscopy: two π/2 pulses separated by free precession time T. First pulse: rotate Bloch vector from |g⟩ to equator. Free precession: vector rotates at (ω₀ − ω_L)T. Second pulse: interference. Transition probability: P(T) = ½[1 − cos((ω₀−ω_L)T)]. Fringe width: Δω = π/T → Δν = 1/(2T). For Cs clock T = 0.1s: Δν = 5 Hz out of 9.19×10⁹ Hz → fractional linewidth 5×10⁻¹⁰. Modern fountain clocks: T = 1s → Δν = 0.5 Hz → 5×10⁻¹¹ per shot. Good signal-to-noise locates the center of the line to a small fraction of its width, about 10⁻¹³ per shot, and averaging 10⁵ shots over a day gives 10⁻¹³/√(10⁵) ≈ 3×10⁻¹⁶. Systematic effects (Zeeman, Stark, cavity pulling, gravitational redshift) limit to ~10⁻¹⁶. Optical lattice clock: ν ≈ 5×10¹⁴ Hz, T ~ 1s → Δν ~ 0.5 Hz / 5×10¹⁴ = 10⁻¹⁵ per shot. Sr clock frequency uncertainty: 2×10⁻¹⁸ — can measure gravitational redshift from 2 cm height difference. Network of optical clocks → relativistic geodesy (monitor height changes of Earth's surface with 1 cm precision via redshift).</>}>
           Describe Ramsey spectroscopy and derive the linewidth Δν = 1/(2T). How do modern atomic clocks achieve 10⁻¹⁸ accuracy? What is the ultimate limit?
         </Problem>
       </PracticeProblems>

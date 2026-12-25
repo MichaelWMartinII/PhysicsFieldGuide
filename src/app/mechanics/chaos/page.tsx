@@ -10,8 +10,7 @@ export default function ChaosPage() {
       <div className="chapter-label">Classical Mechanics · Upper Division</div>
       <h1>Nonlinear Dynamics &amp; Chaos</h1>
       <p className="subtitle">
-        Deterministic chaos — sensitivity to initial conditions in nonlinear systems — overturned
-        classical determinism. A driven pendulum and three coupled ODEs can produce behavior
+        Deterministic chaos — sensitivity to initial conditions in nonlinear systems — overturned the idea that a system with exact laws must be predictable. A driven pendulum and three coupled ODEs can produce behavior
         as complex as any random process.
       </p>
 
@@ -40,9 +39,9 @@ export default function ChaosPage() {
       </p>
 
       <p>
-        <strong>Stable node:</strong> Re(λ₁,₂) &lt; 0 — trajectories spiral or flow in.
+        <strong>Stable node:</strong> λ₁, λ₂ real and both &lt; 0 — trajectories flow straight in.
         <br />
-        <strong>Unstable node:</strong> Re(λ₁,₂) &gt; 0 — trajectories spiral or flow out.
+        <strong>Unstable node:</strong> λ₁, λ₂ real and both &gt; 0 — trajectories flow straight out.
         <br />
         <strong>Saddle:</strong> λ₁ &lt; 0 &lt; λ₂ — stable in one direction, unstable in another.
         <br />
@@ -64,7 +63,7 @@ export default function ChaosPage() {
       <p>
         For μ &gt; 0: the damping term −μ(1−x²)ẋ is <em>negative</em> (energy input) for |x| &lt; 1
         and positive (energy dissipation) for |x| &gt; 1. This self-regulating mechanism drives
-        the system toward a stable limit cycle regardless of initial conditions. The Van der Pol
+        the system toward a stable limit cycle from any starting point except the origin. The Van der Pol
         oscillator models vacuum tubes, cardiac pacemaker cells, and chemical oscillators.
       </p>
 
@@ -96,7 +95,7 @@ export default function ChaosPage() {
 
       <p>
         The <strong>Lorenz system</strong> (1963) — a truncated model of Rayleigh-Bénard
-        convection — was the first discovered chaotic attractor:
+        convection — gave the first famous chaotic attractor:
       </p>
 
       <EqNumbered number="C.4" latex="\dot{x}=\sigma(y-x) \qquad \dot{y}=x(\rho-z)-y \qquad \dot{z}=xy-\beta z" />
@@ -173,7 +172,7 @@ export default function ChaosPage() {
         </Problem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>Pendulum θ̈ = −sin θ. Fixed points: θ̈=θ̇=0 → sin θ* = 0 → θ* = nπ. Jacobian near θ*=0: <InlineMath latex="J = \begin{pmatrix} 0 & 1 \\ -\cos\theta^* & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}" />. Eigenvalues: λ² = −1 → λ = ±i. Center — stable orbits (small oscillations). Near θ*=π: <InlineMath latex="J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" />. Eigenvalues: λ = ±1. Saddle — unstable. The separatrix is the orbit with energy equal to the top (H=1): p² = 2(1+cos θ), a homoclinic orbit (starts and ends at (π,0) in infinite time). Inside: libration (oscillations). Outside: rotation (full revolutions). The separatrix energy is E=2 (potential energy of upright pendulum with length l=g=1).</>}>
+          solution={<>Pendulum θ̈ = −sin θ. Fixed points: θ̈=θ̇=0 → sin θ* = 0 → θ* = nπ. Jacobian near θ*=0: <InlineMath latex="J = \begin{pmatrix} 0 & 1 \\ -\cos\theta^* & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}" />. Eigenvalues: λ² = −1 → λ = ±i. Center — stable orbits (small oscillations). Near θ*=π: <InlineMath latex="J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}" />. Eigenvalues: λ = ±1. Saddle — unstable. The separatrix is the orbit with energy equal to the top (H=1): p² = 2(1+cos θ), a homoclinic orbit (starts and ends at (π,0) in infinite time). Inside: libration (oscillations). Outside: rotation (full revolutions). (H = 1 takes the pivot as zero height; measured from the bottom of the swing, the same energy is 2.)</>}>
           Find the fixed points of the nonlinear pendulum θ̈ = −sin θ and classify them. Describe the separatrix geometrically.
         </Problem>
 

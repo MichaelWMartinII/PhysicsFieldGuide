@@ -34,7 +34,7 @@ export default function BiophysicsPage() {
 
       <p>
         <strong>Thermal forces:</strong> kT/ℓ ≈ 4 pN for ℓ = 1 nm. Dominates at nanoscale.{' '}
-        <strong>Chemical bonds:</strong> covalent ~1 nN (GPa range), hydrogen bonds ~5–50 pN.{' '}
+        <strong>Chemical bonds:</strong> covalent ~1 nN, hydrogen bonds ~5–50 pN.{' '}
         <strong>Motor forces:</strong> kinesin 5–7 pN, myosin ~3 pN (optical trap measurements).{' '}
         <strong>DNA mechanics:</strong> persistence length <InlineMath latex="\ell_p = 50" /> nm (double-stranded DNA).
         The worm-like chain (WLC) model:
@@ -50,7 +50,7 @@ export default function BiophysicsPage() {
       <h2>BP.2 Molecular Motors</h2>
 
       <p>
-        Molecular motors convert chemical energy (ATP hydrolysis, <InlineMath latex="\Delta G \approx -54\ \text{kJ/mol} \approx -23\, k_B T" />)
+        Molecular motors convert chemical energy (ATP hydrolysis, <InlineMath latex="\Delta G \approx -57\ \text{kJ/mol} \approx -23\, k_B T" />)
         to mechanical work. Key systems:
       </p>
 
@@ -70,9 +70,7 @@ export default function BiophysicsPage() {
       <EqNumbered number="BP.2" latex="v = v_0 \left(1 - F/F_{\text{stall}}\right) \qquad \text{(linear force-velocity for motor near stall)}" />
 
       <p>
-        The fluctuation-dissipation theorem applies to motors: the randomness (diffusion-like
-        wandering) and the mean drift are both thermally driven. Efficiency is limited by
-        the Carnot-like second law for chemical machines: <InlineMath latex="\eta \le 1 - T_{\text{diss}}/T" />.
+        The fluctuation-dissipation theorem applies to motors: thermal noise supplies the random wandering, while ATP supplies the direction. A motor works at a single temperature, so its limit is not Carnot&apos;s but the free energy of its fuel: <InlineMath latex="F d \le |\Delta G_{\text{ATP}}|" />.
       </p>
 
       <WorkedExample number="BP.1" title="Diffusion vs. Active Transport in a Cell">
@@ -83,7 +81,7 @@ export default function BiophysicsPage() {
         <Step label="Diffusion time:">From ⟨x²⟩ = 2Dt: t_diff = L²/(2D) = (1 m)²/(2×10×10⁻¹² m²/s) = 1/(2×10⁻¹¹) = 5×10¹⁰ s ≈ 1600 years.</Step>
         <Step label="Active transport:">t_motor = L/v = 1 m/(10⁻⁶ m/s) = 10⁶ s ≈ 11.6 days.</Step>
         <Step label="Comparison:">Motor transport is ~50,000× faster than diffusion for 1 m. This is why neurons have an elaborate axonal transport system — diffusion simply fails at macroscopic distances.</Step>
-        <Step label="Small cells:">For a 1 μm cell: t_diff = (10⁻⁶)²/(2×10⁻¹¹) = 5×10⁻² s = 50 ms. Diffusion adequate! The crossover length for transport: L* ∼ √(2Dτ) where τ is a characteristic time. Motors become necessary when L ≫ L*.</Step>
+        <Step label="Small cells:">For a 1 μm cell: t_diff = (10⁻⁶)²/(2×10⁻¹¹) = 5×10⁻² s = 50 ms. Diffusion adequate! The two times match at L* = 2D/v = 20 μm, about the size of a large cell. Motors become necessary when L ≫ L*.</Step>
       </WorkedExample>
 
       <h2>BP.3 Protein Folding</h2>
@@ -94,9 +92,8 @@ export default function BiophysicsPage() {
       </p>
 
       <p>
-        <strong>Levinthal paradox:</strong> if a 100-residue protein sampled all conformations
-        at 10⁹ s⁻¹: <InlineMath latex="\tau \sim 10^{300}/10^{9}\ \text{s} \approx 10^{291}\ \text{s} \approx 10^{283}" /> years — longer than the age of the universe!
-        Yet proteins fold in μs–ms. Resolution: the energy landscape is funnel-shaped (not
+        <strong>Levinthal paradox:</strong> in Levinthal&apos;s own estimate, a protein sampling all of its ~10³⁰⁰ conformations at 10⁹ s⁻¹ would need <InlineMath latex="\tau \sim 10^{300}/10^{9}\ \text{s} \approx 10^{291}\ \text{s} \approx 10^{283}" /> years — longer than the age of the universe!
+        Yet most proteins fold in microseconds to minutes. Resolution: the energy landscape is funnel-shaped (not
         random) — folding is directed by the overall gradient toward the native state.
       </p>
 
@@ -195,7 +192,7 @@ export default function BiophysicsPage() {
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Hodgkin-Huxley model: C_m dV/dt = I_ext − g_Na m³ h (V-E_Na) − g_K n⁴ (V-E_K) − g_L(V-E_L). Gate variables: dx/dt = α_x(V)(1-x) - β_x(V)x for x = m,n,h. Parameters from squid giant axon: g_Na=120, g_K=36, g_L=0.3 mS/cm², E_Na=50, E_K=-77, E_L=-54.4 mV, C_m=1 μF/cm². Threshold: ~-55 mV. Action potential: Na channels open (m³h → max in ~0.5 ms), rapid depolarization. Na inactivation (h → 0) stops depolarization. K channels open (n⁴ delayed activation), repolarization. Refractory period: Na inactivation (absolute) + lingering K activation (relative). Propagation in myelinated axon: saltatory conduction between Nodes of Ranvier. Speed: v = λ/τ_RC = √(r_a/(r_m C_m)) × L/δ where L = internodal distance, δ = nodal width. For myelin: λ increases 10×, τ_RC constant → v increases 10×. Human nerve: 70 m/s. Unmyelinated: 0.5-2 m/s. Multiple sclerosis: demyelination slows conduction → neurological deficits.</>}>
+          solution={<>Hodgkin-Huxley model: C_m dV/dt = I_ext − g_Na m³ h (V-E_Na) − g_K n⁴ (V-E_K) − g_L(V-E_L). Gate variables: dx/dt = α_x(V)(1-x) - β_x(V)x for x = m,n,h. Parameters from squid giant axon: g_Na=120, g_K=36, g_L=0.3 mS/cm², E_Na=50, E_K=-77, E_L=-54.4 mV, C_m=1 μF/cm². Threshold: ~-55 mV. Action potential: Na channels open (m³h → max in ~0.5 ms), rapid depolarization. Na inactivation (h → 0) stops depolarization. K channels open (n⁴ delayed activation), repolarization. Refractory period: Na inactivation (absolute) + lingering K activation (relative). Propagation in myelinated axon: saltatory conduction between Nodes of Ranvier. Speed: v ∼ λ/τ_RC. Myelin raises the membrane resistance and lowers its capacitance by about the same factor, so τ_RC = r_m c_m hardly changes while the space constant λ grows. The signal spreads farther in the same time, and v rises by 10× or more. Human nerve: 70 m/s. Unmyelinated: 0.5-2 m/s. Multiple sclerosis: demyelination slows conduction → neurological deficits.</>}>
           Describe the Hodgkin-Huxley model for the action potential. What is the role of each ionic current? How does myelination increase conduction velocity?
         </Problem>
       </PracticeProblems>

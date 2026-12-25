@@ -98,7 +98,7 @@ export default function HamiltonianPage() {
           <InlineMath latex="d\Gamma/dt = 0" /> &nbsp;&nbsp;&nbsp; where <InlineMath latex="\Gamma = \int d^n q\, d^n p" />
         </span>
         This is the foundation of statistical mechanics: a microcanonical ensemble occupies a
-        constant volume in phase space. It also implies that phase space trajectories never cross.
+        constant volume in phase space. Separately, because each state has exactly one future and one past, phase space trajectories never cross.
       </Theorem>
 
       <Figure number="H.1" caption="Phase portraits for three Hamiltonian systems. Harmonic oscillator: perfect ellipses (all periodic). Pendulum: libration (closed curves below the separatrix), rotation (open curves above), and the separatrix itself (infinite-period orbit). Double well: two stable fixed points at ±1 with a separatrix through the unstable origin.">
@@ -177,11 +177,11 @@ export default function HamiltonianPage() {
 
       <PracticeProblems section="H.1–H.4 Hamiltonian Mechanics">
         <InteractiveProblem n={1} difficulty="easy"
-          answer={6.32} unit="rad/s" tolerance={0.02}
-          hints={['Harmonic oscillator: ω = √(k/m). k=400 N/m, m=10 kg.']}
+          answer={5} unit="rad/s" tolerance={0.02}
+          hints={['Harmonic oscillator: ω = √(k/m). k=50 N/m, m=2 kg.']}
           problemText="Spring k=400 N/m, mass m=10 kg. Find natural frequency ω₀ (rad/s)."
-          solution={<>ω₀ = √(400/10) = √40 = <strong>6.32 rad/s</strong></>}>
-          A harmonic oscillator has spring constant k = 400 N/m and mass m = 10 kg. Find ω₀.
+          solution={<>ω₀ = √(50/2) = √25 = <strong>5.0 rad/s</strong></>}>
+          A harmonic oscillator has spring constant k = 50 N/m and mass m = 2 kg. Find ω₀.
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
@@ -216,7 +216,7 @@ export default function HamiltonianPage() {
       <Takeaways items={[
         'Hamiltonian H = Σ pᵢq̇ᵢ − L = T + V for natural systems.',
         'Hamilton\'s equations: q̇ = ∂H/∂p, ṗ = −∂H/∂q — symmetric, first-order.',
-        'Phase space flow preserves volume (Liouville\'s theorem) — phase space trajectories never cross.',
+        'Phase space flow preserves volume (Liouville\'s theorem); trajectories never cross because each state has a unique future.',
         'Poisson bracket of A with H vanishes ↔ A is conserved. Structure mirrors quantum commutators.',
         'Canonical transformations preserve Poisson brackets — symplectic structure.',
         'Action-angle variables: integrable systems → uniform rotation on a torus. J = nℏ gives semiclassical quantization.',

@@ -40,8 +40,7 @@ export default function OscillationsPage() {
       </Definition>
 
       <p>
-        This last point — <em>isochronism</em> — is profound. A pendulum swinging in a large arc takes the same
-        time as one swinging in a small arc (for small angles).{' '}
+        This last point — isochronism — is profound. A spring pulled 10 cm takes exactly as long to swing back as one pulled 1 cm. A pendulum behaves the same way as long as its swings are small.{' '}
         <HistoryNote
           trigger="Galileo allegedly noticed this"
           year="1580s"
@@ -194,12 +193,12 @@ export default function OscillationsPage() {
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>Period T = 2π√(L/g) — independent of mass and amplitude (for small angles). So all three pendulums have the same period. This is isochronism — the defining property of SHM. (For the 30° case, the small-angle approximation gives T ≈ 2.01 s whereas the exact value is ≈ 2.04 s — about 2% longer.)</>}>
+          solution={<>In the small-angle approximation T = 2π√(L/g) ≈ 2.01 s, independent of mass and amplitude, so (a) and (b) have the same period. Strictly, (c) has the longest: at 30° the exact period is ≈ 2.04 s, about 2% longer, because sin θ is a little less than θ and the restoring torque is weaker than SHM assumes.</>}>
           Three pendulums all have length L = 1 m: (a) mass 100 g, amplitude 5°; (b) mass 500 g, amplitude 5°; (c) mass 100 g, amplitude 30°. Which has the longest period, and why?
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>The driving frequency ω must equal ω₀ = √(k/m). The amplitude equation <InlineMath latex="A(\omega) = \dfrac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega/m)^2}}" />. At ω=ω₀ this simplifies to A = F₀/(bω₀) = F₀m/(bm√(k/m)) = F₀/(b√(km)). To halve the resonance amplitude: halve F₀, double b, or — noting A ∝ 1/b — increase damping by factor 2. Note: the resonance peak shifts to slightly below ω₀ for damped systems.</>}>
+          solution={<>The driving frequency ω must equal ω₀ = √(k/m). The amplitude equation <InlineMath latex="A(\omega) = \dfrac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega/m)^2}}" />. At ω=ω₀ this simplifies to A = F₀/(bω₀). To halve the resonance amplitude: (1) halve the driving force F₀, or (2) double the damping b to 0.4 N·s/m, since A ∝ F₀/b. Note: the resonance peak shifts to slightly below ω₀ for damped systems.</>}>
           A driven oscillator has resonance amplitude 5 cm with damping coefficient b = 0.2 N·s/m. How would you reduce the resonance amplitude to 2.5 cm? Give two independent methods.
         </Problem>
       </PracticeProblems>

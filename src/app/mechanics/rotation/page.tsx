@@ -35,7 +35,7 @@ export default function RotationPage() {
           source="Leonhard Euler, Theoria Motus Corporum Solidorum seu Rigidorum."
           furtherReading={[{ label: "Leonhard Euler", url: "https://en.wikipedia.org/wiki/Leonhard_Euler" }]}
         >
-          Leonhard Euler was blind in one eye by his late twenties and almost completely blind by his late fifties. He produced more mathematics after losing his sight than most mathematicians
+          Leonhard Euler was nearly blind in one eye by his early thirties and almost completely blind by his sixties. He produced more mathematics after losing his sight than most mathematicians
           produce in a full career, dictating to assistants and performing enormous calculations in his head. His work on rigid-body rotation — the Euler angles, the equations of motion,
           the concept of principal axes — gave physicists and engineers the language to analyze any spinning object. The fluency with which we now describe gyroscopes, spacecraft attitude,
           and spinning tops is largely his.

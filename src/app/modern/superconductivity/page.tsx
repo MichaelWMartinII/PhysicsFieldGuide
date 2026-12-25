@@ -42,7 +42,7 @@ export default function SuperconductivityPage() {
       <Definition number="SC.1" title="London Equations">
         F. and H. London (1935) proposed: ∂J_s/∂t = (n_s e²/m) E and J_s = −(n_s e²/m) A
         (London gauge ∇·A = 0). The second equation gives the Meissner effect:
-        ∇²B = B/λ_L² where λ_L² = m/(μ₀ n_s e²). Typical values: λ_L ≈ 50 nm (Al), 500 nm (YBCO).
+        ∇²B = B/λ_L² where λ_L² = m/(μ₀ n_s e²). Typical values: λ_L ≈ 50 nm (Al), 150 nm (YBCO).
       </Definition>
 
       <p>
@@ -57,7 +57,7 @@ export default function SuperconductivityPage() {
       <p>
         L. Cooper (1956): two electrons near the Fermi surface, interacting via an attractive
         potential V (mediated by phonons), form a bound state (Cooper pair) for any V &gt; 0 —
-        no matter how weak. This is special to 2D Fermi surface; no bound state in 3D free space for weak attraction.
+        no matter how weak. The filled Fermi sea makes this possible: two electrons alone in 3D space would not bind through a weak attraction.
       </p>
 
       <EqNumbered number="SC.1" latex="E_{\text{binding}} = -2\hbar\omega_D\, e^{-2/N(0)V} \qquad \text{(Cooper pair binding energy, } N(0) = \text{density of states at } E_F\text{)}" />
@@ -112,7 +112,7 @@ export default function SuperconductivityPage() {
       <p>
         <strong>SQUID</strong> (Superconducting Quantum Interference Device): two junctions in parallel.
         Total current <InlineMath latex="I = 2I_c \cos(\pi\Phi/\Phi_0)\, \sin\delta_{\text{avg}}" /> — periodic in the enclosed flux Φ.
-        Sensitivity: δΦ ~ 10⁻⁶ Φ₀ — the most sensitive magnetometer ever built.
+        Sensitivity: δΦ ~ 10⁻⁶ Φ₀ — among the most sensitive magnetometers ever built.
         Applications: brain imaging (MEG), gravitational wave detection, dark matter searches.
       </p>
 
@@ -136,7 +136,7 @@ export default function SuperconductivityPage() {
         one flux quantum Φ₀ = h/(2e). Order parameter |Ψ| → 0 at vortex core (radius ξ).
         Magnetic field decays over λ from the core. The upper critical field{' '}
         <InlineMath latex="H_{c2} = \Phi_0/(2\pi\xi^2)" /> — at <InlineMath latex="H_{c2}" /> vortex cores overlap and superconductivity is destroyed.
-        For YBCO: <InlineMath latex="H_{c2} \sim 100" /> T, enabling high-field magnet applications (MRI, LHC).
+        For YBCO: <InlineMath latex="H_{c2} \sim 100" /> T, which opens the way to very high-field magnets. (MRI scanners and the LHC use the older type II alloy NbTi.)
       </p>
 
       <Definition number="SC.2" title="Common Traps">
@@ -168,17 +168,17 @@ export default function SuperconductivityPage() {
             'ℏω_D = k_B Θ_D. Compute k_B Θ_D in eV, then multiply by 2 exp(−1/(N(0)V)). The BCS ratio 2Δ(0)/(k_B T_c) = 3.52 gives a quick check.',
           ]}
           problemText="Apply the BCS gap equation at T = 0 to lead (Pb, T_c = 7.2 K, Debye temperature Θ_D = 96 K). Calculate the zero-temperature gap Δ(0) in meV."
-          solution={<>BCS gap equation at T=0: 1/(N(0)V) = <InlineMath latex="\int_0^{\hbar\omega_D} d\xi/\sqrt{\xi^2+\Delta^2}" /> = sinh⁻¹(ℏω_D/Δ) ≈ ln(2ℏω_D/Δ) (weak coupling). So Δ = 2ℏω_D exp(−1/(N(0)V)). At T: gap equation becomes <InlineMath latex="1/(N(0)V) = \int d\xi\, \tanh(E/(2k_B T))/(2E)" /> where <InlineMath latex="E = \sqrt{\xi^2 + \Delta(T)^2}" />. At T → T_c, Δ → 0: <InlineMath latex="1/(N(0)V) = \int_0^{\hbar\omega_D} d\xi\, \tanh(\xi/(2k_B T_c))/(2\xi) \approx \ln(1.13\,\hbar\omega_D/k_B T_c)" />. After careful expansion near T_c: Δ(T) ≈ 1.74 Δ(0) √(1 - T/T_c) for T near T_c — mean-field order parameter behavior (critical exponent β=1/2). For Pb: T_c = 7.2 K, Θ_D = 96 K. N(0)V = 1/ln(1.13×96/7.2) = 1/ln(15.1) = 0.369. Δ(0) = 2k_B×96×e^(−1/0.369) = 2×8.617×10⁻⁵×96×e^(-2.71) = 0.01655×0.0668 = 1.1 meV. Measured: 1.35 meV — Pb is intermediate coupling, BCS slightly underestimates.</>}>
+          solution={<>BCS gap equation at T=0: 1/(N(0)V) = <InlineMath latex="\int_0^{\hbar\omega_D} d\xi/\sqrt{\xi^2+\Delta^2}" /> = sinh⁻¹(ℏω_D/Δ) ≈ ln(2ℏω_D/Δ) (weak coupling). So Δ = 2ℏω_D exp(−1/(N(0)V)). At T: gap equation becomes <InlineMath latex="1/(N(0)V) = \int d\xi\, \tanh(E/(2k_B T))/E" /> where <InlineMath latex="E = \sqrt{\xi^2 + \Delta(T)^2}" />. At T → T_c, Δ → 0: <InlineMath latex="1/(N(0)V) = \int_0^{\hbar\omega_D} d\xi\, \tanh(\xi/(2k_B T_c))/\xi \approx \ln(1.13\,\hbar\omega_D/k_B T_c)" />. After careful expansion near T_c: Δ(T) ≈ 1.74 Δ(0) √(1 - T/T_c) for T near T_c — mean-field order parameter behavior (critical exponent β=1/2). For Pb: T_c = 7.2 K, Θ_D = 96 K. N(0)V = 1/ln(1.13×96/7.2) = 1/ln(15.1) = 0.369. Δ(0) = 2k_B×96×e^(−1/0.369) = 2×8.617×10⁻⁵×96×e^(-2.71) = 0.01655×0.0668 = 1.1 meV. Measured: 1.35 meV — Pb is intermediate coupling, BCS slightly underestimates.</>}>
           Derive the BCS gap equation at T = 0 and show Δ(0) = 2ℏω_D exp(−1/(N(0)V)). Find the ratio 2Δ(0)/(k_B T_c) = 3.52. Apply to lead (Pb, T_c = 7.2 K, Θ_D = 96 K).
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>AC Josephson effect and voltage standard: dδ/dt = 2eV/ℏ. With constant voltage V, δ(t) = δ₀ + 2eVt/ℏ. Current I = I_c sin(2eVt/ℏ + δ₀) — oscillates at frequency f_J = 2eV/h. Numerically: f_J/V = 2e/h = 2×1.602×10⁻¹⁹/6.626×10⁻³⁴ = 483.6 GHz/mV = 483,597.9 MHz/mV (the Josephson constant K_J = 2e/h). Voltage standard: if microwave radiation at frequency f is applied, the junction phase-locks and generates a series of voltage steps (Shapiro steps) at V_n = n h f/(2e). By counting integer n and measuring f (tied to atomic clock), voltage is defined with relative uncertainty ~10⁻¹⁰. Since 1990, the volt is defined via K_J = 483,597.9 GHz/V (exact). This was central to the 2019 SI redefinition where e is exact. A programmable Josephson voltage standard uses thousands of junctions in series to achieve voltages up to 10 V with quantum accuracy.</>}>
+          solution={<>AC Josephson effect and voltage standard: dδ/dt = 2eV/ℏ. With constant voltage V, δ(t) = δ₀ + 2eVt/ℏ. Current I = I_c sin(2eVt/ℏ + δ₀) — oscillates at frequency f_J = 2eV/h. Numerically: f_J/V = 2e/h = 2×1.602×10⁻¹⁹/6.626×10⁻³⁴ = 483.6 GHz/mV = 483,597.9 MHz/mV (the Josephson constant K_J = 2e/h). Voltage standard: if microwave radiation at frequency f is applied, the junction phase-locks and generates a series of voltage steps (Shapiro steps) at V_n = n h f/(2e). By counting integer n and measuring f (tied to atomic clock), voltage is defined with relative uncertainty ~10⁻¹⁰. From 1990 voltage standards used an agreed value, K_J = 483,597.9 GHz/V. Since the 2019 SI redefinition fixed e and h exactly, K_J = 2e/h is itself exact. A programmable Josephson voltage standard uses thousands of junctions in series to achieve voltages up to 10 V with quantum accuracy.</>}>
           Explain the AC Josephson effect. Show that the frequency-to-voltage ratio is 2e/h = 483.6 GHz/mV. How is this used to define the volt in the modern SI?
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Abrikosov vortex lattice and H_c2: In GL theory, above H_c1 flux enters as vortices, each carrying Φ₀ = h/(2e). At H_c2, vortex cores of radius ξ overlap: areal density n_v = B/Φ₀ ~ 1/ξ². H_c2 = Φ₀/(2πξ²). For triangular (Abrikosov) lattice spacing a_v = (2Φ₀/(√3 B))^(1/2). At H_c1: B just allows first vortex, energy cost = ε_L = (Φ₀/4πλ)² ln(λ/ξ) per unit length. H_c1 = Φ₀ ln(λ/ξ)/(4πλ²). Ratio: H_c2/H_c1 = 2λ²/ξ² ln(λ/ξ) = 2κ²/ln(κ) (κ = λ/ξ). For YBCO: κ ≈ 100, ξ(ab) ≈ 1.5 nm, λ ≈ 150 nm. H_c2 = Φ₀/(2πξ²) = 2.07×10⁻¹⁵/(2π×(1.5×10⁻⁹)²) = 2.07×10⁻¹⁵/1.41×10⁻¹⁷ ≈ 147 T. Measured: H_c2 ~ 100-400 T (anisotropic). Vortex pinning (at defects, twin boundaries) prevents flux flow (which causes resistance) — critical for high-field magnet applications. Vortex creep (thermally activated) limits practical performance in HTS cables.</>}>
+          solution={<>Abrikosov vortex lattice and H_c2: In GL theory, above H_c1 flux enters as vortices, each carrying Φ₀ = h/(2e). At H_c2, vortex cores of radius ξ overlap: areal density n_v = B/Φ₀ ~ 1/ξ². H_c2 = Φ₀/(2πξ²). For triangular (Abrikosov) lattice spacing a_v = (2Φ₀/(√3 B))^(1/2). At H_c1: B just allows first vortex, energy cost = ε_L = Φ₀² ln(λ/ξ)/(4πμ₀λ²) per unit length. H_c1 = Φ₀ ln(λ/ξ)/(4πλ²). Ratio: H_c2/H_c1 = 2(λ/ξ)²/ln(λ/ξ) = 2κ²/ln(κ) (κ = λ/ξ). For YBCO: κ ≈ 100, ξ(ab) ≈ 1.5 nm, λ ≈ 150 nm. H_c2 = Φ₀/(2πξ²) = 2.07×10⁻¹⁵/(2π×(1.5×10⁻⁹)²) = 2.07×10⁻¹⁵/1.41×10⁻¹⁷ ≈ 147 T. Measured: H_c2 ~ 100-400 T (anisotropic). Vortex pinning (at defects, twin boundaries) prevents flux flow (which causes resistance) — critical for high-field magnet applications. Vortex creep (thermally activated) limits practical performance in HTS cables.</>}>
           Derive the upper critical field H_c2 in GL theory and the Abrikosov vortex lattice spacing. Estimate H_c2 for YBCO (ξ ≈ 1.5 nm, λ ≈ 150 nm) and explain why vortex pinning matters for applications.
         </Problem>
       </PracticeProblems>

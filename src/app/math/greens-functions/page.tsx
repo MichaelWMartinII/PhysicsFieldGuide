@@ -154,7 +154,7 @@ export default function GreensFunctionsPage() {
 
       <p>
         Poles of G⁺(E) at E = Eₙ − iε give the energy levels. The imaginary part (spectral
-        function) −(1/π) Im G⁺(E) = Σₙ |n⟩⟨n| δ(E − Eₙ) — the density of states.
+        function) −(1/π) Im G⁺(E) = Σₙ |n⟩⟨n| δ(E − Eₙ) — its trace is the density of states.
         In condensed matter, the interacting Green&apos;s function&apos;s poles give quasiparticle energies;
         its spectral function is measured by ARPES (angle-resolved photoemission spectroscopy).
       </p>
@@ -179,7 +179,7 @@ export default function GreensFunctionsPage() {
         </InteractiveProblem>
 
         <Problem n={2} difficulty="medium"
-          solution={<>Retarded Green's function for wave equation: (∂²/∂t² − c²∇²)G = δ(r)δ(t). Fourier transform in space and time: (−ω² + c²k²)G = 1/(2π)⁴. G(k,ω) = −1/((2π)⁴(ω²−c²k²)). Retarded: add iε to denominator: G_R(k,ω) = −1/((2π)⁴((ω+iε)²−c²k²)). Inverse Fourier: G_R(r,t) = θ(t)/(4πcr) × [δ(r − ct) − δ(r + ct)]; for t &gt; 0 only the first term survives. The retarded part: G_R(r,t) = θ(t)δ(t−r/c)/(4πc²r). Physical interpretation: impulse at origin at t=0 produces a spherical shell of disturbance expanding at speed c, arriving at radius r at time t = r/c. The δ(t−r/c) ensures signal travels at exactly c. In 1D wave equation: G has contributions for both t = |x|/c (forward and backward). For sound, light, gravitational waves — the Green's function shows wave propagation at finite speed.</>}>
+          solution={<>Retarded Green's function for wave equation: (∂²/∂t² − c²∇²)G = δ(r)δ(t). Fourier transform in space and time: (−ω² + c²k²)G = 1/(2π)⁴. G(k,ω) = −1/((2π)⁴(ω²−c²k²)). Retarded: add iε to denominator: G_R(k,ω) = −1/((2π)⁴((ω+iε)²−c²k²)). Inverse Fourier: G_R(r,t) = θ(t)/(4πcr) × [δ(r − ct) − δ(r + ct)]; for t &gt; 0 only the first term survives. The retarded part: G_R(r,t) = θ(t)δ(t−r/c)/(4πc²r). Physical interpretation: impulse at origin at t=0 produces a spherical shell of disturbance expanding at speed c, arriving at radius r at time t = r/c. The δ(t−r/c) ensures signal travels at exactly c. In 1D the result is different: G = θ(ct − |x|)/(2c), a plateau that spreads both ways and stays behind the front. For sound, light, gravitational waves — the Green's function shows wave propagation at finite speed.</>}>
           Find the retarded Green's function for the 3D wave equation (∂²/∂t² − c²∇²)G = δ³(r)δ(t). Interpret the result physically.
         </Problem>
 

@@ -30,7 +30,7 @@ export default function PhotonicsPage() {
       <p>
         A step-index optical fiber: core (index n₁) surrounded by cladding (n₂ &lt; n₁).
         Total internal reflection for rays beyond the critical angle <InlineMath latex="\theta_c = \arcsin(n_2/n_1)" />.
-        Numerical aperture: NA = √(n₁² − n₂²) — the acceptance cone half-angle.
+        Numerical aperture: NA = √(n₁² − n₂²) — in air, the sine of the acceptance cone&apos;s half-angle.
       </p>
 
       <p>
@@ -46,7 +46,7 @@ export default function PhotonicsPage() {
         <InlineMath latex="\beta_1 = 1/v_g" /> (group velocity). β₂ = d²β/dω² (GVD, ps²/km) — causes pulse broadening.
         β₂ &gt; 0: normal dispersion (red faster); β₂ &lt; 0: anomalous (blue faster, solitons possible).
         Silica fiber: zero-dispersion wavelength <InlineMath latex="\lambda_{\text{ZD}} \approx 1.3\,\mu\mathrm{m}" />; standard telecom at 1.55 μm has β₂ ≈ −20 ps²/km.
-        Dispersion-shifted fiber: ZD at 1.55 μm for coherent communications.
+        Dispersion-shifted fiber: ZD at 1.55 μm so that pulses at the telecom wavelength spread less.
       </Definition>
 
       <h2>PH.2 Photonic Crystals</h2>
@@ -70,7 +70,7 @@ export default function PhotonicsPage() {
       <p>
         <strong>Defect modes</strong>: a point defect in a 2D/3D photonic crystal creates
         localized resonant modes inside the bandgap — a photonic atom.
-        A line defect creates a waveguide that routes light around sharp bends without loss.
+        A line defect creates a waveguide that routes light around sharp bends with very little loss.
         Applications: photonic crystal fibers (PCF), high-Q cavities (Q ~ 10⁶) for single-photon
         emitters, slow-light waveguides (<InlineMath latex="v_g \approx c/300" />).
       </p>
@@ -83,7 +83,7 @@ export default function PhotonicsPage() {
         </p>
         <Step label="Quarter-wave condition:"><InlineMath latex="d_{\text{GaAs}} = \lambda/(4n_{\text{GaAs}}) = 850\,\mathrm{nm}/(4\times3.6) = 59.0\,\mathrm{nm}" />. <InlineMath latex="d_{\text{AlAs}} = \lambda/(4n_{\text{AlAs}}) = 850\,\mathrm{nm}/(4\times3.0) = 70.8\,\mathrm{nm}" />. Total period: <InlineMath latex="\Lambda = d_{\text{GaAs}} + d_{\text{AlAs}} = 129.8\,\mathrm{nm}" />.</Step>
         <Step label="Reflectivity of N pairs (n₁/n₂ = AlAs/GaAs):">For N pairs with <InlineMath latex="n_s" /> = GaAs substrate: <InlineMath latex="R_N = \left[\dfrac{1 - (n_1/n_2)^{2N}(n_s/n_0)}{1 + (n_1/n_2)^{2N}(n_s/n_0)}\right]^2" />. Stop-band center: high reflectivity region. <InlineMath latex="(n_1/n_2)^{2N} = (3.0/3.6)^{2N} = 0.833^{2N}" />.</Step>
-        <Step label="Number of pairs for R = 99%:">R &gt; 0.99 requires <InlineMath latex="(n_1/n_2)^{2N} \times (n_s/n_0) \ll 1" />. For <InlineMath latex="n_s = 3.6,\ n_0 = 1" /> (air): <InlineMath latex="(3.0/3.6)^{2N} \times 3.6" /> must be small. Try N = 20: <InlineMath latex="(0.833)^{40} \times 3.6 = 6.8\times10^{-4} \times 3.6 \approx 2.4\times10^{-3}" />. <InlineMath latex="R \approx 1 - 4\times2.4\times10^{-3} \approx 99.0\%" />. N = 15 gives ~94%; N = 25 gives ~99.8%. A VCSEL (vertical-cavity surface-emitting laser) uses two 20-pair DBRs with a half-wavelength GaAs active cavity — threshold current ~1 mA, used in fiber optic transceivers and LiDAR (iPhone).</Step>
+        <Step label="Number of pairs for R = 99%:">R &gt; 0.99 requires <InlineMath latex="(n_1/n_2)^{2N} \times (n_s/n_0) \ll 1" />. For <InlineMath latex="n_s = 3.6,\ n_0 = 1" /> (air): <InlineMath latex="(3.0/3.6)^{2N} \times 3.6" /> must be small. Try N = 20: <InlineMath latex="(0.833)^{40} \times 3.6 = 6.8\times10^{-4} \times 3.6 \approx 2.4\times10^{-3}" />. <InlineMath latex="R \approx 1 - 4\times2.4\times10^{-3} \approx 99.0\%" />. N = 15 gives ~94%; N = 25 gives ~99.8%. A VCSEL (vertical-cavity surface-emitting laser) puts two such mirrors around a cavity about one wavelength long with quantum wells inside — threshold current ~1 mA, used in fiber optic transceivers and LiDAR (iPhone).</Step>
         <Step label="Stopband width:"><InlineMath latex="\Delta\lambda/\lambda = \frac{4}{\pi}\arcsin\frac{|n_1-n_2|}{n_1+n_2} \approx \frac{4}{\pi}\,\frac{|n_1-n_2|}{n_1+n_2} = \frac{4}{\pi}\,\frac{0.6}{6.6} \approx 0.115" />. Δλ ≈ 98 nm — very wide stopband useful for broadband reflectors.</Step>
       </WorkedExample>
 
@@ -121,7 +121,7 @@ export default function PhotonicsPage() {
       </p>
 
       <p>
-        <strong>Perfect lens</strong> (Veselago-Pendry, 2000): a slab of n = −1 material
+        Perfect lens (Veselago 1968, Pendry 2000): a slab of n = −1 material
         focuses both propagating and evanescent waves — potentially diffraction-unlimited
         imaging (superlens). Experimental demonstrations at microwave, infrared.
       </p>
@@ -146,10 +146,10 @@ export default function PhotonicsPage() {
       <PracticeProblems section="PH.1–PH.4 Photonics">
         <InteractiveProblem n={1}
           ask="the V-number" difficulty="easy"
-          answer={2.26} unit="" tolerance={0.05}
+          answer={2.27} unit="" tolerance={0.05}
           hints={['NA = √(n₁² − n₂²) = √(1.4677² − 1.4624²).', 'V = π d NA / λ with d = 9×10⁻⁶ m and λ = 1.55×10⁻⁶ m.']}
           problemText="A single-mode fiber has n₁ = 1.4677, n₂ = 1.4624, core diameter d = 9 μm. What is the V-number at λ = 1.55 μm?"
-          solution={<>Numerical aperture and acceptance angle: <InlineMath latex="\mathrm{NA} = n_0\sin\theta_{\text{acc}} = \sqrt{n_1^2 - n_2^2}" />. For n₀=1 (air), <InlineMath latex="\theta_{\text{acc}} = \arcsin(\mathrm{NA})" />. Standard single-mode fiber: n₁=1.4677, n₂=1.4624. <InlineMath latex="\mathrm{NA} = \sqrt{1.4677^2 - 1.4624^2} = \sqrt{0.0155} = 0.124" />. <InlineMath latex="\theta_{\text{acc}} = \arcsin(0.124) = 7.1^\circ" />. V-number at λ=1.55μm, core diameter d=9μm: V = πd×NA/λ = π×9×0.124/1.55 = 2.26. Single-mode condition V&lt;2.405: satisfied. For multimode fiber (d=50μm, NA=0.2): V = π×50×0.2/1.55 = 20.3. Number of modes ~ V²/2 ~ 206. Group delay between modes: <InlineMath latex="\Delta\tau = (n_1 - n_2)L/c" /> (modal dispersion). For 1 km: <InlineMath latex="\Delta\tau = (1.4677 - 1.4624) \times 10^3/(3\times10^8) = 5.3/(3\times10^8)\ \mathrm{s} = 17.7\ \mathrm{ns}" />, i.e. 17.7 ns/km. Limits bandwidth to ~ 28 MHz·km for multimode — why SM fiber is used for &gt;1 Gb/s transmission.</>}>
+          solution={<>Numerical aperture and acceptance angle: <InlineMath latex="\mathrm{NA} = n_0\sin\theta_{\text{acc}} = \sqrt{n_1^2 - n_2^2}" />. For n₀=1 (air), <InlineMath latex="\theta_{\text{acc}} = \arcsin(\mathrm{NA})" />. Standard single-mode fiber: n₁=1.4677, n₂=1.4624. <InlineMath latex="\mathrm{NA} = \sqrt{1.4677^2 - 1.4624^2} = \sqrt{0.0155} = 0.125" />. <InlineMath latex="\theta_{\text{acc}} = \arcsin(0.125) = 7.2^\circ" />. V-number at λ=1.55μm, core diameter d=9μm: V = πd×NA/λ = π×9×0.1246/1.55 = 2.27. Single-mode condition V&lt;2.405: satisfied. For multimode fiber (d=50μm, NA=0.2): V = π×50×0.2/1.55 = 20.3. Number of modes ~ V²/2 ~ 206. Group delay between modes: <InlineMath latex="\Delta\tau = (n_1 - n_2)L/c" /> (modal dispersion). For the multimode fiber n₁ − n₂ ≈ NA²/(2n₁) = 0.0136, so over 1 km <InlineMath latex="\Delta\tau = 0.0136 \times 10^3/(3\times10^8)\ \mathrm{s} \approx 45\ \mathrm{ns}" />. That limits the bandwidth to roughly 10 MHz·km, which is why single-mode fiber is used for long, fast links.</>}>
           Calculate the numerical aperture and V-number for a standard single-mode fiber (n₁ = 1.4677, n₂ = 1.4624, core diameter = 9 μm) at λ = 1.55 μm. Is it single-mode?
         </InteractiveProblem>
 
@@ -159,7 +159,7 @@ export default function PhotonicsPage() {
         </Problem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>SPP dispersion and propagation length: <InlineMath latex="k_{\text{SPP}} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m\varepsilon_d}{\varepsilon_m+\varepsilon_d}}" />. For Ag at λ=633nm: <InlineMath latex="\varepsilon_m = -16 + 0.6i" /> (Drude). <InlineMath latex="\varepsilon_d = 1" /> (air). <InlineMath latex="k_{\text{SPP}} = \frac{\omega}{c}\sqrt{\frac{-16+0.6i}{-15+0.6i}}" />. <InlineMath latex="\mathrm{Re}(k_{\text{SPP}}) \approx \frac{\omega}{c}\sqrt{16/15} = 1.033\,k_0" />. <InlineMath latex="\mathrm{Im}(k_{\text{SPP}})" /> determines propagation length: <InlineMath latex="L_{\text{SPP}} = 1/(2\,\mathrm{Im}\,k_{\text{SPP}})" />. Expanding to first order in <InlineMath latex="\varepsilon_m'' = \mathrm{Im}(\varepsilon_m)" />: <InlineMath latex="L_{\text{SPP}} \approx \frac{\lambda}{2\pi}\,\frac{(\varepsilon_m')^2}{\varepsilon_m''}\left(\frac{\varepsilon_m'+\varepsilon_d}{\varepsilon_m'\varepsilon_d}\right)^{3/2}" /> where <InlineMath latex="\varepsilon_m' = \mathrm{Re}(\varepsilon_m)" />. For Ag: <InlineMath latex="L \approx \frac{633\times10^{-9}}{2\pi} \times \frac{256}{0.6} \times \left(\frac{15}{16}\right)^{3/2} \approx 1.01\times10^{-7} \times 427 \times 0.91 \approx 39\,\mu\mathrm{m}" />. With measured Ag data at 633nm: L_SPP of a few tens of μm. At 1550nm: L_SPP ~ 1 mm (less Ohmic loss). Application: plasmonic waveguide chips for nanoscale light routing (subwavelength confinement, but limited propagation distance — tradeoff between confinement and loss).</>}>
+          solution={<>SPP dispersion and propagation length: <InlineMath latex="k_{\text{SPP}} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m\varepsilon_d}{\varepsilon_m+\varepsilon_d}}" />. For Ag at λ=633nm: <InlineMath latex="\varepsilon_m = -16 + 0.6i" /> (measured). <InlineMath latex="\varepsilon_d = 1" /> (air). <InlineMath latex="k_{\text{SPP}} = \frac{\omega}{c}\sqrt{\frac{-16+0.6i}{-15+0.6i}}" />. <InlineMath latex="\mathrm{Re}(k_{\text{SPP}}) \approx \frac{\omega}{c}\sqrt{16/15} = 1.033\,k_0" />. <InlineMath latex="\mathrm{Im}(k_{\text{SPP}})" /> determines propagation length: <InlineMath latex="L_{\text{SPP}} = 1/(2\,\mathrm{Im}\,k_{\text{SPP}})" />. Expanding to first order in <InlineMath latex="\varepsilon_m'' = \mathrm{Im}(\varepsilon_m)" />: <InlineMath latex="L_{\text{SPP}} \approx \frac{\lambda}{2\pi}\,\frac{(\varepsilon_m')^2}{\varepsilon_m''}\left(\frac{\varepsilon_m'+\varepsilon_d}{\varepsilon_m'\varepsilon_d}\right)^{3/2}" /> where <InlineMath latex="\varepsilon_m' = \mathrm{Re}(\varepsilon_m)" />. For Ag: <InlineMath latex="L \approx \frac{633\times10^{-9}}{2\pi} \times \frac{256}{0.6} \times \left(\frac{15}{16}\right)^{3/2} \approx 1.01\times10^{-7} \times 427 \times 0.91 \approx 39\,\mu\mathrm{m}" />. With measured Ag data at 633nm: L_SPP of a few tens of μm. At 1550nm: L_SPP ~ 1 mm (less Ohmic loss). Application: plasmonic waveguide chips for nanoscale light routing (subwavelength confinement, but limited propagation distance — tradeoff between confinement and loss).</>}>
           Derive the SPP propagation length from the imaginary part of k_SPP for silver at λ = 633 nm (ε_Ag = −16 + 0.6i). Compare to the free-space wavelength.
         </Problem>
 

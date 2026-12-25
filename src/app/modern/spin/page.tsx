@@ -130,7 +130,7 @@ export default function SpinPage() {
         </span>
         This theorem states that selection rules and relative intensities of spectral lines are
         determined entirely by angular momentum algebra, independent of the detailed dynamics.
-        It explains why electric dipole transitions require Δl = ±1, Δm = 0, ±1.
+        Together with parity, it explains why electric dipole transitions require Δl = ±1, Δm = 0, ±1.
       </Theorem>
 
       <Definition number="SP.1" title="Common Traps">
@@ -160,7 +160,7 @@ export default function SpinPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"
-          solution={<>Larmor precession: spin in magnetic field B = Bẑ. H = −γS·B = −γBS_z where γ = gμ_B/ℏ = ge/(2m). Time evolution: <InlineMath latex="|\chi(t)\rangle = e^{-iHt/\hbar}|\chi(0)\rangle" />. For |χ(0)⟩ = |+x⟩ = (|↑⟩+|↓⟩)/√2: <InlineMath latex="|\chi(t)\rangle = \left(e^{i\omega_0 t/2}|{\uparrow}\rangle + e^{-i\omega_0 t/2}|{\downarrow}\rangle\right)/\sqrt{2}" />, where ω₀ = γB. ⟨Sx(t)⟩ = (ℏ/2)cos(ω₀t), ⟨Sy(t)⟩ = −(ℏ/2)sin(ω₀t), ⟨Sz⟩ = 0. The expectation value precesses around z at the Larmor frequency ω₀ = eB/m (for electron). This is the classical Larmor precession — Ehrenfest theorem. MRI uses this precession: radio pulses flip spins; relaxation back gives the MRI signal.</>}>
+          solution={<>Larmor precession: spin in magnetic field B = Bẑ. The electron&apos;s moment points opposite to its spin, μ = −g(e/2m)S, so H = −μ·B = ω₀S_z with ω₀ = geB/(2m) ≈ eB/m. Time evolution: <InlineMath latex="|\chi(t)\rangle = e^{-iHt/\hbar}|\chi(0)\rangle" />. For |χ(0)⟩ = |+x⟩ = (|↑⟩+|↓⟩)/√2: <InlineMath latex="|\chi(t)\rangle = \left(e^{-i\omega_0 t/2}|{\uparrow}\rangle + e^{i\omega_0 t/2}|{\downarrow}\rangle\right)/\sqrt{2}" />. ⟨Sx(t)⟩ = (ℏ/2)cos(ω₀t), ⟨Sy(t)⟩ = (ℏ/2)sin(ω₀t), ⟨Sz⟩ = 0. The expectation value precesses around z at the Larmor frequency ω₀ = eB/m (for electron). This is the classical Larmor precession — Ehrenfest theorem. MRI uses the same precession for hydrogen nuclei: radio pulses flip spins; relaxation back gives the MRI signal.</>}>
           An electron spin initially in the +x direction is placed in magnetic field B = Bẑ. Find how the expectation values ⟨Sx⟩, ⟨Sy⟩, ⟨Sz⟩ evolve in time.
         </Problem>
 
@@ -170,12 +170,12 @@ export default function SpinPage() {
         </Problem>
 
         <Problem n={5} difficulty="medium"
-          solution={<>Spin-orbit fine structure for hydrogen 2p: l=1, s=1/2. j = l+s = 3/2 or j = l−s = 1/2. E_SO = ℏ²α/(2) × [j(j+1) − l(l+1) − s(s+1)] where α = ⟨1/r³⟩ × (1/2m²c²)(dV/dr). For hydrogen: ⟨1/r³⟩_(nl) = Z³/(n³ l(l+1/2)(l+1) a₀³). j=3/2 state: L·S = ℏ²(15/4−2−3/4)/2 = ℏ²/2. j=1/2 state: L·S = ℏ²(3/4−2−3/4)/2 = −ℏ². Splitting ΔE = (3/2)ℏ²α ≈ 4.5×10⁻⁵ eV. This is the 0.365 cm⁻¹ 2P₃/₂−2P₁/₂ splitting (cf. sodium D-line: 589.0 and 589.6 nm).</>}>
+          solution={<>Spin-orbit fine structure for hydrogen 2p: l=1, s=1/2. j = l+s = 3/2 or j = l−s = 1/2. E_SO = (ℏ²ξ/2)[j(j+1) − l(l+1) − s(s+1)] where ξ = (1/2m²c²)⟨(1/r)dV/dr⟩ = (e²/8πε₀m²c²)⟨1/r³⟩. For hydrogen: ⟨1/r³⟩_(nl) = Z³/(n³ l(l+1/2)(l+1) a₀³). j=3/2 state: L·S = ℏ²(15/4−2−3/4)/2 = ℏ²/2. j=1/2 state: L·S = ℏ²(3/4−2−3/4)/2 = −ℏ². Splitting ΔE = (3/2)ℏ²ξ ≈ 4.5×10⁻⁵ eV. This is the 0.365 cm⁻¹ 2P₃/₂−2P₁/₂ splitting (cf. sodium D-line: 589.0 and 589.6 nm).</>}>
           Calculate the spin-orbit fine structure splitting for the n=2 hydrogen levels. Which levels are split, and by how much?
         </Problem>
 
         <Problem n={6} difficulty="hard"
-          solution={<>Density matrix formalism: ρ = |χ⟩⟨χ| for pure state; ρ = Σ pᵢ|χᵢ⟩⟨χᵢ| for mixed. For spin-½: ρ = ½(I + ⟨σ⟩·σ) where ⟨σ⟩ is the Bloch vector. Pure state: |⟨σ⟩| = 1 (on Bloch sphere surface). Mixed state: |⟨σ⟩| &lt; 1 (inside sphere). Completely mixed (unpolarized): ρ = I/2, ⟨σ⟩ = 0 (Bloch sphere center). Time evolution: iℏ dρ/dt = [H, ρ] (von Neumann equation). Measurement: P(meas outcome a) = Tr(Πₐρ). Entanglement: for two-qubit state, Tr(ρ²_A) = 1 for separable state; Tr(ρ²_A) &lt; 1 for entangled (ρ_A = partial trace over B). Singlet: ρ_A = I/2 → Tr(ρ²_A) = 1/2 — maximally entangled.</>}>
+          solution={<>Density matrix formalism: ρ = |χ⟩⟨χ| for pure state; ρ = Σ pᵢ|χᵢ⟩⟨χᵢ| for mixed. For spin-½: ρ = ½(I + ⟨σ⟩·σ) where ⟨σ⟩ is the Bloch vector. Pure state: |⟨σ⟩| = 1 (on Bloch sphere surface). Mixed state: |⟨σ⟩| &lt; 1 (inside sphere). Completely mixed (unpolarized): ρ = I/2, ⟨σ⟩ = 0 (Bloch sphere center). Time evolution: iℏ dρ/dt = [H, ρ] (von Neumann equation). Measurement: P(meas outcome a) = Tr(Πₐρ). Entanglement: for a pure two-qubit state, Tr(ρ²_A) = 1 if it is separable and Tr(ρ²_A) &lt; 1 if it is entangled (ρ_A = partial trace over B). Singlet: ρ_A = I/2 → Tr(ρ²_A) = 1/2 — maximally entangled.</>}>
           Explain the density matrix formalism for spin-½. What is the Bloch vector? How does the density matrix distinguish pure states from mixed states and separable from entangled states?
         </Problem>
       </PracticeProblems>
@@ -186,7 +186,7 @@ export default function SpinPage() {
         'Spin-½: s = ½; eigenstates |↑⟩, |↓⟩; Pauli matrices σx, σy, σz represent spin operators.',
         'Two spin-½: j = 0 (singlet, antisymmetric) or j = 1 (triplet, symmetric). Clebsch-Gordan decomposition.',
         'Spin-orbit coupling H_SO ∝ L·S → fine structure splitting; j = l ± ½ levels have different energies.',
-        'Wigner-Eckart: selection rules (Δl=±1, Δm=0,±1) follow from angular momentum algebra alone.',
+        'Wigner-Eckart: selection rules (Δl=±1, Δm=0,±1) follow from angular momentum algebra plus parity.',
       ]} />
     </div>
   );

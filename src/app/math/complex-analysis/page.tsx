@@ -9,7 +9,7 @@ export default function ComplexAnalysisPage() {
       <div className="chapter-label">Mathematics · Upper Division</div>
       <h1>Complex Analysis</h1>
       <p className="subtitle">
-        Complex analysis is the most powerful tool in a physicist&apos;s mathematical arsenal.
+        Complex analysis is one of the most powerful tools in a physicist&apos;s mathematical arsenal.
         Contour integration evaluates impossible-looking real integrals; conformal maps solve
         2D electrostatics; analytic continuation ties together special functions.
       </p>
@@ -28,8 +28,8 @@ export default function ComplexAnalysisPage() {
 
       <p>
         A function f(z) = u(x,y) + iv(x,y) is <strong>analytic</strong> (holomorphic) at a
-        point if it is complex-differentiable in a neighborhood. The necessary and sufficient
-        condition is the <strong>Cauchy-Riemann equations</strong>:
+        point if it is complex-differentiable in a neighborhood. When the partial derivatives
+        are continuous, the necessary and sufficient condition is the <strong>Cauchy-Riemann equations</strong>:
       </p>
 
       <EqNumbered number="CA.1">∂u/∂x = ∂v/∂y &nbsp;&nbsp;&nbsp;&nbsp; ∂u/∂y = −∂v/∂x &nbsp;&nbsp;&nbsp; (Cauchy-Riemann)</EqNumbered>
@@ -69,7 +69,7 @@ export default function ComplexAnalysisPage() {
           Evaluate <InlineMath latex="I = \int_{-\infty}^{\infty} \frac{dx}{1+x^4}" />.
         </p>
         <Step label="Poles of 1/(1+z⁴):">z⁴ = −1 = e^(iπ) → z = e^(iπ/4), e^(i3π/4), e^(i5π/4), e^(i7π/4). Upper half-plane poles: z₁ = e^(iπ/4) = (1+i)/√2, z₂ = e^(i3π/4) = (−1+i)/√2.</Step>
-        <Step label="Close contour:">Take semicircle in upper half-plane. As R→∞, the arc contribution → 0 (Jordan&apos;s lemma: |z⁻⁴| → 0 fast enough).</Step>
+        <Step label="Close contour:">Take semicircle in upper half-plane. As R→∞, the arc contribution → 0 (the integrand falls off as R⁻⁴ while the arc length grows only as R).</Step>
         <Step label="Residue at z₁:">Res(z₁) = 1/(4z₁³) = z₁/(4z₁⁴) = z₁/(4×(−1)) = −z₁/4 = −(1+i)/(4√2).</Step>
         <Step label="Residue at z₂:">Res(z₂) = −z₂/4 = (1−i)/(4√2).</Step>
         <Step label="Sum of residues:">Σ Res = [−(1+i) + (1−i)]/(4√2) = −2i/(4√2) = −i/(2√2).</Step>
@@ -176,7 +176,7 @@ export default function ComplexAnalysisPage() {
       </PracticeProblems>
 
       <Takeaways items={[
-        'Cauchy-Riemann: ∂u/∂x = ∂v/∂y, ∂u/∂y = −∂v/∂x — analytic ↔ real/imaginary parts harmonic.',
+        'Cauchy-Riemann: ∂u/∂x = ∂v/∂y, ∂u/∂y = −∂v/∂x — analytic → real and imaginary parts are both harmonic.',
         'Residue theorem: ∮f dz = 2πi Σ Res — converts integrals to sums of local residues.',
         'Real integrals via contour: close in upper or lower half-plane; Jordan’s lemma kills the arc.',
         'Kramers-Kronig: causality forces Re(χ) and Im(χ) to be Hilbert transform pairs.',

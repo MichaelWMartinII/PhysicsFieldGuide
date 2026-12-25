@@ -45,8 +45,7 @@ export default function GasLawsPage() {
           source="Robert Boyle, New Experiments Physico-Mechanical."
           furtherReading={[{ label: "Robert Boyle", url: "https://en.wikipedia.org/wiki/Robert_Boyle" }]}
         >
-          Robert Boyle's air pump was built by Robert Hooke, then a twenty-three-year-old instrument maker. Together they could evacuate a glass chamber and carefully vary the pressure on a
-          trapped gas while measuring the volume. Boyle kept meticulous records, published everything including failed trials, and explicitly invited others to repeat his work. The idea
+          Robert Boyle's air pump was built by Robert Hooke, then a twenty-three-year-old instrument maker. With it they could study air at reduced pressure. For higher pressures they used a J-shaped glass tube: pouring in mercury squeezed the air trapped at the closed end, and they measured its volume at each step. Boyle kept meticulous records, published everything including failed trials, and explicitly invited others to repeat his work. The idea
           that a scientific result must be reproducible by strangers was not obvious in 1662 — Boyle helped make it a norm. The pattern PV = constant was just a regularity in his tables.
           He did not know why it was true, and he said so.
         </HistoryNote> showed that halving the volume of a gas doubles its pressure — the molecules hit the walls
@@ -103,7 +102,7 @@ export default function GasLawsPage() {
         The molar heat capacity at constant volume is C_V = (f/2)R where f is the number of degrees of freedom.
       </Theorem>
 
-      <Figure number="13.1" caption="Kinetic gas simulation. Observe Boyle's law: compress the volume (slider) while watching pressure rise. Observe Charles's law: raise temperature while watching the gas expand at constant pressure. Color = speed.">
+      <Figure number="13.1" caption="Kinetic gas simulation. Observe Boyle's law: compress the volume (slider) while watching pressure rise. Observe Gay-Lussac's law: hold the volume fixed and raise the temperature to watch the pressure climb. Color = speed.">
         <KineticGasClient />
       </Figure>
 

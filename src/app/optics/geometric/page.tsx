@@ -38,10 +38,10 @@ export default function GeometricOpticsPage() {
         source="Ibn al-Haytham, Kitab al-Manazir (Book of Optics)."
         furtherReading={[{ label: "Ibn al-Haytham", url: "https://en.wikipedia.org/wiki/Ibn_al-Haytham" }, { label: "Book of Optics", url: "https://en.wikipedia.org/wiki/Book_of_Optics" }]}
       >
-        Ibn al-Haytham — known in the medieval West as Alhazen — wrote his Book of Optics around 1011 while under house arrest in Cairo, having feigned madness to escape an impossible
+        Ibn al-Haytham — known in the medieval West as Alhazen — wrote his Book of Optics around 1011 while confined in Cairo. The traditional story is that he had feigned madness to escape an impossible
         engineering project assigned by the Caliph al-Hakim. He had seven volumes and a decade to think. He demolished the ancient Greek notion that the eye emits rays to see,
         demonstrating through careful experiment that light enters the eye rather than leaving it. He built dark rooms, controlled light sources, and studied reflection and refraction
-        with the systematic discipline of someone who understood that experiment, not authority, settles questions. His methods were recognizably scientific four centuries before Galileo.
+        with the systematic discipline of someone who understood that experiment, not authority, settles questions. His methods were recognizably scientific nearly six centuries before Galileo.
       </HistoryNote>
 
       <EqNumbered number="19.1">θ_i = θ_r</EqNumbered>
@@ -84,7 +84,7 @@ export default function GeometricOpticsPage() {
         </span>
         For glass-air (n₁=1.5, n₂=1.0): θ_c = arcsin(1/1.5) = 41.8°. This is the principle
         behind optical fiber communication: light is trapped inside the fiber by total internal
-        reflection around every bend.
+        reflection, even around gentle bends.
       </Definition>
 
       <Figure number="19.1" caption="Ray optics simulation. Refraction tab: adjust the incident angle and index n₂ to see bending and total internal reflection. Thin lens tab: principal rays show how a converging lens forms a real image. Mirror tab: concave mirror with mirror equation.">

@@ -35,7 +35,7 @@ export default function InductionPage() {
       >
         Michael Faraday had no university education and no mathematical training worth mentioning — the son of a blacksmith, he had apprenticed as a bookbinder before talking his way
         into the Royal Institution as Humphry Davy's assistant. On August 29, 1831, he wound two coils around an iron ring, connected one to a battery, and watched the galvanometer needle
-        flick only when he made or broke the circuit — not while current was steady. He spent months following that flicker. Every generator, transformer, and electric motor in the world
+        flick only when he made or broke the circuit — not while current was steady. He spent months following that flicker. Every generator and transformer in the world
         traces back to that morning in his laboratory.
       </HistoryNote>
 
@@ -98,7 +98,7 @@ export default function InductionPage() {
         This is the operating principle of the electric generator: a coil of wire rotates in
         a magnetic field, its area projected onto the field direction varies as <InlineMath latex="\cos(\omega t)" />, so{' '}
         <InlineMath latex="\Phi_B = NBA\cos(\omega t)" />, and <InlineMath latex="\varepsilon = NBA\omega\sin(\omega t)" />. The output is sinusoidal alternating current
-        (AC) — which is why the power grid runs on AC.
+        (AC), and because transformers need a changing current, AC is what most power grids carry.
       </p>
 
       <WorkedExample number="18.1" title="EMF from a Changing Magnetic Field">
@@ -108,7 +108,7 @@ export default function InductionPage() {
         </p>
         <Step label="Area:"><InlineMath latex="A = \pi r^2 = \pi(0.10)^2 = 3.14\times10^{-2}\,\mathrm{m^2}" /></Step>
         <Step label="Change in flux:"><InlineMath latex="\Delta\Phi = \Delta B\,A = (0.8 - 0.2)(3.14\times10^{-2}) = 1.885\times10^{-2}\,\mathrm{Wb}" /></Step>
-        <Step label="EMF:"><InlineMath latex="\varepsilon = -\Delta\Phi/\Delta t = -(1.885\times10^{-2})/0.5 = -0.0377\,\mathrm{V} \approx 37.7\,\mathrm{mV}" /></Step>
+        <Step label="EMF:"><InlineMath latex="\varepsilon = -\Delta\Phi/\Delta t = -(1.885\times10^{-2})/0.5 = -0.0377\,\mathrm{V} \;\Rightarrow\; |\varepsilon| = 37.7\,\mathrm{mV}" /></Step>
         <Step label="Direction:">By Lenz&apos;s law, the induced current opposes the increasing flux — it flows to create <InlineMath latex="\mathbf{B}" /> opposing the increase.</Step>
       </WorkedExample>
 
@@ -117,7 +117,7 @@ export default function InductionPage() {
         charger — works by induction. Wireless phone chargers pass an oscillating current through a transmit coil, creating
         changing flux that drives current in the receiver coil inside your phone without physical contact. Guitar pickups are
         permanent magnets wrapped in coils: a vibrating steel string changes the flux, generating the tiny signal that becomes
-        amplified sound. MRI gradient coils induce currents to encode spatial position. The motor in your washing machine, the
+        amplified sound. An MRI scanner reads its signal as the tiny voltage that turning nuclei induce in a receiver coil. The motor in your washing machine, the
         generator at a wind turbine, the alternator in a car — all electromagnetic induction. Faraday's flicker in 1831
         became the infrastructure of civilization.
       </ApplicationNote>
@@ -133,7 +133,7 @@ export default function InductionPage() {
       <EqNumbered number="18.3" latex="\varepsilon = -L\frac{dI}{dt} \qquad \text{(self-inductance)}" />
 
       <p>
-        The inductance <InlineMath latex="L" /> (in henries, <InlineMath latex="\mathrm{H} = \mathrm{V\,s/A}" />) depends only on the coil geometry. For a
+        The inductance <InlineMath latex="L" /> (in henries, <InlineMath latex="\mathrm{H} = \mathrm{V\,s/A}" />) depends only on the coil's shape, its number of turns and what its core is made of. For a
         solenoid: <InlineMath latex="L = \mu_0n^2V" />, where <InlineMath latex="n" /> is turns per meter and <InlineMath latex="V" /> is the volume. Energy stored
         in an inductor: <InlineMath latex="U = \frac{1}{2}LI^2" />.
       </p>

@@ -44,7 +44,7 @@ export default function GravitationalWavesPage() {
       <Definition number="GW.1" title="GW Polarizations">
         A GW propagating in the z-direction in TT gauge:{' '}
         <InlineMath latex="h_{\mu\nu} = h_+ e^+_{\mu\nu}\cos(kz - \omega t) + h_\times e^\times_{\mu\nu}\cos(kz - \omega t + \phi)" />{' '}
-        where <InlineMath latex="e^+ = \text{diag}(0, 1, -1, 0)/2" /> and <InlineMath latex="e^\times" /> has off-diagonal ±1/2 in xy.
+        where <InlineMath latex="e^+ = \text{diag}(0, 1, -1, 0)" /> and <InlineMath latex="e^\times" /> has 1 in its xy and yx entries.
         The plus polarization stretches x while compressing y (and vice versa), oscillating at <InlineMath latex="f_{\text{GW}}" /> (twice the orbital frequency).
         The cross polarization does the same but rotated by 45°.
       </Definition>
@@ -71,7 +71,7 @@ export default function GravitationalWavesPage() {
         <InlineMath latex="\frac{df}{dt} = \frac{96}{5}\pi^{8/3}\left(\frac{G\mathcal{M}_c}{c^3}\right)^{5/3} f^{11/3}" />{' '}
         The strain amplitude:{' '}
         <InlineMath latex="h \sim \frac{4}{r}\left(\frac{G\mathcal{M}_c}{c^2}\right)^{5/3}\left(\frac{\pi f}{c}\right)^{2/3}" />{' '}
-        At merger (Schwarzschild radius contact): <InlineMath latex="f_{\text{ISCO}} \approx \frac{c^3}{6^{3/2}\pi G M_{\text{total}}} \approx 4400\ \text{Hz} \times \frac{M_\odot}{M_{\text{total}}}" />.
+        Near merger (the last stable orbit): <InlineMath latex="f_{\text{ISCO}} \approx \frac{c^3}{6^{3/2}\pi G M_{\text{total}}} \approx 4400\ \text{Hz} \times \frac{M_\odot}{M_{\text{total}}}" />.
       </Theorem>
 
       <WorkedExample number="GW.1" title="GW150914 — First Direct Detection">
@@ -81,8 +81,8 @@ export default function GravitationalWavesPage() {
           estimated distance ~410 Mpc.
         </p>
         <Step label="Chirp mass from df/dt:">At f ≈ 100 Hz the measured local slope is df/dt ≈ 3300 Hz/s (the sweep accelerates, so the average (150−35)/0.2 ≈ 575 Hz/s badly underestimates it). M_c = (c³/G) × [(5/96) π^(−8/3) f^(−11/3) (df/dt)]^(3/5) ≈ 28.3 M_☉. This is the best-measured parameter from the inspiral phase (fractional uncertainty ~1%).</Step>
-        <Step label="Mass scale from high-frequency cutoff:">The observed high-frequency merger/ringdown near 150 Hz is not a clean Schwarzschild ISCO frequency, but it sets the compact-object mass scale. Detailed waveform matching gives initial black-hole masses ≈ 36 M_☉ and 29 M_☉, with final mass ~62 M_☉. About 3 M_☉c² ≈ 5×10⁴⁷ J was radiated in GWs over ~0.2 s. Power: ~3×10⁴⁸ W — briefly outshining all stars in the observable universe combined.</Step>
-        <Step label="Distance from strain:">h ~ 4(GM)^(5/3)(πf)^(2/3)/(c⁴ r). At f = 100 Hz, M = 28 M_☉: h ≈ 10⁻²¹ → r ≈ 410 Mpc. LIGO arm length L = 4 km; length change ΔL = h L/2 ≈ 10⁻²¹ × 4000m/2 = 2×10⁻¹⁸ m = 2 am (attometers). 1/500 of a proton radius.</Step>
+        <Step label="Mass scale from high-frequency cutoff:">The observed high-frequency merger/ringdown near 150 Hz is not a clean Schwarzschild ISCO frequency, but it sets the compact-object mass scale. Detailed waveform matching gives initial black-hole masses ≈ 36 M_☉ and 29 M_☉, with final mass ~62 M_☉. About 3 M_☉c² ≈ 5×10⁴⁷ J was radiated in GWs over ~0.2 s. Power: ~3×10⁴⁸ W on average, peaking near 4×10⁴⁹ W — briefly outshining all stars in the observable universe combined.</Step>
+        <Step label="Distance from strain:">h ~ 4(GM)^(5/3)(πf)^(2/3)/(c⁴ r). At f = 100 Hz, M = 28 M_☉: h ≈ 10⁻²¹ → r ≈ 410 Mpc. LIGO arm length L = 4 km; length change ΔL = h L/2 ≈ 10⁻²¹ × 4000m/2 = 2×10⁻¹⁸ m = 2 am (attometers). About 1/400 of a proton radius.</Step>
         <Step label="Significance:">Signal-to-noise ratio SNR ≈ 24. Detection significance: &gt; 5.1σ (false alarm rate &lt; 1 per 200,000 yr). Confirmed as two black holes — first direct observation of a binary black hole merger, and first observation of black holes with masses M &gt; 20 M_☉. Nobel Prize in Physics 2017 to Weiss, Barish, Thorne.</Step>
       </WorkedExample>
 
@@ -94,7 +94,7 @@ export default function GravitationalWavesPage() {
       </p>
 
       <p>
-        Noise sources (from high to low frequency):
+        Noise sources (from low to high frequency):
         1. <strong>Seismic noise</strong> (below ~10 Hz): ground vibrations. Mitigated by 4-stage pendulum isolation.
         2. <strong>Thermal noise</strong> (10–200 Hz): Brownian motion of mirror coatings and suspensions.
            Fused silica fibers, low-loss coatings (SiO₂/Ta₂O₅), low temperature prototypes.
@@ -104,17 +104,16 @@ export default function GravitationalWavesPage() {
       </p>
 
       <p>
-        <strong>Power recycling</strong>: mirror between laser and BS reflects light back → builds up
-        200 kW of intracavity power (from 20 W laser input). <strong>Signal recycling</strong>:
+        <strong>Power recycling</strong>: mirror between laser and BS reflects light back → helps build up hundreds of kilowatts of light in the arm cavities from tens of watts of laser input. <strong>Signal recycling</strong>:
         mirror at dark port tunes the detector's frequency response.
         Advanced LIGO sensitivity (O4): h ~ 3×10⁻²⁴/√Hz at 100 Hz,
-        horizon distance ~200 Mpc for binary neutron star mergers.
+        enough to detect binary neutron star mergers out to ~160 Mpc on average.
       </p>
 
       <h2>GW.4 Sources and Multi-Messenger Astronomy</h2>
 
       <p>
-        <strong>Binary black holes (BBH)</strong>: most numerous detections (~100+ by O3 end).
+        <strong>Binary black holes (BBH)</strong>: most numerous detections (about 90 by the end of O3, and many more since).
         No EM counterpart (BH mergers don't produce photons).{' '}
         <strong>Binary neutron stars (BNS)</strong>: GW170817 (2017) — first BNS detection.
         Simultaneous gamma-ray burst GRB170817A detected 1.7 s after merger by Fermi.
@@ -131,7 +130,7 @@ export default function GravitationalWavesPage() {
         <strong>Pulsar timing arrays</strong> (PTAs): millisecond pulsars as a GW detector.
         Nanohertz GW background (f ~ 1–100 nHz) from supermassive black hole binaries.
         First evidence (NANOGrav 2023, ~3–4σ) for GW background — new frequency window.{' '}
-        <strong>LISA</strong> (2030s): space-based, 2.5 Mkm arms, millihertz band —
+        <strong>LISA</strong> (2030s): space-based, 2.5 million km arms, millihertz band —
         targets SMBH mergers, extreme mass-ratio inspirals, stochastic GW background from inflation.
       </p>
 
@@ -146,7 +145,7 @@ export default function GravitationalWavesPage() {
 
       <PracticeProblems section="GW.1–GW.4 Gravitational Waves">
         <Problem n={1} difficulty="easy"
-          solution={<>Effect of plus-polarization GW on a ring of test masses: A GW h_+ propagating in z-direction: g_ij = diag(1+h_+cos(ωt), 1−h_+cos(ωt), 1) (TT gauge). Physical distance between two particles at (±L/2, 0, 0): Δx = ∫√g_xx dx ≈ L(1 + h_+ cos(ωt)/2). Change: δL_x = h_+ L cos(ωt)/2. Simultaneously, particles at (0, ±L/2, 0): δL_y = -h_+ L cos(ωt)/2. A ring of particles deforms elliptically: x-axis and y-axis stretch/compress alternately at frequency ω_GW (twice orbital frequency). Cross polarization (h_×): same but ring rotated 45°. The two polarizations are independent. This is the geodesic deviation equation: d²ξ^i/dτ² = −R^i_(0j0) ξ^j → linear in ξ, hence linear detector (LIGO) measures h directly. The pattern function F_+ = ½(1+cos²θ)cos(2φ), F_× = cosθ sin(2φ) gives the antenna response for source direction (θ,φ). LIGO+Virgo triangulation: timing difference at 3 detectors (max ~10 ms for Earth baseline) localizes source to sky patch.</>}>
+          solution={<>Effect of plus-polarization GW on a ring of test masses: A GW h_+ propagating in z-direction: g_ij = diag(1+h_+cos(ωt), 1−h_+cos(ωt), 1) (TT gauge). Physical distance between two particles at (±L/2, 0, 0): Δx = ∫√g_xx dx ≈ L(1 + h_+ cos(ωt)/2). Change: δL_x = h_+ L cos(ωt)/2. Simultaneously, particles at (0, ±L/2, 0): δL_y = -h_+ L cos(ωt)/2. A ring of particles deforms elliptically: x-axis and y-axis stretch/compress alternately at frequency ω_GW (twice orbital frequency). Cross polarization (h_×): same but ring rotated 45°. The two polarizations are independent. This is the geodesic deviation equation: d²ξ^i/dτ² = −R^i_(0j0) ξ^j → linear in ξ, hence linear detector (LIGO) measures h directly. The pattern function F_+ = ½(1+cos²θ)cos(2φ), F_× = cosθ sin(2φ) gives the antenna response for source direction (θ,φ). LIGO+Virgo triangulation: timing difference at 3 detectors (up to 10 ms between the LIGO sites, about 27 ms to Virgo) localizes source to sky patch.</>}>
           Describe how the plus polarization of a gravitational wave deforms a ring of test masses. What is the antenna pattern F_+ for a Michelson interferometer?
         </Problem>
 
@@ -158,7 +157,7 @@ export default function GravitationalWavesPage() {
             'Compute M = m₁+m₂ and μ = m₁m₂/M (circular result ≈ 1.6 Gyr), then multiply by (1 − e²)^(7/2) ≈ 0.19 for the orbital eccentricity e = 0.617.',
           ]}
           problemText="Derive the gravitational wave luminosity (Peters formula) for an equal-mass circular binary. Compute the merger timescale in Myr for the Hulse-Taylor pulsar (m₁ = 1.44 M☉, m₂ = 1.39 M☉, a₀ = 1.95×10⁹ m, eccentricity e = 0.617, using the approximate factor (1 − e²)^(7/2))."
-          solution={<>Quadrupole radiation from a binary: masses m₁ = m₂ = M/2 in circular orbit of separation a. Orbital frequency Ω² = G M/a³ (Kepler). Reduced mass μ = M/4. Quadrupole moment tensor I_ij: using center-of-mass frame, I_xx = μa²cos²(Ωt), I_yy = μa²sin²(Ωt), I_xy = μa²sin(Ωt)cos(Ωt). ...I_ij (third derivative) has amplitude ~ μa²Ω³. Power: P = (32/5)(G⁴/c⁵)(M³μ²/a⁵) (Peters formula). For equal masses m₁=m₂=m: M=2m, μ=m/2. P = (32/5)(G⁴/c⁵)(m/2)²(2m)³/a⁵ = (64/5)(G⁴m⁵/(a⁵c⁵)). Energy E = -GMμ/(2a) = -G m²/(2a). ȧ = -P/(dE/da) → ȧ = -(64/5)(G³M²μ)/(c⁵a³). Integration: a⁴ decreases → merger time t_merger = 5a₀⁴c⁵/(256 G³ M²μ). For Hulse-Taylor pulsar (m₁=1.44 M_☉, m₂=1.39 M_☉, a₀ = 1.95×10⁹ m): circular-orbit formula gives ≈ 1.6 Gyr; its high eccentricity (e = 0.617) speeds the decay by ≈ (1 − e²)^(7/2) ≈ 0.19, so t_merger ≈ 300 Myr. Measured orbital decay rate ȧ agrees with GR to 0.13% — indirect Nobel (1993) for Hulse and Taylor.</>}>
+          solution={<>Quadrupole radiation from a binary: masses m₁ = m₂ = M/2 in circular orbit of separation a. Orbital frequency Ω² = G M/a³ (Kepler). Reduced mass μ = M/4. Quadrupole moment tensor I_ij: using center-of-mass frame, I_xx = μa²cos²(Ωt), I_yy = μa²sin²(Ωt), I_xy = μa²sin(Ωt)cos(Ωt). ...I_ij (third derivative) has amplitude ~ μa²Ω³. Power: P = (32/5)(G⁴/c⁵)(M³μ²/a⁵) (Peters formula). For equal masses m₁=m₂=m: M=2m, μ=m/2. P = (32/5)(G⁴/c⁵)(m/2)²(2m)³/a⁵ = (64/5)(G⁴m⁵/(a⁵c⁵)). Energy E = -GMμ/(2a) = -G m²/(2a). ȧ = -P/(dE/da) → ȧ = -(64/5)(G³M²μ)/(c⁵a³). Integration: a⁴ decreases → merger time t_merger = 5a₀⁴c⁵/(256 G³ M²μ). For Hulse-Taylor pulsar (m₁=1.44 M_☉, m₂=1.39 M_☉, a₀ = 1.95×10⁹ m): circular-orbit formula gives ≈ 1.6 Gyr; its high eccentricity (e = 0.617) speeds the decay by ≈ (1 − e²)^(7/2) ≈ 0.19, so t_merger ≈ 300 Myr. Measured orbital decay rate ȧ agrees with GR to 0.13% — the first, indirect evidence for gravitational waves. Hulse and Taylor won the 1993 Nobel Prize for discovering the pulsar.</>}>
           Derive the gravitational wave luminosity (Peters formula) for an equal-mass circular binary. Compute the merger timescale for the Hulse-Taylor pulsar.
         </InteractiveProblem>
 
@@ -175,7 +174,7 @@ export default function GravitationalWavesPage() {
         </InteractiveProblem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>LIGO quantum noise and the SQL: Shot noise (photon counting): fluctuation in photon number δN ~ √N where N = P_circ T/ℏω. Phase error: δφ = 1/√N. Strain noise: h_shot = δφ × (λ/(4πL)) = c/(4πL) × √(ℏω/P_circ). Radiation pressure (back-action): force fluctuation δF ~ √(P/c) × (2ℏω/(c λ)) per photon... F_rad = 2P/c on mirror, δF_rad = √(2ℏωP/c²). Position noise: δx_rad = δF/(m ω²) for a free mirror at frequency ω_signal. Strain: h_rad = 2δx_rad/L = (2/(Lω²))√(2ℏωP/(mc²)). SQL: minimize h_total = √(h_shot² + h_rad²) over P: dh_total/dP = 0 → P_SQL = mω²Lc²/(4). h_SQL = √(8ℏ/(mω²L²)). For LIGO (m = 40 kg, L = 4 km, f = 100 Hz): h_SQL = √(8×1.055×10⁻³⁴/(40×(2π×100)²×(4000)²)) = √(8.44×10⁻³⁴/2.53×10¹⁴) = √(3.34×10⁻⁴⁸) ≈ 1.8×10⁻²⁴ /√Hz — within a factor of ~2 of current LIGO sensitivity at 100 Hz. To go below SQL: use frequency-dependent squeezing (different squeeze angle at different frequencies): inject phase-squeezed at low f (beat RA noise), amplitude-squeezed at high f (beat shot noise). Achieved via filter cavity (300 m in LIGO). O4 squeezing: ~6 dB in current band.</>}>
+          solution={<>LIGO quantum noise and the SQL: Shot noise (photon counting): fluctuation in photon number δN ~ √N where N = P_circ T/ℏω. Phase error: δφ = 1/√N. Write ω₀ for the laser frequency and ω for the signal frequency; factors of order one are dropped. Strain noise per √Hz: h_shot ≈ (c/2ω₀L)√(ℏω₀/P), which falls as the power rises. Radiation pressure (back-action): each photon kicks the mirror by 2ℏω₀/c, so the random force is δF ≈ (2/c)√(ℏω₀P). A free mirror responds with δx = δF/(mω²), giving h_rad ≈ (2/(mω²Lc))√(ℏω₀P), which grows with the power. Their product, ℏ/(mω²L²), does not depend on P, so the total is smallest where the two are equal: P_SQL ≈ mω²c²/(4ω₀). Keeping all the factors for the full interferometer gives h_SQL = √(8ℏ/(mω²L²)). For LIGO (m = 40 kg, L = 4 km, f = 100 Hz): h_SQL = √(8×1.055×10⁻³⁴/(40×(2π×100)²×(4000)²)) = √(8.44×10⁻³⁴/2.53×10¹⁴) = √(3.34×10⁻⁴⁸) ≈ 1.8×10⁻²⁴ /√Hz — within a factor of ~2 of current LIGO sensitivity at 100 Hz. To go below SQL: use frequency-dependent squeezing (different squeeze angle at different frequencies): squeeze the light&apos;s amplitude at low f (to beat radiation pressure noise) and its phase at high f (to beat shot noise). Achieved via filter cavity (300 m in LIGO). O4 squeezing: ~6 dB in current band.</>}>
           Derive the standard quantum limit (SQL) for a gravitational wave detector by balancing shot noise and radiation pressure noise. How does squeezed light injection help LIGO surpass the SQL?
         </Problem>
       </PracticeProblems>

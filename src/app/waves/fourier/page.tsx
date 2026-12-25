@@ -38,7 +38,7 @@ export default function FourierPage() {
           sourceUrl="https://commons.wikimedia.org/wiki/File:Fourier_-_Th%C3%A9orie_analytique_de_la_chaleur,_1822.djvu"
           furtherReading={[{ label: "Joseph Fourier", url: "https://en.wikipedia.org/wiki/Joseph_Fourier" }]}
         >
-          Joseph Fourier submitted his heat-flow paper to the French Academy of Sciences in 1807. The judges — Lagrange, Laplace, and Legendre among them — rejected it. The mathematics
+          Joseph Fourier submitted his heat-flow paper to the French Academy of Sciences in 1807. The judges — Lagrange, Laplace, Monge and Lacroix — would not publish it. The mathematics
           was not rigorous enough, they said, and the claim that any function could be written as a sum of sines seemed almost certainly wrong. Fourier spent fifteen years refining the
           work before it appeared as a book in 1822. The Fourier transform is now the most widely used mathematical tool in applied science — signal processing, quantum mechanics, image
           compression, medical imaging — all descended from a rejected paper about how iron rods cool.
@@ -74,13 +74,13 @@ export default function FourierPage() {
         When a Fourier series approximates a function with a jump discontinuity, the partial sums
         overshoot by approximately 9% of the jump height near the discontinuity — and this overshoot
         persists no matter how many terms are added; it just becomes narrower. This is the{' '}
-        <strong>Gibbs phenomenon</strong>, discovered in 1899.
+        <strong>Gibbs phenomenon</strong>, explained by J. Willard Gibbs in 1899
+        (Henry Wilbraham had spotted it in 1848).
       </p>
 
       <p>
         It reflects a deep truth: a uniformly convergent series cannot converge to a discontinuous function.
-        The Fourier series converges in the <em>mean square</em> sense (minimum total error), not pointwise
-        at the discontinuity. This distinction matters in signal processing (ringing artifacts in audio
+        The Fourier series still converges: at every ordinary point it approaches the function, at the jump it settles on the midpoint, and the total squared error shrinks to zero. What fails is uniform convergence near the jump. This distinction matters in signal processing (ringing artifacts in audio
         and image compression) and in solving PDEs with discontinuous boundary conditions.
       </p>
 
@@ -154,30 +154,30 @@ export default function FourierPage() {
       </Definition>
 
       <PracticeProblems section="F.1–F.4 Fourier Analysis">
-        <InteractiveProblem n={0} difficulty="easy"
+        <InteractiveProblem n={1} difficulty="easy"
           answer={0.577} unit="" tolerance={0.02}
           hints={['RMS² = (1/2π)∫(x/π)² dx, integrated from −π to π. Compute the integral then take the square root.']}
           problemText="For the sawtooth wave f(x) = x/π on −π < x < π, compute its RMS value. (RMS² = (1/2π)∫f(x)²dx.)"
-          solution={<><InlineMath latex="\frac{1}{2\pi}\int_{-\pi}^{\pi}\left(\frac{x}{\pi}\right)^2 dx = \frac{1}{2\pi}\cdot\frac{1}{\pi^2}\cdot\frac{2\pi^3}{3} = \frac{1}{3}" />. RMS = √(1/3) = <strong>0.577</strong>. This equals what Parseval&apos;s theorem gives from summing |bₙ|² of the Fourier series.</>}>
+          solution={<><InlineMath latex="\frac{1}{2\pi}\int_{-\pi}^{\pi}\left(\frac{x}{\pi}\right)^2 dx = \frac{1}{2\pi}\cdot\frac{1}{\pi^2}\cdot\frac{2\pi^3}{3} = \frac{1}{3}" />. RMS = √(1/3) = <strong>0.577</strong>. Parseval check: with bₙ = ±2/(nπ), ½Σbₙ² = ½(4/π²)(π²/6) = 1/3 ✓.</>}>
           Compute the RMS value of the sawtooth wave f(x) = x/π on −π &lt; x &lt; π using the definition (1/2π)∫f(x)²dx, and verify using Parseval&apos;s theorem.
         </InteractiveProblem>
 
-        <Problem n={1} difficulty="easy"
+        <Problem n={2} difficulty="easy"
           solution={<>Sawtooth wave f(x) = x/π for −π &lt; x &lt; π. It is an odd function, so aₙ=0. <InlineMath latex="b_n = \frac{1}{\pi}\int_{-\pi}^{\pi}\frac{x}{\pi}\sin(nx)\,dx = \frac{2}{\pi}\int_0^{\pi}\frac{x}{\pi}\sin(nx)\,dx" />. Integration by parts: <InlineMath latex="= \frac{2}{\pi^2}\left[-\frac{x\cos(nx)}{n} + \frac{\sin(nx)}{n^2}\right]_0^{\pi} = \frac{2}{\pi^2}\left(-\frac{\pi\cos(n\pi)}{n}\right) = -\frac{2}{n\pi}\cos(n\pi) = \frac{2}{n\pi}(-1)^{n+1}" />. f(x) = (2/π)[sin x − sin(2x)/2 + sin(3x)/3 − …]</>}>
           Find the Fourier sine series of f(x) = x/π on −π &lt; x &lt; π (the sawtooth wave).
         </Problem>
 
-        <Problem n={2} difficulty="medium"
+        <Problem n={3} difficulty="medium"
           solution={<>The Fourier transform of f(x) = e^(−a|x|) (a &gt; 0): <InlineMath latex="\hat F(k) = \int_{-\infty}^{\infty} e^{-a|x|}e^{-ikx}\,dx = \int_{-\infty}^{0} e^{ax}e^{-ikx}\,dx + \int_{0}^{\infty} e^{-ax}e^{-ikx}\,dx = \frac{1}{a-ik} + \frac{1}{a+ik} = \frac{2a}{a^2+k^2}" />. This is a Lorentzian. Wider in x (small a) → narrower in k (sharp peak). Narrower in x (large a) → broader in k. This is Fourier uncertainty directly.</>}>
           Find the Fourier transform F̂(k) of f(x) = e^(−a|x|) for a {'>'} 0. How does the width of f in x relate to the width of F̂ in k?
         </Problem>
 
-        <Problem n={3} difficulty="medium"
+        <Problem n={4} difficulty="medium"
           solution={<>The convolution theorem: if h = f * g (convolution), then Ĥ(k) = F̂(k)Ĝ(k). Application: solving the inhomogeneous ODE y'' + y = f(x) by Fourier transform: (−k²+1)Ŷ = F̂ → Ŷ = F̂/(1−k²). Inverse transform gives y(x) = ∫ f(τ) G(x−τ)dτ where G is the Green&apos;s function (inverse FT of 1/(1−k²)).</>}>
           State the convolution theorem for Fourier transforms. Show how it can be used to solve the ODE y'' + y = f(x).
         </Problem>
 
-        <Problem n={4} difficulty="hard"
+        <Problem n={5} difficulty="hard"
           solution={<>Heisenberg uncertainty from Fourier: for any function f(x) normalized so ∫|f|²dx=1, define ψ=f and its FT ψ̂. Then (Δx)²(Δk)² ≥ 1/4 (Robertson inequality). In QM: p = ℏk so Δp = ℏΔk → ΔxΔp ≥ ℏ/2. The Gaussian f(x) = e^(−x²/4σ²) achieves the minimum: Δx=σ, Δk=1/(2σ), ΔxΔk = 1/2. So a Gaussian wavepacket is the minimum uncertainty state. Any other shape has larger ΔxΔp.</>}>
           Derive the Heisenberg uncertainty relation ΔxΔp ≥ ℏ/2 from the Fourier uncertainty principle. Which wavefunction shape achieves the minimum uncertainty?
         </Problem>

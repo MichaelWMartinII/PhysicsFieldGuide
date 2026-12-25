@@ -53,7 +53,7 @@ export default function WavePropertiesPage() {
       <h2>9.2 The Wave Equation</h2>
 
       <p>
-        All waves satisfy the wave equation — a second-order partial differential equation that
+        The simplest waves, those that keep their shape as they travel, satisfy the wave equation — a second-order partial differential equation that
         relates the spatial and temporal second derivatives of displacement:
       </p>
 
@@ -70,7 +70,7 @@ export default function WavePropertiesPage() {
         >
           The vibrating-string controversy of the 1740s and 1750s reads like a mathematical dispute of the highest order. D'Alembert, Euler, Daniel Bernoulli, and Lagrange — some
           of the greatest mathematicians alive — argued fiercely about which functions could describe a plucked string. Bernoulli said any shape was a sum of sines. Euler and d'Alembert
-          thought this was obviously wrong and said so at length. The dispute was not resolved in their lifetimes; Fourier's 1822 proof eventually vindicated Bernoulli. The argument
+          thought this was obviously wrong and said so at length. The dispute was not resolved in their lifetimes; Fourier's work of 1822, made rigorous by Dirichlet in 1829, eventually vindicated Bernoulli. The argument
           forced mathematicians to clarify what a function even is.
         </HistoryNote>: Newton&apos;s second law applied to an elastic medium. The wave speed v depends on the medium:
       </p>
@@ -79,7 +79,7 @@ export default function WavePropertiesPage() {
 
       <p>
         where <InlineMath latex="F_T" /> is string tension, μ is linear mass density, B is bulk modulus, and ρ is density.
-        Note: wave speed in a medium is a property of that medium, not of frequency.
+        For these waves the speed is set by the medium, not by the frequency. (When speed does depend on frequency, the wave is called dispersive. Light in glass is an example.)
       </p>
 
       <h2>9.3 Standing Waves</h2>
@@ -120,7 +120,7 @@ export default function WavePropertiesPage() {
         <Step label="Fundamental (n=1):">f₁ = v/(2L) = 400/(2 × 0.65) = <strong>307.7 Hz</strong> ≈ E♭₄ note</Step>
         <Step label="Second harmonic (n=2):">f₂ = 2f₁ = <strong>615 Hz</strong> ≈ E♭₅</Step>
         <Step label="Third harmonic (n=3):">f₃ = 3f₁ = <strong>923 Hz</strong></Step>
-        <Step label="Note:">The harmonics are integer multiples of the fundamental — this is what gives musical instruments their timbre.</Step>
+        <Step label="Note:">The harmonics are integer multiples of the fundamental. How strongly each one sounds is what gives an instrument its timbre.</Step>
       </WorkedExample>
 
       <h2>9.4 Wave Interference</h2>
@@ -130,7 +130,7 @@ export default function WavePropertiesPage() {
         the individual displacements. This is the <strong>superposition principle</strong>.
       </p>
 
-      <Figure number="9.2" caption="Two-source interference pattern. Blue = constructive (waves in phase), Red = destructive (waves out of phase). Adjust phase difference to see the pattern invert.">
+      <Figure number="9.2" caption="Two-source interference pattern. Blue = displacement up, red = displacement down. Along the lines that stay dark, the two waves cancel. Adjust phase difference to see the pattern invert.">
         <WaveInterference />
       </Figure>
 
@@ -180,7 +180,7 @@ export default function WavePropertiesPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>Standing wave on string: y = 2A sin(kx) cos(ωt). Velocity: ∂y/∂t = −2Aω sin(kx) sin(ωt). At a node (kx = nπ): y = 0 always, velocity = 0 always — no motion. At an antinode (kx = (2n+1)π/2): y_max = 2A (max displacement), but v_max = 2Aω (max velocity) occurs when cos(ωt) = 0 (when displacement is zero). Antinodes have maximum amplitude but KE and PE alternate — just like a simple harmonic oscillator.</>}>
+          solution={<>Standing wave on string: y = 2A sin(kx) cos(ωt). Velocity: ∂y/∂t = −2Aω sin(kx) sin(ωt). At a node (kx = nπ): y = 0 always, velocity = 0 always — no motion. At an antinode (kx = (2n+1)π/2): y_max = 2A (max displacement), but v_max = 2Aω (max velocity) occurs when cos(ωt) = 0 (when displacement is zero). So kinetic energy is greatest when cos(ωt) = 0 and the string is momentarily flat; potential energy is greatest when cos(ωt) = ±1 and the string is at its extremes. The two alternate, just as in a simple harmonic oscillator.</>}>
           Analyze the energy distribution in a standing wave. Where are the nodes and antinodes of displacement? Of velocity? At what phase in the oscillation does a standing wave have maximum kinetic energy vs maximum potential energy?
         </Problem>
       </PracticeProblems>

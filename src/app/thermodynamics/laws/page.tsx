@@ -97,7 +97,7 @@ export default function LawsPage() {
         <span style={{ display: 'block', textAlign: 'center', marginTop: '0.5rem', fontStyle: 'italic' }}>
           <InlineMath latex="\Delta S_{\text{total}} \ge 0" />
         </span>
-        Equality holds for reversible (quasi-static) processes. All real processes are irreversible
+        Equality holds only for reversible processes. All real processes are irreversible
         and increase the total entropy of the universe.
       </Theorem>
 
@@ -156,7 +156,7 @@ export default function LawsPage() {
         irreversibilities. Batteries are different. They turn chemical energy straight into electrical work, so they are not
         heat engines and the Carnot limit does not apply to them. That is one reason an electric car wastes far less energy than
         a petrol one. The second law still takes a cut: pushing current through a battery&apos;s internal resistance is
-        irreversible, which is why phones warm up in use and fast charging heats an EV battery. Refrigerators and heat pumps run the Carnot cycle in reverse — their
+        irreversible, which is why phones warm up in use and fast charging heats an EV battery. Refrigerators and heat pumps are heat engines run in reverse — their
         coefficient of performance is bounded by the same temperature ratio. Every cooling system design is a negotiation
         with thermodynamics.
       </ApplicationNote>

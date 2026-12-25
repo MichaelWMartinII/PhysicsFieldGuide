@@ -68,8 +68,7 @@ export default function IrreversiblePage() {
       <EqNumbered number="IR.5" latex="L_{ij} = L_{ji} \qquad \text{(Onsager reciprocal relations)}" />
 
       <p>
-        These relate thermoelectric effects: the Seebeck effect (heat flow drives electric
-        current) and the Peltier effect (electric current drives heat flow) have coefficients
+        These relate thermoelectric effects: the Seebeck effect (a temperature difference drives electric current) and the Peltier effect (electric current drives heat flow) have coefficients
         related by L₁₂ = L₂₁. The proof uses time-reversal symmetry of microscopic dynamics.
         Onsager won the 1968 Nobel Prize for this fundamental result.
       </p>
@@ -129,8 +128,7 @@ export default function IrreversiblePage() {
         </span>
         The same friction (η) that dissipates energy also drives the random kicks (Brownian
         motion) that diffuse particles. This fundamental relation extends to: Johnson-Nyquist
-        noise ⟨V²⟩ = 4k_B T R (thermal noise in resistor R), Wiener-Khinchin (power spectrum
-        of fluctuations = dissipative part of response), and quantum version (zero-point
+        noise ⟨V²⟩ = 4k_B T R per hertz of bandwidth (thermal noise in resistor R), the general theorem of Callen and Welton (spectrum of fluctuations ∝ dissipative part of response), and its quantum version (zero-point
         fluctuations at T=0).
       </Theorem>
 
@@ -144,7 +142,7 @@ export default function IrreversiblePage() {
       </Definition>
 
       <PracticeProblems section="IR.1–IR.4 Irreversible Processes">
-        <InteractiveProblem n={0} difficulty="easy"
+        <InteractiveProblem n={1} difficulty="easy"
           answer={44.0} unit="μm²/s" tolerance={0.03}
           hints={['Einstein-Stokes: D = k_B T/(6πηR). Use k_B = 1.381×10⁻²³ J/K, η = 10⁻³ Pa·s, R = 5×10⁻⁹ m, T = 300 K. Convert m²/s → μm²/s by multiplying by 10¹².']}
           problemText="Using the Einstein-Stokes relation D = k_B T/(6πηR), find the diffusion coefficient (in μm²/s) of a protein with Stokes radius R = 5 nm in water (η = 10⁻³ Pa·s) at T = 300 K."
@@ -152,22 +150,22 @@ export default function IrreversiblePage() {
           Use the Einstein-Stokes relation D = k_B T/(6πηR) to find the diffusion coefficient (in μm²/s) of a protein with Stokes radius R = 5 nm in water (η = 10⁻³ Pa·s) at T = 300 K.
         </InteractiveProblem>
 
-        <Problem n={1} difficulty="easy"
-          solution={<>Fick&apos;s law 1D: J = −D dn/dx. Steady state: d²n/dx² = 0 → n = n₁ + (n₂−n₁)x/L. J = D(n₁−n₂)/L. For O₂ across a cell membrane: L = 10 nm, <InlineMath latex="D_{\text{O}_2} = 10^{-9}\ \text{m}^2/\text{s}" /> (in water), Δn = 10¹⁸ m⁻³ (dissolved O₂ gradient). J = 10⁻⁹ × 10¹⁸/10⁻⁸ = 10¹⁷ molecules/m²/s = 1.7×10⁻⁷ mol/m²/s. For cell area 100 μm² = 10⁻¹⁰ m²: flux = 1.7×10⁻⁷ × 10⁻¹⁰ = 1.7×10⁻¹⁷ mol/s = about 10⁷ O₂ molecules/s. Typical cell consumes 10⁹ ATP/s, requiring ~10⁸ O₂/s → at this small a concentration difference diffusion falls about 10× short; real dissolved-O₂ gradients are much larger, which is why diffusion suffices for small cells. Large cells (neurons) need active transport (hemoglobin).</>}>
+        <Problem n={2} difficulty="easy"
+          solution={<>Fick&apos;s law 1D: J = −D dn/dx. Steady state: d²n/dx² = 0 → n = n₁ + (n₂−n₁)x/L. J = D(n₁−n₂)/L. For O₂ across a cell membrane: L = 10 nm, <InlineMath latex="D_{\text{O}_2} = 10^{-9}\ \text{m}^2/\text{s}" /> (in water), Δn = 10¹⁸ m⁻³ (dissolved O₂ gradient). J = 10⁻⁹ × 10¹⁸/10⁻⁸ = 10¹⁷ molecules/m²/s = 1.7×10⁻⁷ mol/m²/s. For cell area 100 μm² = 10⁻¹⁰ m²: flux = 1.7×10⁻⁷ × 10⁻¹⁰ = 1.7×10⁻¹⁷ mol/s = about 10⁷ O₂ molecules/s. Typical cell consumes 10⁹ ATP/s, requiring ~10⁸ O₂/s → at this small a concentration difference diffusion falls about 10× short; real dissolved-O₂ gradients are much larger, which is why diffusion suffices for small cells. Over millimeters it is hopeless, which is why large animals need blood and hemoglobin.</>}>
           Apply Fick&apos;s law to find the oxygen flux across a cell membrane 10 nm thick, given a concentration difference of 10¹⁸ m⁻³. Is passive diffusion adequate for cell respiration?
         </Problem>
 
-        <Problem n={2} difficulty="medium"
+        <Problem n={3} difficulty="medium"
           solution={<>Peltier cooler: current I flows through Bi₂Te₃ junctions. Seebeck S ≈ 200 μV/K. Thermal conductance K = κA/L. Heat pumped: <InlineMath latex="\dot{Q}_{\text{Peltier}} = S\, T_{\text{cold}}\, I" />. Joule heating (returned to cold side): <InlineMath latex="\dot{Q}_{\text{Joule}} = I^2 R/2" />. Net cooling: <InlineMath latex="\dot{Q}_{\text{cool}} = S\, T_{\text{cold}}\, I - I^2 R/2 - K(T_{\text{hot}} - T_{\text{cold}})" />. Optimize I: <InlineMath latex="d\dot{Q}_{\text{cool}}/dI = 0 \to I_{\text{opt}} = S\, T_{\text{cold}}/R" />. At optimum: <InlineMath latex="\dot{Q}_{\text{cool}} = S^2 T_{\text{cold}}^2/(2R) - K\Delta T" />. COP = <InlineMath latex="\dot{Q}_{\text{cool}}/P_{\text{elec}}" /> (<InlineMath latex="P = S I_{\text{opt}} \Delta T + I_{\text{opt}}^2 R" />). Maximum temperature difference: <InlineMath latex="\Delta T_{\max} = Z T_{\text{cold}}^2/2" /> where <InlineMath latex="Z = S^2/(RK) = S^2\sigma/\kappa" /> (figure of merit). For ZT = 1 at room temperature (Z = 1/300 K⁻¹) with the hot side at 300 K, solving ΔT = Z(300 K − ΔT)²/2 gives <InlineMath latex="\Delta T_{\max} \approx 80\ \text{K}" /> — can cool to about −53°C from room temperature. Higher ZT = better cooling; goal is ZT&gt;3 for competitive refrigerators.</>}>
           Analyze a Peltier cooler: find the optimal current for maximum cooling power and the maximum achievable temperature difference in terms of ZT.
         </Problem>
 
-        <Problem n={3} difficulty="medium"
-          solution={<>Brownian motion simulation: ⟨r²⟩ = 6Dt. For glucose molecule (R≈5Å) in water at 37°C: D = k_B T/(6πηR) = 1.38×10⁻²³×310/(6π×10⁻³×5×10⁻¹⁰) = 4.28×10⁻²¹/9.42×10⁻¹² = 4.5×10⁻¹⁰ m²/s. rms displacement in 1s: √(6×4.5×10⁻¹⁰×1) = 52 μm. In 1ms: 1.6 μm. In 1μs: 52 nm. Glucose diffuses across a 1 μm cell in ~1ms — very fast! But for a protein (R≈5nm): D = 4.5×10⁻¹¹ m²/s → 1 μm takes ~10ms. The cell uses active transport (motor proteins) for molecules that diffuse too slowly, especially in axons where the cell body is meters away.</>}>
+        <Problem n={4} difficulty="medium"
+          solution={<>Brownian motion simulation: ⟨r²⟩ = 6Dt. For glucose molecule (R≈5Å) in water at 37°C: D = k_B T/(6πηR) = 1.38×10⁻²³×310/(6π×10⁻³×5×10⁻¹⁰) = 4.28×10⁻²¹/9.42×10⁻¹² = 4.5×10⁻¹⁰ m²/s. rms displacement in 1s: √(6×4.5×10⁻¹⁰×1) = 52 μm. In 1ms: 1.6 μm. In 1μs: 52 nm. Glucose diffuses across a 1 μm cell in ~1ms — very fast! But for a protein (R≈5nm): D = 4.5×10⁻¹¹ m²/s → 1 μm takes ~10ms. The cell uses active transport (motor proteins) for molecules that diffuse too slowly, especially in axons where the cell body can be a meter away.</>}>
           Calculate the diffusion coefficient of glucose (radius 0.5 nm) in water at 37°C using the Einstein-Stokes relation. How long to diffuse across a 1 μm cell?
         </Problem>
 
-        <Problem n={4} difficulty="hard"
+        <Problem n={5} difficulty="hard"
           solution={<>Johnson-Nyquist noise: thermal fluctuations in resistor R at temperature T. By FDT: S_V(f) = 4k_B T R (power spectral density, V²/Hz). Mean-square voltage: ⟨V²⟩ = 4k_B T R×Δf (over bandwidth Δf). For R=1kΩ, T=300K, Δf=1MHz: <InlineMath latex="V_{\text{rms}}" /> = √(4×1.38×10⁻²³×300×10³×10⁶) = √(1.66×10⁻¹¹) = 4.1 μV. Signal-to-noise: if signal V_s ≫ 4.1 μV. Derivation: model resistor as Langevin equation. Current fluctuation dI/dt = −(R/L)I + ξ(t) where ξ is white noise. In steady state: ⟨I²⟩ = k_B T/L (equipartition). Voltage noise: S_V = 4k_B T R. Quantum version at low T: S_V = 2ℏωR coth(ℏω/2k_B T) — at T=0: S_V = 2ℏωR ≠ 0 (zero-point fluctuations). Quantum noise sets the fundamental limit for amplifiers.</>}>
           Derive the Johnson-Nyquist noise voltage ⟨V²⟩ = 4k_B T RΔf from the fluctuation-dissipation theorem. What is the rms noise voltage for a 1 kΩ resistor at room temperature in 1 MHz bandwidth?
         </Problem>

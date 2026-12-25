@@ -10,7 +10,7 @@ export default function MomentumPage() {
     <div className="chapter">
       <div className="chapter-label" style={{ color: 'var(--def-accent)' }}>Classical Mechanics · Chapter 5</div>
       <h1>Momentum &amp; Collisions</h1>
-      <p className="subtitle">Momentum is the most conserved quantity in mechanics — it&apos;s conserved even when energy is not, even across relativity.</p>
+      <p className="subtitle">Momentum is the most conserved quantity in mechanics — it is conserved even in collisions that turn kinetic energy into heat, and it survives into relativity.</p>
 
       <Prerequisites items={["Newton's laws", 'Vectors', 'Energy concepts (helpful)']} />
 
@@ -60,7 +60,7 @@ export default function MomentumPage() {
           <InlineMath latex="p_{\text{total}} = \sum m_i v_i = \text{const.}" /> &nbsp;&nbsp;&nbsp; (when <InlineMath latex="F_{\text{external}} = 0" />)
         </span>
         This follows directly from Newton&apos;s third law: internal forces come in equal-and-opposite pairs
-        and cancel in the total. Conservation of momentum holds even when energy is not conserved.
+        and cancel in the total. Conservation of momentum holds even when kinetic energy is not conserved.
       </Theorem>
 
       <h2>5.2 Collisions and Coefficient of Restitution</h2>
@@ -71,7 +71,7 @@ export default function MomentumPage() {
       </p>
 
       <ul>
-        <li><strong>Elastic (e = 1):</strong> KE is conserved. Microscopic collisions (billiard balls at low speed, atomic collisions) are approximately elastic.</li>
+        <li><strong>Elastic (e = 1):</strong> KE is conserved. Collisions between atoms are often exactly elastic, and hard objects such as billiard balls come close.</li>
         <li><strong>Perfectly inelastic (e = 0):</strong> Objects stick together. Maximum KE loss consistent with momentum conservation.</li>
         <li><strong>Partially inelastic (0 &lt; e &lt; 1):</strong> Most real macroscopic collisions. KE is lost to heat, sound, deformation.</li>
       </ul>
@@ -148,7 +148,7 @@ export default function MomentumPage() {
       </PracticeProblems>
 
       <Takeaways items={[
-        'Momentum p = mv is always conserved in an isolated system — even when energy is not.',
+        'Momentum p = mv is always conserved in an isolated system — even when kinetic energy is not.',
         'Impulse J = Δp = F_avg Δt; increasing collision time reduces peak force (airbags, crumple zones).',
         'Elastic (e=1): KE conserved. Perfectly inelastic (e=0): objects stick. Most real collisions are in between.',
         'For equal-mass elastic collisions, velocities are exchanged — the basis of Newton\'s cradle.',

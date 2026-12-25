@@ -37,7 +37,7 @@ export default function ProbabilityPage() {
           <strong>Maxwell-Boltzmann:</strong> <InlineMath latex="f(v) = 4\pi n \left(\dfrac{m}{2\pi k_B T}\right)^{3/2} v^2\, e^{-mv^2/(2k_B T)}" />. Speed distribution of ideal gas molecules.
         </span>
         <span style={{ display: 'block' }}>
-          <strong>Cauchy (Lorentzian):</strong> P(x) = (Γ/π)/(x²+Γ²). Heavy tails; resonance line shapes, random walk in 2D. No finite mean or variance!
+          <strong>Cauchy (Lorentzian):</strong> P(x) = (Γ/π)/(x²+Γ²). Heavy tails; resonance line shapes, where a 2D random walk first crosses a line. No finite mean or variance!
         </span>
       </Definition>
 
@@ -164,7 +164,7 @@ export default function ProbabilityPage() {
         </Problem>
 
         <Problem n={4} difficulty="medium"
-          solution={<>Student&apos;s t-test: two independent samples x₁,...,xₙ and y₁,...,yₘ. Test H₀: μ_x = μ_y. t = (x̄ − ȳ)/√(s_p²(1/n+1/m)) where pooled variance s_p² = ((n−1)s_x²+(m−1)s_y²)/(n+m−2). For n=m=10: ν = 18 degrees of freedom. At 95% confidence: <InlineMath latex="t_{\text{crit}} = 2.10" /> (from t-table). If |t| &gt; 2.10: reject H₀. Alternative: Welch&apos;s t-test (unequal variances). In particle physics: similar logic but need 5σ (t≈5) because of look-elsewhere effect (many mass hypotheses tested). Frequentist p-value: P(|t|&gt;t_obs|H₀). Not the same as P(H₀ true|data)! Bayesian inference naturally handles posterior probability of hypotheses.</>}>
+          solution={<>Student&apos;s t-test: two independent samples x₁,...,xₙ and y₁,...,yₘ. Test H₀: μ_x = μ_y. t = (x̄ − ȳ)/√(s_p²(1/n+1/m)) where pooled variance s_p² = ((n−1)s_x²+(m−1)s_y²)/(n+m−2). For n=m=10: ν = 18 degrees of freedom. At 95% confidence: <InlineMath latex="t_{\text{crit}} = 2.10" /> (from t-table). If |t| &gt; 2.10: reject H₀. Alternative: Welch&apos;s t-test (unequal variances). In particle physics: similar logic but need 5σ (t≈5). Searching many possible masses at once makes a chance bump somewhere likely (the look-elsewhere effect), and a high bar also guards against overlooked systematic errors. 2σ is enough for a single question chosen in advance, where a mistake is cheap. Frequentist p-value: P(|t|&gt;t_obs|H₀). Not the same as P(H₀ true|data)! Bayesian inference naturally handles posterior probability of hypotheses.</>}>
           Explain the t-test for comparing two experimental means. When is 2σ sufficient and when is 5σ required? What is the look-elsewhere effect?
         </Problem>
 
@@ -174,7 +174,7 @@ export default function ProbabilityPage() {
         </Problem>
 
         <Problem n={6} difficulty="hard"
-          solution={<>Information theory: Shannon entropy H = −Σ pᵢ log pᵢ (bits if log₂). Maximum entropy: for N outcomes, H_max = log N (uniform distribution). For Gaussian: H = ½ log(2πeσ²). Relation to physics: S = k_B H ln(2) relates information entropy to thermodynamic entropy. Jaynes principle: the correct probability distribution maximizing entropy subject to constraints (⟨E⟩=U, normalization) is the Boltzmann distribution: p_i = e^(−βE_i)/Z. This gives the deepest justification of statistical mechanics — not assuming ergodicity but maximizing ignorance subject to known macroscopic constraints. Fisher information I(θ) = E[(d/dθ ln P(x|θ))²]. Cramér-Rao bound: σ_θ ≥ 1/√(n I(θ)). For Gaussian: I = 1/σ² → standard result σ_mean = σ/√n. For quantum: quantum Fisher information gives Heisenberg limit ΔθΔN ≥ 1 in phase estimation with N photons → standard quantum limit √N, Heisenberg limit N.</>}>
+          solution={<>Information theory: Shannon entropy H = −Σ pᵢ log pᵢ (bits if log₂). Maximum entropy: for N outcomes, H_max = log N (uniform distribution). For Gaussian: H = ½ log(2πeσ²). Relation to physics: S = k_B H ln(2) relates information entropy to thermodynamic entropy. Jaynes principle: the correct probability distribution maximizing entropy subject to constraints (⟨E⟩=U, normalization) is the Boltzmann distribution: p_i = e^(−βE_i)/Z. This gives the deepest justification of statistical mechanics — not assuming ergodicity but maximizing ignorance subject to known macroscopic constraints. Fisher information I(θ) = E[(d/dθ ln P(x|θ))²]. Cramér-Rao bound: σ_θ ≥ 1/√(n I(θ)). For Gaussian: I = 1/σ² → standard result σ_mean = σ/√n. For quantum: quantum Fisher information gives Heisenberg limit ΔθΔN ≥ 1 in phase estimation with N photons → the phase error falls as 1/√N at the standard quantum limit, and as 1/N at the Heisenberg limit.</>}>
           Connect information entropy S = −Σ pᵢ ln pᵢ to thermodynamic entropy via Jaynes&apos;s maximum entropy principle. State the Cramér-Rao bound and its quantum analog.
         </Problem>
       </PracticeProblems>

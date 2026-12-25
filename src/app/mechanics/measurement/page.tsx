@@ -68,7 +68,7 @@ export default function MeasurementPage() {
         extremes lies 61 orders of magnitude. Physics operates fluently across all of it.
       </p>
 
-      <Figure number="1.1" caption="Orders of magnitude from the Planck length to the observable universe. Drag or scroll to travel through the scales. Notice how vastly different regimes of physics apply at different scales: quantum mechanics below 10⁻¹⁰ m, classical mechanics from 10⁻³ m to 10⁶ m, general relativity above 10¹⁵ m.">
+      <Figure number="1.1" caption="Orders of magnitude from the Planck length to the observable universe. Drag or scroll to travel through the scales. Notice how vastly different regimes of physics apply at different scales: quantum mechanics below 10⁻¹⁰ m, classical mechanics from 10⁻³ m to 10⁶ m, general relativity for the largest structures.">
         <OrdersOfMagnitudeClient />
       </Figure>
 
@@ -108,7 +108,7 @@ export default function MeasurementPage() {
               <tr key={q} style={{ borderBottom: '1px solid var(--border)' }}>
                 <td style={{ padding: '0.35rem 0.75rem 0.35rem 0', color: 'var(--text)' }}>{q}</td>
                 <td style={{ padding: '0.35rem 0.75rem', color: 'var(--text)' }}>{u}</td>
-                <td style={{ padding: '0.35rem 0', color: 'var(--text)', fontStyle: 'italic' }}>{s}</td>
+                <td style={{ padding: '0.35rem 0', color: 'var(--text)' }}>{s}</td>
               </tr>
             ))}
           </tbody>
@@ -187,7 +187,7 @@ export default function MeasurementPage() {
         expresses any number as a × 10ⁿ where 1 ≤ a {'<'} 10:
       </p>
 
-      <EqNumbered number="1.1" latex="602{,}214{,}076{,}000{,}000{,}000{,}000{,}000 = 6.022 \times 10^{23} \qquad \text{(Avogadro's number)}" />
+      <EqNumbered number="1.1" latex="602{,}214{,}076{,}000{,}000{,}000{,}000{,}000 \approx 6.022 \times 10^{23} \qquad \text{(Avogadro's number)}" />
 
       <p>
         <strong>Significant figures</strong> express measurement precision. A measurement of 3.45 m has
@@ -212,17 +212,16 @@ export default function MeasurementPage() {
 
       <HistoryNote year="1945" title="Fermi's paper scraps" furtherReading={[{ label: "Enrico Fermi", url: "https://en.wikipedia.org/wiki/Enrico_Fermi" }, { label: "Trinity test", url: "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)" }]}>
         Enrico Fermi stood about ten miles from the Trinity explosion and tore up a sheet of paper before the shock wave arrived. When the wave hit, he let the pieces fall and watched where they landed.
-        Then he paced off the distance and reached into his memory for the physics of blast waves. His estimate: ten kilotons. The actual yield was eighteen. He was off by less than a factor
-        of two with a handful of paper and forty years of physical intuition. Precision is a virtue; order-of-magnitude judgment is a superpower.
+        Then he paced off the distance and reached into his memory for the physics of blast waves. His estimate: ten kilotons. The first official figure was nearer twenty, and a modern reanalysis puts it close to twenty-five. He was within about a factor of two with a handful of paper and forty years of physical intuition. Precision is a virtue; order-of-magnitude judgment is a superpower.
       </HistoryNote>
 
       <WorkedExample number="1.3" title="How many piano tuners are there in Chicago?">
-        <p>This is the original Fermi problem, asked in the University of Chicago physics PhD entrance exam.</p>
+        <p>This is the classic Fermi problem.</p>
         <Step label="Population:">Chicago ≈ 3 million people ≈ 3×10⁶</Step>
         <Step label="Pianos:">~1 piano per 20 households, ~2.5 people/household → ~60,000 pianos</Step>
         <Step label="Tunings per year:">Each piano tuned ~1/year → 60,000 tunings/year</Step>
         <Step label="Tuner capacity:">Tuner works ~250 days/year, ~8 jobs/day → 2,000 tunings/tuner/year</Step>
-        <Step label="Result:">60,000 / 2,000 ≈ <strong>30 piano tuners</strong>. (Yellow Pages listed ~50.)</Step>
+        <Step label="Result:">60,000 / 2,000 ≈ <strong>30 piano tuners</strong>. The point is the order of magnitude: tens, not thousands.</Step>
       </WorkedExample>
 
       <Definition number="1.4" title="Common Traps">

@@ -29,7 +29,7 @@ export default function WaveOpticsPage() {
 
       <p>
         Light is an electromagnetic wave with wavelength roughly 380–780 nm. Its wave nature
-        becomes apparent only when it interacts with objects or apertures comparable in size to
+        is most obvious when it interacts with objects or apertures comparable in size to
         its wavelength. For everyday objects (centimeters), λ/object ≈ 10⁻⁵ and light behaves
         as a ray. For a 500 nm aperture, wave effects dominate entirely.
       </p>
@@ -76,7 +76,7 @@ export default function WaveOpticsPage() {
 
       <p>
         The fringe spacing Δy = λL/d reveals the wavelength: smaller d or larger L spreads
-        the fringes. This is how wavelengths of light were first measured with precision.
+        the fringes. Young used patterns like this to make the first good estimates of the wavelengths of visible light.
       </p>
 
       <Figure number="20.1" caption="Double-slit interference pattern. The colored band on the right is the intensity at the screen. Change λ (wavelength controls fringe color), d (slit separation controls fringe spacing), and a (slit width controls the single-slit envelope that modulates the pattern). Notice how narrower slits spread the envelope.">
@@ -195,12 +195,12 @@ export default function WaveOpticsPage() {
 
         <Problem n={4} difficulty="medium"
           solution={<>A soap film (n≈1.33) in air: phase shift at first surface (air→soap), no phase shift at second (soap→air). Net: one phase shift = λ/2 equivalent path. For minimum reflected thickness (first constructive): 2nt = λ/2 → t = λ/(4n). For λ=600 nm: t = 600/(4×1.33) = 113 nm. At zero thickness (where film thins before bursting), the half-shift makes the film look black in reflection — destructive interference for all wavelengths.</>}>
-          A soap bubble appears bright in the red (600 nm) at what minimum film thickness? What color does a very thin soap film (approaching zero thickness) appear, and why?
+          A soap bubble appears bright in orange-red light (600 nm) at what minimum film thickness? What color does a very thin soap film (approaching zero thickness) appear, and why?
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>The Hubble Space Telescope (D = 2.4 m) achieves θ_min = 1.22×550×10⁻⁹/2.4 = 2.8×10⁻⁷ rad ≈ 0.06 arcseconds. The James Webb (D = 6.5 m, λ∼2μm): θ_min = 1.22×2×10⁻⁶/6.5 = 3.75×10⁻⁷ rad, worse per-pixel in IR but vastly more light-gathering. The ELT (39 m, adaptive optics): θ_min ≈ 1.6×10⁻⁸ rad at 500nm ≈ 3 milliarcseconds — atmosphere is corrected, diffraction limit reached. Compare: 1 arcsecond = 4.85×10⁻⁶ rad.</>}>
-          Calculate the diffraction-limited angular resolution of (a) the Hubble Space Telescope (D = 2.4 m, λ = 550 nm), (b) the James Webb Space Telescope (D = 6.5 m, λ = 2 μm), (c) the ELT ground telescope (D = 39 m). Express in arcseconds.
+          solution={<>The Hubble Space Telescope (D = 2.4 m) achieves θ_min = 1.22×550×10⁻⁹/2.4 = 2.8×10⁻⁷ rad ≈ 0.058 arcseconds. The James Webb (D = 6.5 m, λ∼2μm): θ_min = 1.22×2×10⁻⁶/6.5 = 3.75×10⁻⁷ rad ≈ 0.077 arcseconds: slightly coarser than Hubble because the wavelength is longer, but with far more light-gathering area. The ELT (39 m): θ_min = 1.22×500×10⁻⁹/39 = 1.6×10⁻⁸ rad ≈ 0.003 arcseconds. That is the diffraction limit; from the ground it is only reachable if adaptive optics cancels the blurring of the atmosphere. Compare: 1 arcsecond = 4.85×10⁻⁶ rad.</>}>
+          Calculate the diffraction-limited angular resolution of (a) the Hubble Space Telescope (D = 2.4 m, λ = 550 nm), (b) the James Webb Space Telescope (D = 6.5 m, λ = 2 μm), (c) the ELT ground telescope (D = 39 m, λ = 500 nm). Express in arcseconds.
         </Problem>
       </PracticeProblems>
 

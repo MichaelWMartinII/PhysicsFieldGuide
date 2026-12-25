@@ -35,8 +35,7 @@ export default function QuantumPage() {
       <p>
         <strong>Blackbody radiation.</strong> A hot object emits light across a spectrum of
         wavelengths. Classical theory (the Rayleigh–Jeans law) predicted infinite energy emission
-        at short wavelengths — the &quot;ultraviolet catastrophe.&quot; In 1900, Planck resolved this by
-        assuming energy is emitted in discrete quanta E = hf, where h = 6.626×10⁻³⁴ J·s is
+        at short wavelengths — the &quot;ultraviolet catastrophe.&quot; In 1900, Planck found the formula that fits the real spectrum by assuming energy is emitted in discrete quanta E = hf, where h = 6.626×10⁻³⁴ J·s is
         Planck&apos;s constant.
       </p>
 
@@ -50,7 +49,7 @@ export default function QuantumPage() {
       <p>
         <strong>Atomic spectra.</strong> Hydrogen emits light at only discrete wavelengths —
         a spectrum of sharp lines. Classical orbiting electrons should radiate continuously and
-        spiral into the nucleus in nanoseconds. Bohr&apos;s 1913 model imposed quantization by fiat;
+        spiral into the nucleus in about 10⁻¹¹ seconds. Bohr&apos;s 1913 model imposed quantization by fiat;
         the explanation had to wait for{' '}
         <HistoryNote
           trigger="Schrödinger"
@@ -62,8 +61,7 @@ export default function QuantumPage() {
         >
           Erwin Schrödinger developed his wave equation over Christmas 1925 while staying at a villa in the Alps. He returned with an equation and was not entirely sure where it had
           come from. He tried the relativistic version first and got the wrong answer for hydrogen; the non-relativistic version worked. He published four papers in six months.
-          Heisenberg's matrix mechanics and Schrödinger's wave mechanics looked like different theories, and the two men disliked each other's approaches — Schrödinger called matrix
-          mechanics "repulsive." Dirac showed they were mathematically equivalent. The wave equation became standard because physicists already knew how to solve differential equations.
+          Heisenberg's matrix mechanics and Schrödinger's wave mechanics looked like different theories, and the two men disliked each other's approaches — Schrödinger wrote that matrix mechanics left him discouraged, if not repelled. Later in 1926 Schrödinger himself, and others, showed that the two were mathematically equivalent. The wave equation became standard because physicists already knew how to solve differential equations.
         </HistoryNote>.
       </p>
 
@@ -81,7 +79,7 @@ export default function QuantumPage() {
 
       <p>
         The double-slit experiment with electrons (Jönsson, 1961)
-        shows interference fringes identical to light — even when electrons are sent one at a time.
+        shows interference fringes identical to light — even when electrons are sent one at a time, as later experiments confirmed.
         Each electron passes through both slits simultaneously (as a wave), then lands at a definite
         spot (as a particle). No classical picture explains this.
       </p>
@@ -93,7 +91,7 @@ export default function QuantumPage() {
         <Step label="Kinetic energy:">K = eV = 1.6×10⁻¹⁹ × 100 = 1.6×10⁻¹⁷ J</Step>
         <Step label="Momentum:">K = p²/2m → p = √(2mK) = √(2 × 9.11×10⁻³¹ × 1.6×10⁻¹⁷) = 5.40×10⁻²⁴ kg·m/s</Step>
         <Step label="Wavelength:">λ = h/p = 6.626×10⁻³⁴ / 5.40×10⁻²⁴ = <strong>1.226×10⁻¹⁰ m = 0.1226 nm</strong></Step>
-        <Step label="Context:">This is comparable to atomic spacings — explaining why electron microscopes achieve atomic resolution.</Step>
+        <Step label="Context:">This is comparable to atomic spacings — far shorter than visible light. Electron microscopes use much higher voltages, and so shorter wavelengths still, to resolve individual atoms.</Step>
       </WorkedExample>
 
       <h2>22.3 The Heisenberg Uncertainty Principle</h2>
@@ -118,7 +116,7 @@ export default function QuantumPage() {
       <Misconception wrong="The uncertainty principle is about measurement disturbing the system — more careful measurement could beat it.">
         The uncertainty principle is a fundamental property of quantum states, not a measurement artifact. A particle in a
         state of precisely defined momentum (a pure plane wave) genuinely has no definite position — the wavefunction is spread
-        uniformly across all space. This is not ignorance; it simply has no fact of the matter about position. Heisenberg's
+        uniformly across all space. This is not ignorance; there is simply no fact of the matter about its position. Heisenberg's
         original gamma-ray microscope thought experiment suggested a measurement-disturbance picture, but the modern understanding
         is deeper: the uncertainty is intrinsic to the quantum state itself, before any measurement occurs.
       </Misconception>
@@ -230,7 +228,7 @@ export default function QuantumPage() {
         'Uncertainty principle: Δx·Δp ≥ ℏ/2 — a fundamental limit, not a measurement problem.',
         'Wavefunction ψ: |ψ|² is probability density. Schrödinger\'s equation governs its evolution.',
         'Quantized energy in a box: E_n = n²π²ℏ²/2mL² — only discrete energies allowed.',
-        'Zero-point energy: quantum particles can never be at rest; minimum energy is always nonzero.',
+        'Zero-point energy: a confined quantum particle can never be completely at rest.',
       ]} />
     </div>
   );

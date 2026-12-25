@@ -9,8 +9,7 @@ export default function MaxwellPage() {
       <div className="chapter-label">Electromagnetism · Upper Division</div>
       <h1>Maxwell&apos;s Equations</h1>
       <p className="subtitle">
-        Four equations. Every electromagnetic phenomenon ever observed — radio waves, light,
-        magnetism, the photoelectric effect — follows from them.
+        Four equations. All of classical electromagnetism — radio waves, light, magnets, motors — follows from them.
       </p>
 
       <Prerequisites items={['Electric fields (Ch. 15)', 'Magnetic fields (Ch. 17)', 'Induction (Ch. 18)', 'Vectors and calculus (Ch. 24–25)']} />
@@ -38,9 +37,8 @@ export default function MaxwellPage() {
         sourceUrl="https://library.si.edu/digital-library/book/dynamicaltheoryo00maxw"
         furtherReading={[{ label: "James Clerk Maxwell", url: "https://en.wikipedia.org/wiki/James_Clerk_Maxwell" }]}
       >
-        James Clerk Maxwell was thirty-four years old when he finished his 1865 paper. He had spent years developing the field equations, and when he finally calculated the speed of the waves
-        his equations predicted, he wrote that the agreement with the measured speed of light was "so exact" that it was "scarcely possible to avoid the inference" that light itself was an
-        electromagnetic wave. The understatement is characteristic — Maxwell was not given to dramatic announcements. He had just unified electricity, magnetism, and optics into a single theory.
+        James Clerk Maxwell was thirty-three when he presented this paper in December 1864. He had spent years developing the field equations, and when he finally calculated the speed of the waves
+        his equations predicted, he wrote that it was &quot;so nearly that of light&quot; that there was &quot;strong reason to conclude that light itself&quot; is an electromagnetic disturbance. The understatement is characteristic — Maxwell was not given to dramatic announcements. He had just unified electricity, magnetism, and optics into a single theory.
         It would take another generation before physicists fully grasped what he had done.
       </HistoryNote>
 

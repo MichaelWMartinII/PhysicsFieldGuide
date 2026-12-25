@@ -128,16 +128,16 @@ export default function DifferentialEquationsPage() {
       <EqNumbered number="26.1" latex="X = \frac{F_0}{\sqrt{(k - m\omega^2)^2 + (b\omega)^2}}" />
 
       <p>
-        This is maximum when the driving frequency ω equals the natural frequency ω₀ = √(k/m)
+        For light damping this is largest when the driving frequency ω is very close to the natural frequency ω₀ = √(k/m)
         — this is <strong>resonance</strong>. At resonance (weak damping), the amplitude grows
         enormously: <InlineMath latex="X_{\text{res}} = F_0/(b\omega_0)" />. The quality factor Q = mω₀/b measures the sharpness
         of resonance — high Q means narrow, tall peak; low Q means broad, flat response.
       </p>
 
       <p>
-        Resonance is why bridges can be destroyed by rhythmic marching (Angers Bridge, 1850),
+        Resonance is why soldiers break step on bridges (marching troops helped bring down the Angers Bridge in 1850),
         why wine glasses shatter at their resonant frequency, and why MRI machines work
-        (nuclear magnetic resonance). The mathematics is identical in all cases.
+        (nuclear magnetic resonance). The mathematics is closely related in all cases.
       </p>
 
       <h2>26.5 Separation of Variables</h2>
@@ -207,7 +207,7 @@ export default function DifferentialEquationsPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>Resonance in a driven oscillator: X(ω) = F₀/√[(k−mω²)²+(bω)²]. Maximum when d(denom²)/dω = 0: derivative gives ω_res = √(k/m − b²/2m²) = √(ω₀² − 2γ²). For small damping (γ ≪ ω₀): ω_res ≈ ω₀ = √(k/m). At resonance: X_res = F₀/(bω₀). Quality factor Q = mω₀/b = ω₀/(2γ) = peak frequency / bandwidth. High Q: sharp resonance (musical instruments, lasers, atomic transitions). Low Q: broad response (shock absorbers, mechanical filters). Half-power bandwidth: Δω = ω₀/Q.</>}>
+          solution={<>Resonance in a driven oscillator: X(ω) = F₀/√[(k−mω²)²+(bω)²]. Maximum when d(denom²)/dω = 0: derivative gives ω_res = √(k/m − b²/2m²) = √(ω₀² − 2γ²). For small damping (γ ≪ ω₀): ω_res ≈ ω₀ = √(k/m). There X_res ≈ F₀/(bω₀). Quality factor Q = mω₀/b = ω₀/(2γ) = peak frequency / bandwidth. High Q: sharp resonance (musical instruments, lasers, atomic transitions). Low Q: broad response (shock absorbers, mechanical filters). Half-power bandwidth: Δω = ω₀/Q.</>}>
           Derive the steady-state amplitude X(ω) for a driven oscillator mẍ+bẋ+kx = F₀cos(ωt). At what frequency is X maximum? Define the quality factor Q and explain its physical meaning.
         </Problem>
       </PracticeProblems>

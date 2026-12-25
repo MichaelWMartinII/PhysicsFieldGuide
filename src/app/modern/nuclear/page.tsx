@@ -45,12 +45,11 @@ export default function NuclearPage() {
         The five terms are: volume (nuclear density uniform), surface (nucleons on surface
         have fewer bonds), Coulomb (proton repulsion), asymmetry (neutron-proton balance from
         Pauli exclusion), and pairing (even-even nuclei more stable). With <InlineMath latex="a_V \approx 15.8" />,{' '}
-        <InlineMath latex="a_S \approx 18.3" />, <InlineMath latex="a_C \approx 0.71" />, <InlineMath latex="a_A \approx 23.2" /> MeV, this formula reproduces B/A ≈ 8 MeV for all
-        stable nuclei to within ~1%.
+        <InlineMath latex="a_S \approx 18.3" />, <InlineMath latex="a_C \approx 0.71" />, <InlineMath latex="a_A \approx 23.2" /> MeV, this formula reproduces B/A ≈ 8 MeV to within about 1% for all but the lightest nuclei.
       </p>
 
       <p>
-        B/A peaks at Fe-56 (~8.8 MeV/nucleon). Nuclei lighter than iron can release energy
+        B/A peaks around iron and nickel (~8.8 MeV/nucleon; Ni-62 edges out Fe-56 by a hair). Nuclei lighter than iron can release energy
         by <strong>fusion</strong>; heavier nuclei by <strong>fission</strong> — this is the
         energy source of all stars and nuclear weapons.
       </p>
@@ -74,12 +73,12 @@ export default function NuclearPage() {
         range of α lifetimes (10⁻⁷ s to 10¹⁰ years) from a single formula:
       </p>
 
-      <EqNumbered number="N.3" latex="\lambda = f\, e^{-2G} \qquad G = \frac{\pi Z_\alpha Z e^2}{\hbar v} \qquad \text{(Gamow factor)}" />
+      <EqNumbered number="N.3" latex="\lambda = f\, e^{-2G} \qquad G = \frac{Z_\alpha Z e^2}{4\varepsilon_0 \hbar v} \qquad \text{(Gamow factor, point nucleus)}" />
 
       <p>
         <strong>Beta decay (β):</strong> weak interaction transforms <InlineMath latex="n \to p + e^- + \bar\nu_e" /> (β⁻)
         or <InlineMath latex="p \to n + e^+ + \nu_e" /> (β⁺). Fermi&apos;s 1934 theory modeled this as a point interaction —
-        it predicted the continuous β spectrum and Pauli&apos;s neutrino hypothesis was confirmed.
+        it built on Pauli&apos;s neutrino hypothesis and explained the continuous β spectrum. The neutrino itself was detected in 1956.
       </p>
 
       <p>
@@ -95,7 +94,7 @@ export default function NuclearPage() {
         <Step label="¹⁴C half-life:">t₁/₂ = 5730 years → λ = ln2/5730 = 1.21×10⁻⁴ yr⁻¹</Step>
         <Step label="Ratio:">A(t)/A₀ = e^(−λt) = 7.5/15.3 = 0.490</Step>
         <Step label="Solve:">−λt = ln(0.490) = −0.713 → t = 0.713/1.21×10⁻⁴ = 5890 years</Step>
-        <Step label="Conclusion:">The sample is approximately 5,900 years old — consistent with early Bronze Age. Calibration using tree rings corrects for past variations in atmospheric ¹⁴C (produced by cosmic ray interactions).</Step>
+        <Step label="Conclusion:">The sample is approximately 5,900 years old — late Stone Age in much of Europe. Calibration using tree rings corrects for past variations in atmospheric ¹⁴C (produced by cosmic ray interactions).</Step>
       </WorkedExample>
 
       <h2>N.3 Fission and Fusion</h2>
@@ -110,7 +109,7 @@ export default function NuclearPage() {
 
       <p>
         <strong>Fusion:</strong> light nuclei (H, D, T, He) combine to release energy.
-        The reaction with lowest Coulomb barrier and highest Q is:
+        The easiest reaction to run in a reactor, because its cross section is large at comparatively low temperature, is:
       </p>
 
       <EqNumbered number="N.4" latex="{}^2\text{H} + {}^3\text{H} \to {}^4\text{He} + n + 17.6\ \text{MeV} \qquad \text{(D-T fusion)}" />
@@ -131,7 +130,7 @@ export default function NuclearPage() {
         <Step label="Products total:">143.923 + 88.918 + 3.026 = 235.867 u</Step>
         <Step label="Reactants:">235.044 + 1.009 = 236.053 u</Step>
         <Step label="Mass deficit:">Δm = 236.053 − 235.867 = 0.186 u = 0.186 × 931.5 MeV/u = 173 MeV</Step>
-        <Step label="Scale:">173 MeV per fission. 1 kg of ²³⁵U has 2.56×10²⁴ atoms → 2.56×10²⁴ × 173 MeV = 4.43×10²⁶ MeV = 7.1×10¹³ J = 71 TJ ≈ 17 kilotons of TNT equivalent.</Step>
+        <Step label="Scale:">173 MeV per fission, rising to about 200 MeV once the fragments have decayed. 1 kg of ²³⁵U has 2.56×10²⁴ atoms → 2.56×10²⁴ × 173 MeV = 4.43×10²⁶ MeV = 7.1×10¹³ J = 71 TJ ≈ 17 kilotons of TNT equivalent.</Step>
       </WorkedExample>
 
       <Definition number="N.2" title="Common Traps">
@@ -163,12 +162,12 @@ export default function NuclearPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>Q value for D-T fusion: Q = (m_D + m_T − m_α − m_n)c². m_D = 2.01410u, m_T = 3.01605u, m_α = 4.00260u, m_n = 1.00866u. Q = (5.03015 − 5.01126)×931.5 = 0.01889×931.5 = 17.60 MeV. Energy per kg of fuel: D+T mixture, molar mass ≈ 2.5 g/mol (50/50 D-T). N_reactions/kg = 10³g/2.5 × 6.02×10²³ × ½ = 1.20×10²⁶ (two nuclei per reaction). E_total = 1.20×10²⁶ × 17.60 MeV = 2.12×10²⁷ MeV = 3.4×10¹⁴ J/kg ≈ 340 GJ/g. Compare: chemical (TNT) ~4kJ/g. Fusion ≈ 85 million times denser energy. Lawson criterion for ignition: nτ_E &gt; 10²⁰ s/m³ (n = plasma density, τ_E = energy confinement time). ITER: n≈10²⁰m⁻³, τ_E≈3.7s → nτ_E≈3.7×10²⁰ — just above ignition threshold.</>}>
+          solution={<>Q value for D-T fusion: Q = (m_D + m_T − m_α − m_n)c². m_D = 2.01410u, m_T = 3.01605u, m_α = 4.00260u, m_n = 1.00866u. Q = (5.03015 − 5.01126)×931.5 = 0.01889×931.5 = 17.60 MeV. Energy per kg of fuel: D+T mixture, molar mass ≈ 2.5 g/mol (50/50 D-T). N_reactions/kg = 10³g/2.5 × 6.02×10²³ × ½ = 1.20×10²⁶ (two nuclei per reaction). E_total = 1.20×10²⁶ × 17.60 MeV = 2.12×10²⁷ MeV = 3.4×10¹⁴ J/kg ≈ 340 GJ/g. Compare: chemical (TNT) ~4kJ/g. Fusion ≈ 85 million times denser energy. Lawson criterion for ignition: nτ_E &gt; 10²⁰ s/m³ (n = plasma density, τ_E = energy confinement time). ITER is designed for n≈10²⁰m⁻³, τ_E≈3.7s → nτ_E≈3.7×10²⁰, enough for ten times more fusion power than heating power (Q ≈ 10) but still short of full ignition, where the plasma heats itself.</>}>
           Calculate the energy released per kg of D-T fuel. Compare to chemical fuels and state the Lawson criterion for fusion ignition.
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Shell model: magic numbers (2,8,20,28,50,82,126) from filling nuclear shells similar to atomic shells but with a strong spin-orbit term −l·s (note: nuclear spin-orbit has opposite sign to atomic). The 1d₅/₂ level (l=2, j=5/2) holds 6 nucleons; 1f₇/₂ (l=3,j=7/2) holds 8. Magic 28 = 2+2+4+4+6+2+8. The spin-orbit coupling separates levels by ~3 MeV (atomic: ~0.01 eV). Evidence for magic numbers: (1) Peaks in binding energy/nucleon at Z or N = magic. (2) First excited state very high (hard to excite doubly-magic ²⁰⁸Pb). (3) Isotope abundance peaks (⁴He, ¹⁶O, ⁴⁰Ca, ²⁰⁸Pb all doubly magic, extremely abundant). Mayer and Jensen won 1963 Nobel Prize for the shell model.</>}>
+          solution={<>Shell model: magic numbers (2,8,20,28,50,82,126) from filling nuclear shells similar to atomic shells but with a strong spin-orbit term −l·s (note: nuclear spin-orbit has opposite sign to atomic). The 1d₅/₂ level (l=2, j=5/2) holds 6 nucleons; 1f₇/₂ (l=3,j=7/2) holds 8. Magic 28 = 2+4+2+6+2+4+8. The spin-orbit coupling separates levels by ~3 MeV (atomic: ~0.01 eV). Evidence for magic numbers: (1) Peaks in binding energy/nucleon at Z or N = magic. (2) First excited state very high (hard to excite doubly-magic ²⁰⁸Pb). (3) Isotope abundance peaks (⁴He, ¹⁶O, ⁴⁰Ca, ²⁰⁸Pb all doubly magic, extremely abundant). Mayer and Jensen won 1963 Nobel Prize for the shell model.</>}>
           Explain the nuclear shell model and magic numbers. How does the spin-orbit coupling differ from the atomic case? What experimental evidence supports magic numbers?
         </Problem>
       </PracticeProblems>

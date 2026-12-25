@@ -35,7 +35,7 @@ export default function KinematicsPage() {
 
       <ApplicationNote title="GPS satellites and projectile tracking">
         Every GPS satellite's position is predicted using kinematic equations modified for general relativity — the satellites
-        run fast enough and high enough that relativistic corrections matter at the meter level. Artillery trajectories still
+        move fast enough and orbit high enough that, without relativistic clock corrections, position errors would grow by about 11 km every day. Artillery trajectories still
         use the same equations Galileo derived, corrected for Earth's rotation via the Coriolis acceleration. Sports analytics
         companies track every batted ball in real time: radar measures the initial velocity, and the rest is kinematic computation.
       </ApplicationNote>
@@ -77,7 +77,7 @@ export default function KinematicsPage() {
       <EqNumbered number="2.4" latex="x = x_0 + \frac{1}{2}(v_0 + v)t" />
 
       <p>
-        These four equations contain six variables: x, x₀, v, v₀, a, t. Each equation omits one variable.
+        These four equations connect five quantities: displacement x − x₀, v, v₀, a and t. Each equation leaves one of them out.
         When solving a problem, identify which variable is unknown and which is not given, then choose
         the equation that doesn&apos;t involve the missing variable.
       </p>
@@ -137,25 +137,24 @@ export default function KinematicsPage() {
 
       <p>
         In reality, projectiles are not confined to a vertical plane. A crosswind adds a lateral acceleration,
-        turning the flat parabola into a <strong>twisted 3D curve</strong>. This is why a quarterback must
+        turning the path into a <strong>curve tilted out of its launch plane</strong>. This is why a quarterback must
         account for wind, and why long-range artillery shells deviate significantly from 2D predictions.
       </p>
 
       <EqNumbered number="2.7" latex="x(t) = v_0\cos\theta\,t + \frac{1}{2}a_xt^2 \qquad y(t) = v_0\sin\theta\,t - \frac{1}{2}gt^2 \qquad z(t) = \frac{1}{2}a_\mathrm{wind}t^2" />
 
       <p>
-        With a sideways wind acceleration <InlineMath latex="a_{\text{wind}}" />, the range projection in the xz-plane is a parabola in both
-        the vertical (xy) and horizontal (xz) senses simultaneously — a <em>spatial</em> parabola.
+        With a sideways wind acceleration <InlineMath latex="a_{\text{wind}}" />, the total acceleration (gravity plus wind) is still constant, so the path is still a parabola. It just lies in a tilted plane instead of a vertical one.
       </p>
 
-      <Figure number="2.2" caption="3D projectile simulation. Set crosswind speed and direction to see the flat parabola bend into 3D space. The ground shadow shows actual landing displacement. Drag to rotate, scroll to zoom.">
+      <Figure number="2.2" caption="3D projectile simulation. Set crosswind speed and direction to see the parabola tilt out of the vertical plane. The ground shadow shows actual landing displacement. Drag to rotate, scroll to zoom.">
         <Projectile3DClient />
       </Figure>
 
       <WorkedExample number="2.2" title="Cliff Launch">
         <p>A ball is thrown horizontally from a cliff 45 m high with speed 15 m/s. Find where it lands.</p>
         <Step label="Vertical (free fall):">y = ½gt² → 45 = ½(9.81)t² → t = √(90/9.81) = <strong>3.03 s</strong></Step>
-        <Step label="Horizontal:">x = v₀t = 15 × 3.03 = <strong style={{color:'var(--ex-accent)'}}>45.5 m</strong> from the base of the cliff.</Step>
+        <Step label="Horizontal:">x = v₀t = 15 × 3.03 = <strong>45.4 m</strong> from the base of the cliff.</Step>
         <Step label="Impact speed:">vₓ = 15 m/s, v_y = gt = 9.81 × 3.03 = 29.7 m/s → v = √(15² + 29.7²) = 33.3 m/s</Step>
       </WorkedExample>
 

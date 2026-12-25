@@ -10,7 +10,7 @@ export default function StringTheoryPage() {
       <h1>String Theory &amp; Beyond the Standard Model</h1>
       <p className="subtitle">
         String theory posits that fundamental particles are one-dimensional vibrating strings.
-        It naturally includes gravity, gauge theories, and produces a finite theory —
+        It naturally includes gravity, gauge theories, and is believed to be finite —
         but requires extra dimensions and supersymmetry. Here we survey its key ideas,
         the landscape problem, and leading alternative approaches to quantum gravity.
       </p>
@@ -121,7 +121,7 @@ export default function StringTheoryPage() {
       <p>
         <strong>D-branes</strong> (Dirichlet branes): hypersurfaces on which open string endpoints
         are confined. A Dp-brane is p-dimensional. D0-branes = particles, D1-branes = strings,
-        D3-branes = 4D membranes.
+        D3-branes = 3D membranes that sweep out a 4D worldvolume.
       </p>
 
       <p>
@@ -200,12 +200,12 @@ export default function StringTheoryPage() {
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"
-          solution={<>AdS/CFT: Maldacena duality between Type IIB string theory on AdS₅×S⁵ and N=4 SU(N) SYM in 4D. Dictionary: string coupling g_s = g_YM²/(4π). &apos;t Hooft coupling λ = g_YM² N = g_s N (fixed, large N limit). Curvature: R_AdS/ℓ_s = (λ)^(1/4). Strong coupling regime λ≫1 (SYM) ↔ classical supergravity on AdS₅ (calculable). Weak coupling λ≪1 (SYM perturbation theory) ↔ string quantum gravity (hard). Holography: bulk field φ(r,x) with boundary behavior φ ~ r^Δ source + ... maps to operator O of dimension Δ in CFT. Partition functions agree: Z_AdS[φ_0] = ⟨e^(∫φ₀O)⟩_CFT. Application (QGP): RHIC observed sQGP with η/s = 1/(4π) (minimal viscosity from AdS calculation: η/s = ℏ/(4π k_B)) — strong coupling. N=4 SYM at strong coupling predicts this value; perturbative QCD gives η/s ~ 1. The holographic viscosity bound was a triumph of AdS/CFT.</>}>
+          solution={<>AdS/CFT: Maldacena duality between Type IIB string theory on AdS₅×S⁵ and N=4 SU(N) SYM in 4D. Dictionary: string coupling g_s = g_YM²/(4π). &apos;t Hooft coupling λ = g_YM² N = 4πg_s N (fixed, large N limit). Curvature: R_AdS/ℓ_s = (λ)^(1/4). Strong coupling regime λ≫1 (SYM) ↔ classical supergravity on AdS₅ (calculable). Weak coupling λ≪1 (SYM perturbation theory) ↔ string quantum gravity (hard). Holography: bulk field φ(r,x) with boundary behavior φ ~ z^(4−Δ)φ₀ + z^Δ⟨O⟩ near the boundary z → 0 maps to operator O of dimension Δ in CFT. Partition functions agree: Z_AdS[φ_0] = ⟨e^(∫φ₀O)⟩_CFT. Application (QGP): RHIC found a plasma with η/s within a few times the AdS value, ℏ/(4π k_B) — strong coupling. Perturbative QCD gives η/s ~ 1. QCD is not N=4 SYM, so this is a useful guide rather than an exact prediction.</>}>
           Describe the AdS/CFT correspondence. What is the holographic dictionary? How was it applied to the quark-gluon plasma at RHIC to predict the shear viscosity?
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Bekenstein-Hawking entropy: S_BH = A/(4ℓ_Pl²) = k_B c³ A/(4Gℏ). For a Schwarzschild black hole: A = 4πr_s² = 16πG²M²/c⁴. S_BH = 4πk_B G M²/(ℏc) = 4πG M²/(ℏc) in natural units. Hawking radiation: a BH radiates as a blackbody at temperature T_H = ℏc³/(8πGMk_B) = ℏc/(4πr_s k_B) (Unruh effect near horizon). For Solar mass BH: T_H = ℏc³/(8πGM_☉k_B) = 1.055×10⁻³⁴×(3×10⁸)³/(8π×6.67×10⁻¹¹×2×10³⁰×1.38×10⁻²³) = 2.85×10⁻⁹/4.63×10⁻² ≈ 6×10⁻⁸ K. Unobservably cold. For primordial BH with M=10¹⁵g: T_H = M_☉/M × 6×10⁻⁸ K ≈ 10¹¹ K → evaporates in ~10¹⁰ yr (present age of universe). Information paradox: Hawking radiation is thermal (no info) → but unitary quantum evolution preserves info → Page curve. Resolution candidates: fuzzball (string theory), black hole complementarity (Susskind), ER=EPR (Maldacena-Susskind), island formula for entropy (Penington, Almheiri et al. 2019).</>}>
+          solution={<>Bekenstein-Hawking entropy: S_BH = A/(4ℓ_Pl²) = k_B c³ A/(4Gℏ). For a Schwarzschild black hole: A = 4πr_s² = 16πG²M²/c⁴. S_BH = 4πk_B G M²/(ℏc). Hawking radiation: a BH radiates as a blackbody at temperature T_H = ℏc³/(8πGMk_B) = ℏc/(4πr_s k_B) (Unruh effect near horizon). For Solar mass BH: T_H = ℏc³/(8πGM_☉k_B) = 1.055×10⁻³⁴×(3×10⁸)³/(8π×6.67×10⁻¹¹×2×10³⁰×1.38×10⁻²³) = 2.85×10⁻⁹/4.63×10⁻² ≈ 6×10⁻⁸ K. Unobservably cold. For primordial BH with M=10¹⁵g: T_H = M_☉/M × 6×10⁻⁸ K ≈ 10¹¹ K → evaporates in ~10¹⁰ yr (present age of universe). Information paradox: Hawking radiation is thermal (no info) → but unitary quantum evolution preserves info → Page curve. Resolution candidates: fuzzball (string theory), black hole complementarity (Susskind), ER=EPR (Maldacena-Susskind), island formula for entropy (Penington, Almheiri et al. 2019).</>}>
           Derive the Bekenstein-Hawking entropy S = A/(4G) and Hawking temperature T_H = ℏc³/(8πGMk_B). What is the information paradox and what are the leading proposed resolutions?
         </Problem>
       </PracticeProblems>
@@ -215,7 +215,7 @@ export default function StringTheoryPage() {
         'SUSY: cancels Higgs mass divergences. Superpartners at ~TeV. LSP = DM candidate. No LHC signal yet.',
         'Strings: replace particles with 1D objects. Different vibrations → different particles. Gravity automatic.',
         'Critical dimensions: D=26 (bosonic), D=10 (superstring). Extra 6D compactified to get 4D.',
-        'D-branes + AdS/CFT: quantum gravity in D+1D = CFT in D. η/s = 1/(4π) — tested at RHIC.',
+        'D-branes + AdS/CFT: quantum gravity in D+1D = CFT in D. η/s = 1/(4π), close to what RHIC sees.',
         'Alternatives: LQG (discrete spacetime), CDT (emergent 4D), asymptotic safety. No quantum gravity test yet.',
       ]} />
     </div>

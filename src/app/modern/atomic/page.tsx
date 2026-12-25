@@ -11,7 +11,7 @@ export default function AtomicPage() {
       <h1>Atomic Structure</h1>
       <p className="subtitle">
         The hydrogen atom is exactly solvable by quantum mechanics, yielding energy levels,
-        orbitals, and selection rules that explain every spectral line ever observed.
+        orbitals, and selection rules that explain the spectrum of hydrogen and the structure of the periodic table.
       </p>
 
       <Prerequisites items={['Quantum mechanics (Ch. 22)', 'Electrostatics — Coulomb potential (Ch. 15)']} />
@@ -37,8 +37,7 @@ export default function AtomicPage() {
         >
           Niels Bohr arrived in England in 1911 expecting to work with J. J. Thomson, who showed little interest in him. He moved to Manchester and found what he needed in Rutherford:
           a nuclear model of the atom and a mentor who trusted him. The quantum jumps in Bohr's 1913 model were entirely ad hoc — he had no deeper reason for the rules he imposed.
-          But the hydrogen spectrum came out exactly right. Rutherford wrote to him that it was remarkable the model worked at all, given how internally contradictory its premises were.
-          Bohr agreed, and spent the rest of his career trying to understand what the model was actually telling him. That effort eventually produced quantum mechanics.
+          But the hydrogen spectrum came out right. Rutherford read the draft and went straight to the weak spot: how does an electron decide what frequency to radiate at before it knows where it is going to stop? Bohr had no answer, and spent the rest of his career trying to understand what the model was actually telling him. That effort eventually produced quantum mechanics.
         </HistoryNote> that the electron in hydrogen orbits the proton only at
         specific radii where the angular momentum is quantized: L = nℏ (n = 1, 2, 3, …).
         Setting the Coulomb attraction equal to centripetal force and imposing this condition
@@ -54,7 +53,7 @@ export default function AtomicPage() {
         bound — you must supply 13.6 eV to ionize hydrogen from the ground state. The Bohr
         model correctly predicts hydrogen&apos;s spectrum but fails for multi-electron atoms and
         cannot explain line intensities or fine structure. It was superseded by Schrödinger&apos;s
-        equation — but its energy levels are exactly right for hydrogen.
+        equation — but its energy levels match hydrogen's to better than one part in ten thousand.
       </p>
 
       <WorkedExample number="23.1" title="Hydrogen Spectral Lines — the Balmer Series">
@@ -73,7 +72,7 @@ export default function AtomicPage() {
 
       <Definition number="23.1" title="Spectral Series of Hydrogen">
         <span style={{ display: 'block', marginBottom: '0.3rem' }}>Lyman series: transitions to n=1 (ultraviolet, 91–122 nm)</span>
-        <span style={{ display: 'block', marginBottom: '0.3rem' }}>Balmer series: transitions to n=2 (visible, 365–656 nm) — the series visible to the naked eye</span>
+        <span style={{ display: 'block', marginBottom: '0.3rem' }}>Balmer series: transitions to n=2 (365–656 nm) — the first four lines are visible to the naked eye</span>
         <span style={{ display: 'block', marginBottom: '0.3rem' }}>Paschen series: transitions to n=3 (near infrared)</span>
         <span style={{ display: 'block' }}>General: 1/λ = R_H (1/n_f² − 1/n_i²), R_H = 1.097×10⁷ m⁻¹ (Rydberg constant)</span>
       </Definition>
@@ -81,8 +80,7 @@ export default function AtomicPage() {
       <h2>23.2 Quantum Numbers and Orbitals</h2>
 
       <p>
-        Solving the Schrödinger equation in 3D with the Coulomb potential gives four quantum numbers
-        that completely characterize each electron state:
+        Solving the Schrödinger equation in 3D with the Coulomb potential gives three quantum numbers (n, ℓ, m_ℓ). Electron spin adds a fourth, and together they completely characterize each electron state:
       </p>
 
       <Definition number="23.2" title="The Four Quantum Numbers">
@@ -102,7 +100,7 @@ export default function AtomicPage() {
 
       <p>
         The orbital shapes are striking: s orbitals are spherical, p orbitals have two lobes
-        along an axis (<InlineMath latex="p_x, p_y, p_z" />), d orbitals have four lobes. The <strong>probability density</strong>{' '}
+        along an axis (<InlineMath latex="p_x, p_y, p_z" />), most d orbitals have four lobes. The <strong>probability density</strong>{' '}
         |ψ|² gives the region of space where the electron is likely to be found — not a definite
         orbit but a cloud.
       </p>
@@ -150,7 +148,7 @@ export default function AtomicPage() {
         </p>
         <Step label="Fill orbitals:">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶ &nbsp; (26 electrons total)</Step>
         <Step label="3d subshell:">6 electrons in 5 d-orbitals. By Hund&apos;s rule, maximize spin: ↑↑↑↑↑ + 1 paired = 4 unpaired</Step>
-        <Step label="Magnetic moment:">4 unpaired electrons → 4 Bohr magnetons of magnetic moment → iron is ferromagnetic</Step>
+        <Step label="Magnetic moment:">4 unpaired electrons give an isolated iron atom a spin moment of about 4 Bohr magnetons. In solid iron the electrons are shared between atoms and the moment is about 2.2 per atom; neighboring moments line up, which is what makes iron ferromagnetic</Step>
       </WorkedExample>
 
       <Definition number="23.4" title="Common Traps">

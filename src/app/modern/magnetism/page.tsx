@@ -28,7 +28,7 @@ export default function MagnetismPage() {
 
       <p>
         In an external field H, a free spin-J atom acquires energy <InlineMath latex="-g_J \mu_B m_J H" />.
-        The partition function <InlineMath latex="Z = \sum e^{g_J \mu_B m_J H/k_B T}" /> gives the magnetization:
+        The partition function <InlineMath latex="Z = \sum e^{g_J \mu_B m_J H/k_B T}" /> gives the magnetization (H is written in tesla here, so it stands for μ₀H):
       </p>
 
       <EqNumbered number="MG.1" latex="M = N g_J \mu_B J\, B_J(x) \qquad \text{where } x = \frac{g_J \mu_B J H}{k_B T} \text{ and } B_J \text{ is the Brillouin function}" />
@@ -39,8 +39,8 @@ export default function MagnetismPage() {
       </p>
 
       <p>
-        <strong>Diamagnetism</strong>: all materials are weakly diamagnetic. The orbital
-        response of closed shells to H gives <InlineMath latex="\chi_{\text{dia}} = -Ze^2\langle r^2\rangle/(6m_e c^2)" /> per atom (Langevin).
+        <strong>Diamagnetism</strong>: all materials have a weak diamagnetic response. The orbital
+        response of closed shells to H gives <InlineMath latex="\chi_{\text{dia}} = -\mu_0 n Z e^2\langle r^2\rangle/(6m_e)" /> for n atoms per unit volume (Langevin).
         Negative susceptibility: induced magnetization opposes applied field. Superconductors
         are perfect diamagnets (Meissner effect): χ = −1.
       </p>
@@ -58,7 +58,7 @@ export default function MagnetismPage() {
       <p>
         J &gt; 0: ferromagnetic exchange (parallel spins lower energy — triplet state preferred).
         J &lt; 0: antiferromagnetic exchange (antiparallel spins — singlet preferred).
-        Exchange integral: <InlineMath latex="J = \langle\uparrow\downarrow|1/r_{12}|\uparrow\downarrow\rangle - \langle\uparrow\downarrow|1/r_{12}|\downarrow\uparrow\rangle" /> (direct vs exchange term).
+        Exchange integral: <InlineMath latex="J \sim \left\langle ab\left|\frac{e^2}{4\pi\varepsilon_0 r_{12}}\right|ba\right\rangle" /> (the Coulomb energy with orbitals a and b swapped between the two electrons).
       </p>
 
       <p>
@@ -77,10 +77,10 @@ export default function MagnetismPage() {
 
       <p>
         Self-consistency equation: <InlineMath latex="m = B_J\!\left(g\mu_B J H_{\text{eff}}/k_B T\right)" />.
-        Curie temperature: <InlineMath latex="T_C = 2zJ\, J(J+1)/(3k_B)" /> (for J → 1/2 Ising: <InlineMath latex="T_C = zJ/(2k_B)" />).
+        Curie temperature: <InlineMath latex="T_C = 2zJ\, S(S+1)/(3k_B)" /> (for spin ½: <InlineMath latex="T_C = zJ/(2k_B)" />).
       </p>
 
-      <EqNumbered number="MG.3" latex="T_C = \frac{2zJ\, J(J+1)}{3k_B} \qquad \text{(Curie-Weiss temperature, mean field)}" />
+      <EqNumbered number="MG.3" latex="T_C = \frac{2zJ\, S(S+1)}{3k_B} \qquad \text{(Curie temperature, mean field)}" />
 
       <p>
         Below <InlineMath latex="T_C" />: spontaneous magnetization m ≠ 0. Near <InlineMath latex="T_C" />: <InlineMath latex="m \propto (T_C - T)^\beta" /> with mean-field
@@ -95,7 +95,7 @@ export default function MagnetismPage() {
         </p>
         <Step label="Mean-field:">T_C = 2zJ S(S+1)/(3k_B). With S=1, z=8: T_C = 2×8×J×2/(3×1.38×10⁻²³).</Step>
         <Step label="Solve for J:">J = 3k_B T_C/(2zS(S+1)) = 3×1.38×10⁻²³×1043/(2×8×1×2) = 4.31×10⁻²⁰/32 = 1.35×10⁻²¹ J = 0.0084 eV.</Step>
-        <Step label="Compare:">This is the effective exchange per bond. The actual 3d exchange in Fe is ~100 meV — 10× larger. Mean-field overestimates T_C by including all fluctuations as if they all point in the mean-field direction. Actual quantum Monte Carlo gives correct T_C with proper treatment of fluctuations.</Step>
+        <Step label="Compare:">This is the effective exchange per bond. Mean-field theory ignores fluctuations, so for a given J it predicts too high a T_C. Working backward from the measured T_C therefore gives a J that is somewhat too small. Iron&apos;s electrons are also not fully localized, so a single nearest-neighbor J is only a rough description.</Step>
         <Step label="Spin waves:">The low-T excitations of a ferromagnet are magnons — collective spin-wave modes with dispersion ω_k ∝ k² (quadratic, unlike phonons which are linear). Magnon contribution to heat capacity: C_V ∝ T^(3/2) (Bloch T^(3/2) law).</Step>
       </WorkedExample>
 
@@ -111,8 +111,7 @@ export default function MagnetismPage() {
       <p>
         <strong>Geometric frustration</strong>: on a triangular or kagome lattice, you cannot
         simultaneously satisfy all antiferromagnetic bonds. For three spins on a triangle:
-        two can be antiparallel but the third cannot be antiparallel to both. This frustration
-        prevents conventional magnetic order and can give rise to:
+        two can be antiparallel but the third cannot be antiparallel to both. Often the spins compromise (on the triangular lattice they settle 120° apart), but strong frustration can suppress order altogether and give rise to:
       </p>
 
       <p>
@@ -160,7 +159,7 @@ export default function MagnetismPage() {
           answer={0.2} unit="meV" tolerance={0.1}
           hints={['From mean-field: T_C = 2zJS(S+1)/(3k_B), solve for J with z=12, S=7/2, T_C=292 K', 'J = 3k_B T_C / (2 × 12 × (7/2) × (9/2)); convert joules to eV by dividing by 1.6×10⁻¹⁹']}
           problemText="Gadolinium (J = 7/2, g = 2) has T_C = 292 K. Use the mean-field Curie-Weiss formula T_C = 2zJS(S+1)/(3k_B) with z = 12 to estimate the exchange integral J in meV."
-          solution={<>Curie-Weiss law: χ = C/(T−T_C) above T_C. Plot 1/χ vs T → straight line with x-intercept at T_C and slope 1/C. Curie constant C = Nμ₀g²μ_B²J(J+1)/(3k_B) per mole. For Gd (S=7/2, L=0, J=7/2, g=2): C = 6.02×10²³×4π×10⁻⁷×4×(9.274×10⁻²⁴)²×(7/2)(9/2)/(3×1.38×10⁻²³) ≈ 7.82 emu·K/mol. T_C(Gd) = 292 K (measured). From Curie-Weiss: T_C = 2zJS(S+1)/(3k_B). For HCP Gd (z=12): J = 3×1.38×10⁻²³×292/(2×12×7/2×9/2) = 1.21×10⁻²⁰/378 = 3.2×10⁻²³ J = 0.2 meV. This is the nearest-neighbor RKKY exchange (itinerant electrons mediate the 4f-4f interaction): J_RKKY ∝ cos(2k_F r)/(k_F r)³ — oscillatory with distance. Measurements: χ vs T measured by SQUID (superconducting quantum interference device), sensitive to 10⁻¹² emu.</>}>
+          solution={<>Curie-Weiss law: χ = C/(T−T_C) above T_C. Plot 1/χ vs T → straight line with x-intercept at T_C and slope 1/C. Curie constant C = Nμ₀g²μ_B²J(J+1)/(3k_B) per mole. For Gd (S=7/2, L=0, J=7/2, g=2): C = 6.02×10²³×4π×10⁻⁷×4×(9.274×10⁻²⁴)²×(7/2)(9/2)/(3×1.38×10⁻²³) ≈ 9.9×10⁻⁵ m³·K/mol (7.9 emu·K/mol). T_C(Gd) = 292 K (measured). From Curie-Weiss: T_C = 2zJS(S+1)/(3k_B). For HCP Gd (z=12): J = 3×1.38×10⁻²³×292/(2×12×7/2×9/2) = 1.21×10⁻²⁰/378 = 3.2×10⁻²³ J = 0.2 meV. This is the nearest-neighbor RKKY exchange (itinerant electrons mediate the 4f-4f interaction): J_RKKY ∝ cos(2k_F r)/(k_F r)³ — oscillatory with distance. Measurements: χ vs T measured by SQUID (superconducting quantum interference device), sensitive to 10⁻¹² emu.</>}>
           Gadolinium (Gd³⁺, J = 7/2, g = 2) has T_C = 292 K. Use the Curie-Weiss law to estimate the exchange integral J for a z = 12 lattice. What is the Curie constant?
         </InteractiveProblem>
 
@@ -175,12 +174,12 @@ export default function MagnetismPage() {
           hints={['Larmor frequency: ν_L = γH₀/(2π) with γ = 2.675×10⁸ rad/(s·T)', 'At H₀ = 3 T: ν_L = 2.675×10⁸ × 3 / (2π)']}
           problemText="Calculate the proton Larmor frequency (in MHz) at a clinical MRI field of H₀ = 3 T, given γ = 2.675×10⁸ rad/(s·T)."
           solution={<>MRI signal: magnetization M₀ = χ H₀ ∝ H₀/T. At H₀ = 3 T: ν_L = γ H₀/(2π) = 2.675×10⁸×3/(2π) = 127.7 MHz. Signal (from Faraday induction): V ∝ ω_L M₀ ∝ H₀². SNR ∝ H₀^(7/4) (including noise from coil resistance). At H₀=7T (research): SNR ∝ (7/3)^(7/4) = 2.33^(7/4) ≈ 4.4× better than 3T. Spatial encoding: gradient G_z applied → ν(z) = γ(H₀+G_z z)/(2π). RF pulse at ν(z₀) → selects slice at z₀. Phase encoding: gradient G_y for time τ → phase = γ G_y y τ. Frequency encoding: G_x during readout → ν(x) = γ(H₀+G_x x)/(2π). FID signal: S(t) = ∫∫ ρ(x,y) e^(iγG_x x t) e^(iφ_y(y)) e^(−t/T₂*) dx dy. 2D Fourier transform → image. Resolution: Δx = 2π/(γ G_x T_acq). For G_x = 10 mT/m, T_acq = 10 ms: Δx = 2π/(2.675×10⁸×0.01×0.01) = 0.23 mm.</>}>
-          Explain the physics of MRI. How does spatial encoding work? Why does SNR scale as H₀²? What is achievable resolution at 3 T?
+          Explain the physics of MRI. How does spatial encoding work? Why does the signal scale as H₀²? What is achievable resolution at 3 T?
         </InteractiveProblem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Kitaev honeycomb model: spin-1/2 on a honeycomb lattice. H = −J_x Σ_x K^x_j K^x_k − J_y Σ_y K^y_j K^y_k − J_z Σ_z K^z_j K^z_k. Each bond has a direction-dependent Ising-like coupling. Exact solution: map to Majorana fermions c_j (Jordan-Wigner extended). Each site: two Majoranas a_j, b_j with c_j = ia_j b_j. Define link variables u_(jk) = ib_j b_k for each bond (conserved quantities, Z₂ gauge field). In the flux-free sector (u=+1): H_Majorana = free Majorana fermion hopping. Dispersion: for J_x=J_y=J_z=J: Dirac cones at K, K' points (gapless). For J_z ≫ J_x,J_y: gapped phase. The gapless phase has topological nature: non-Abelian anyons in the vortex sector. Physical realization: α-RuCl₃, Na₂IrO₃ (strong spin-orbit, honeycomb). Signatures: fractionalization of neutron scattering response (no magnon peak), spin-1/2 continuum. Nobel candidate work (Kitaev 2006).</>}>
-          Describe the Kitaev honeycomb model and its exact solution via Majorana fermions. Why is this a quantum spin liquid and what physical materials realize it?
+          solution={<>Kitaev honeycomb model: spin-1/2 on a honeycomb lattice. H = −J_x Σ_x σ^x_j σ^x_k − J_y Σ_y σ^y_j σ^y_k − J_z Σ_z σ^z_j σ^z_k. Each bond has a direction-dependent Ising-like coupling. Exact solution: write each spin with four Majorana fermions b^x, b^y, b^z and c, as σ^α_j = i b^α_j c_j. Define link variables u_(jk) = i b^α_j b^α_k for each α-type bond (conserved quantities, Z₂ gauge field). In the flux-free sector (u=+1): H_Majorana = free Majorana fermion hopping. Dispersion: for J_x=J_y=J_z=J: Dirac cones at K, K' points (gapless). For J_z ≫ J_x,J_y: gapped phase. When a magnetic field opens a gap in the gapless phase, its vortices become non-Abelian anyons. Candidate materials: α-RuCl₃, Na₂IrO₃ (strong spin-orbit, honeycomb), although both order magnetically at low temperature. Signatures: fractionalization of neutron scattering response (no magnon peak), spin-1/2 continuum. The model is due to Kitaev (2006).</>}>
+          Describe the Kitaev honeycomb model and its exact solution via Majorana fermions. Why is this a quantum spin liquid and which materials come close to it?
         </Problem>
       </PracticeProblems>
 
@@ -189,7 +188,7 @@ export default function MagnetismPage() {
         'Exchange interaction J: J>0 ferromagnet, J<0 antiferromagnet. From wavefunction overlap + Pauli.',
         'Curie temperature: T_C = 2zJS(S+1)/(3k_B) from mean field. Curie-Weiss: χ = C/(T−T_C).',
         'Magnon dispersion: ω ∝ k² (ferromagnet). Low-T heat capacity C ∝ T^(3/2) (Bloch).',
-        'Frustration (triangular/kagome): prevents long-range order → quantum spin liquid, fractional excitations.',
+        'Frustration (triangular/kagome): can suppress long-range order → quantum spin liquid, fractional excitations.',
         'Larmor precession: dS/dt = γS×H. NMR/MRI uses ω_L = γH to probe matter.',
       ]} />
     </div>
