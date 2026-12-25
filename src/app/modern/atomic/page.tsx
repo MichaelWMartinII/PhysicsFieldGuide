@@ -161,20 +161,26 @@ export default function AtomicPage() {
       </Definition>
 
       <PracticeProblems section="23.1–23.4 Atomic Structure">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={-1.51} unit="eV" tolerance={0.02}
-          hints={['E_n = −13.6/n² eV']}
-          problemText="Find the energy of the n=3 level of hydrogen (eV)."
-          solution={<>E₃ = −13.6/9 = <strong>−1.51 eV</strong></>}>
-          What is the energy of the n = 3 energy level in hydrogen?
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={6.04} unit="eV" tolerance={0.02}
+          hints={[
+            'For a one-electron ion, E_n = −13.6 Z²/n² eV.',
+            'Removing the electron means raising its energy from E₃ to zero.',
+          ]}
+          problemText="A helium ion He⁺ has a single electron, so its levels follow the hydrogen pattern with Z = 2. How much energy does it take to remove the electron from the n = 3 level?"
+          solution={<>E₃ = −13.6(2²)/3² = −6.04 eV, so it takes <strong>6.04 eV</strong>. That is four times the value for hydrogen in the same level.</>}>
+          A helium ion He⁺ has a single electron, so its levels follow the hydrogen pattern with Z = 2. How much energy does it take to remove the electron from the n = 3 level?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={657} unit="nm" tolerance={0.01}
-          hints={['ΔE = E₃ − E₂. λ = hc/ΔE. Use hc = 1240 eV·nm.']}
-          problemText="Find the wavelength (nm) of the n=3→n=2 hydrogen transition."
-          solution={<>ΔE = 1.889 eV. λ = 1240/1.889 = <strong>657 nm</strong></>}>
-          Find the wavelength of the photon emitted in the n = 3 → n = 2 transition of hydrogen.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={5} unit="" tolerance={0.02}
+          hints={[
+            'Convert the wavelength to a photon energy with hc = 1240 eV·nm.',
+            'Add the photon energy to E₂ = −3.40 eV, then find the n that matches.',
+          ]}
+          problemText="Hydrogen emits violet light at 434 nm in a transition that ends at n = 2. Which level did the electron start from?"
+          solution={<>The photon energy is 1240/434 = 2.857 eV. The starting level has E = −3.40 + 2.857 = −0.543 eV. n² = 13.6/0.543 = 25, so n = <strong>5</strong></>}>
+          Hydrogen emits violet light at 434 nm in a transition that ends at n = 2. Which level did the electron start from?
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"

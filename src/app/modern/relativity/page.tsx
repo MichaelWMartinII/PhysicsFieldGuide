@@ -173,12 +173,15 @@ export default function RelativityPage() {
       </Definition>
 
       <PracticeProblems section="21.1–21.5 Special Relativity">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={7.09} unit="" tolerance={0.02}
-          hints={['γ = 1/√(1−v²/c²). Compute 1 − (0.99)².']}
-          problemText="Find γ for v = 0.99c."
-          solution={<>γ = 1/√(1−0.9801) = 1/√0.0199 = <strong>7.09</strong></>}>
-          Calculate the Lorentz factor γ for a particle moving at v = 0.99c.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={0.943} unit="c" tolerance={0.01}
+          hints={[
+            'Clocks running at one third the rate means γ = 3.',
+            'Rearrange γ = 1/√(1 − v²/c²) for v/c.',
+          ]}
+          problemText="How fast must a spaceship travel for its clocks to run at one third the rate of clocks on Earth? Give the answer as a fraction of c."
+          solution={<>v/c = √(1 − 1/γ²) = √(1 − 1/9) = √0.8889 = <strong>0.943</strong></>}>
+          How fast must a spaceship travel for its clocks to run at one third the rate of clocks on Earth? Give the answer as a fraction of c.
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
@@ -190,11 +193,14 @@ export default function RelativityPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={3.11} unit="MeV" tolerance={0.03}
-          hints={['K = (γ−1)mc². mc² for electron = 0.511 MeV.']}
-          problemText="Electron at v=0.99c (γ=7.09). Find kinetic energy in MeV."
-          solution={<>K = (7.09−1)×0.511 = 6.09×0.511 = <strong>3.11 MeV</strong></>}>
-          An electron is accelerated to 0.99c (γ = 7.09). Find its relativistic kinetic energy in MeV.
+          answer={2.45} unit="MeV" tolerance={0.03}
+          hints={[
+            'The work equals the change in kinetic energy, which is Δγ mc².',
+            'Find γ at each speed first. Do not use ½mv².',
+          ]}
+          problemText="How much work does it take to speed an electron up from 0.90c to 0.99c? (mc² = 0.511 MeV)"
+          solution={<>At 0.90c, γ = 2.29. At 0.99c, γ = 7.09. W = (7.09 − 2.29)(0.511) = <strong>2.45 MeV</strong>. Getting from rest to 0.90c took only 0.66 MeV, so the last 9% of c costs nearly four times as much.</>}>
+          How much work does it take to speed an electron up from 0.90c to 0.99c? (mc² = 0.511 MeV)
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

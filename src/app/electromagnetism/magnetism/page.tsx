@@ -165,27 +165,36 @@ export default function MagnetismPage() {
 
       <PracticeProblems section="17.1–17.4 Magnetic Fields">
         <InteractiveProblem n={1} difficulty="easy"
-          answer={0.209} unit="m" tolerance={0.02}
-          hints={['r = mv/|q|B. Plug in m = 1.67×10⁻²⁷ kg, v = 2×10⁶ m/s, q = 1.6×10⁻¹⁹ C, B = 0.1 T.']}
-          problemText="Proton at v=2×10⁶ m/s in B=0.1 T field. Find cyclotron radius in meters."
-          solution={<><InlineMath latex="r = \frac{mv}{qB} = \frac{(1.67\times10^{-27})(2\times10^6)}{(1.6\times10^{-19})(0.1)}" /> = <strong>0.209 m</strong></>}>
-          A proton moves at 2×10⁶ m/s perpendicular to a 0.1 T field. Find the cyclotron radius.
+          answer={1.76e7} unit="m/s" tolerance={0.02}
+          hints={[
+            'The magnetic force supplies the centripetal force: qvB = mv²/r.',
+            'Solve for v, and convert the field to tesla and the radius to meters.',
+          ]}
+          problemText="An electron (m = 9.11×10⁻³¹ kg) moves in a circle of radius 5.0 cm in a 2.0 mT magnetic field perpendicular to its motion. How fast is it moving?"
+          solution={<>v = qBr/m = (1.6×10⁻¹⁹)(2.0×10⁻³)(0.050)/(9.11×10⁻³¹) = <strong>1.76×10⁷ m/s</strong>, about 6% of the speed of light.</>}>
+          An electron (m = 9.11×10⁻³¹ kg) moves in a circle of radius 5.0 cm in a 2.0 mT magnetic field perpendicular to its motion. How fast is it moving?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={8e-5} unit="N/m" tolerance={0.02}
-          hints={['B₁ = μ₀I₁/(2πd), then F/L = I₂ B₁']}
-          problemText="Two wires 0.5 m apart, I₁=10 A, I₂=20 A. Find force per unit length (N/m)."
-          solution={<>B₁ = 4×10⁻⁶ T. F/L = 20 × 4×10⁻⁶ = <strong>8×10⁻⁵ N/m</strong></>}>
-          Two parallel wires are 0.5 m apart carrying I₁ = 10 A and I₂ = 20 A. Find the force per meter.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={13.4} unit="A" tolerance={0.02}
+          hints={[
+            'Start from F/L = μ₀I₁I₂/(2πd) with both currents equal to I.',
+            'Rearranging gives I² = 2πd(F/L)/μ₀.',
+          ]}
+          problemText="Two long parallel wires 2.0 cm apart carry equal currents in opposite directions. Each pushes the other away with a force of 1.8×10⁻³ N per meter. Find the current."
+          solution={<>I² = 2πd(F/L)/μ₀ = (0.020)(1.8×10⁻³)/(2×10⁻⁷) = 180 A². I = √180 = <strong>13.4 A</strong></>}>
+          Two long parallel wires 2.0 cm apart carry equal currents in opposite directions. Each pushes the other away with a force of 1.8×10⁻³ N per meter. Find the current.
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={4e-6} unit="T" tolerance={0.02}
-          hints={['B = μ₀I/(2πr). Use μ₀ = 4π×10⁻⁷ T·m/A.']}
-          problemText="Find B (in T) at 0.5 m from an infinite wire carrying 10 A."
-          solution={<>B = (4π×10⁻⁷ × 10)/(2π × 0.5) = <strong>4×10⁻⁶ T = 4 μT</strong></>}>
-          Find the magnetic field 0.5 m from an infinite straight wire carrying 10 A.
+          answer={16} unit="μT" tolerance={0.02}
+          hints={[
+            'Find the field of each wire separately at a distance of 5.0 cm.',
+            'Use the right-hand rule at the midpoint. Do the two fields point the same way or opposite ways?',
+          ]}
+          problemText="Two long parallel wires 10 cm apart carry 6.0 A and 2.0 A in the same direction. Find the size of the magnetic field midway between them."
+          solution={<>At the midpoint r = 0.050 m from each wire. B₁ = (2×10⁻⁷)(6.0)/0.050 = 24 μT and B₂ = (2×10⁻⁷)(2.0)/0.050 = 8 μT. Between wires with parallel currents the fields point in opposite directions, so B = 24 − 8 = <strong>16 μT</strong></>}>
+          Two long parallel wires 10 cm apart carry 6.0 A and 2.0 A in the same direction. Find the size of the magnetic field midway between them.
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

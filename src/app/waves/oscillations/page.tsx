@@ -173,12 +173,15 @@ export default function OscillationsPage() {
           A 0.5 kg block is attached to a spring with k = 10 N/m. What is the period of oscillation?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={0.994} unit="m" tolerance={0.02}
-          hints={['T = 2π√(L/g) → L = g(T/2π)²', 'T = 2 s, g = 9.81 m/s². Compute (T/2π)² = (2/6.283)² = 0.1013. Then L = 9.81 × 0.1013.']}
-          problemText="Find the length of a pendulum that has period T = 2.0 s on Earth. (g = 9.81 m/s²)"
-          solution={<>L = g(T/2π)² = 9.81 × (2/2π)² = 9.81 × 0.1013 = <strong>0.994 m</strong></>}>
-          What length pendulum has a period of exactly 2.0 s on Earth? (g = 9.81 m/s²)
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={3.70} unit="m/s²" tolerance={0.02}
+          hints={[
+            'Find the period of a single swing first.',
+            'Rearrange T = 2π√(L/g) for g.',
+          ]}
+          problemText="An explorer on another planet sets a 0.50 m pendulum swinging through a small angle and times 10 full swings at 23.1 s. What is the gravitational acceleration there?"
+          solution={<>T = 23.1/10 = 2.31 s. g = 4π²L/T² = 4π²(0.50)/(2.31)² = <strong>3.70 m/s²</strong>, about the value on Mars.</>}>
+          An explorer on another planet sets a 0.50 m pendulum swinging through a small angle and times 10 full swings at 23.1 s. What is the gravitational acceleration there?
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"

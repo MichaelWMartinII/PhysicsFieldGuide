@@ -150,20 +150,26 @@ export default function ChaosPage() {
       </Definition>
 
       <PracticeProblems section="C.1–C.4 Nonlinear Dynamics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={3.5699} unit="" tolerance={0.001}
-          hints={['The period-doubling accumulation point for the logistic map is r_∞ ≈ 3.5699.']}
-          problemText="At what parameter value r_∞ does the logistic map first become chaotic (period-doubling accumulation point)?"
-          solution={<>r_∞ ≈ <strong>3.5699</strong> (Feigenbaum point)</>}>
-          State the parameter value at which the logistic map transitions to chaos via the period-doubling route.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={0.799} unit="" tolerance={0.005}
+          hints={[
+            'You can iterate on a calculator: start at x = 0.5 and apply 3.2x(1 − x) until it repeats.',
+            'For an exact answer, the two values are the roots of r²x² − r(r + 1)x + (r + 1) = 0.',
+          ]}
+          problemText="At r = 3.2 the logistic map settles into a cycle that jumps between two values. Find the larger one."
+          solution={<>The two values are x = [r + 1 ± √((r − 3)(r + 1))]/(2r) = [4.2 ± √0.84]/6.4, or 0.513 and <strong>0.799</strong>. Check: 3.2(0.513)(1 − 0.513) = 0.799.</>}>
+          At r = 3.2 the logistic map settles into a cycle that jumps between two values. Find the larger one.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={4.669} unit="" tolerance={0.01}
-          hints={['The Feigenbaum constant δ ≈ 4.669 is the universal ratio of successive bifurcation intervals.']}
-          problemText="What is the Feigenbaum constant δ for the period-doubling route to chaos?"
-          solution={<>δ = <strong>4.669...</strong> — universal for all period-doubling routes to chaos</>}>
-          State the Feigenbaum constant and explain its universality.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={15.2} unit="time units" tolerance={0.03}
+          hints={[
+            'Nearby trajectories separate as e^(λt).',
+            'Set 10⁻⁶ e^(λt) = 1 and solve for t.',
+          ]}
+          problemText="The Lorenz system has a largest Lyapunov exponent of about 0.906 per time unit. If the starting point is known to within 10⁻⁶, roughly how long until the error grows to about 1?"
+          solution={<>t = ln(10⁶)/λ = 13.8/0.906 = <strong>15.2 time units</strong>. Measuring the start a thousand times better adds only 7.6 more. That is why better data extends a weather forecast so slowly.</>}>
+          The Lorenz system has a largest Lyapunov exponent of about 0.906 per time unit. If the starting point is known to within 10⁻⁶, roughly how long until the error grows to about 1?
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

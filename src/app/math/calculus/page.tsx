@@ -187,28 +187,37 @@ export default function CalculusPage() {
       </Definition>
 
       <PracticeProblems section="25.1–25.4 Calculus">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={-6} unit="" tolerance={0.01}
-          hints={['Power rule: d/dx[xⁿ] = nxⁿ⁻¹. Evaluate at x=1.']}
-          problemText="Find f'(1) where f(x) = 3x³ − 12x² + 9x + 2."
-          solution={<>f&apos;(x) = 9x²−24x+9. f&apos;(1) = 9(1)²−24(1)+9 = <strong>−6</strong>.</>}>
-          Find the derivative of f(x) = 3x³ − 12x² + 9x + 2 and evaluate it at x = 1.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={0.368} unit="" tolerance={0.02}
+          hints={[
+            'This is a product of two functions, so use the product rule.',
+            'The derivative of e⁻ˣ is −e⁻ˣ (chain rule).',
+          ]}
+          problemText="Find the derivative of f(x) = x²e⁻ˣ and evaluate it at x = 1."
+          solution={<>f&apos;(x) = 2xe⁻ˣ − x²e⁻ˣ = x(2 − x)e⁻ˣ. f&apos;(1) = 1 × 1 × e⁻¹ = <strong>0.368</strong>. The factor (2 − x) also shows that f peaks at x = 2.</>}>
+          Find the derivative of f(x) = x²e⁻ˣ and evaluate it at x = 1.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={0.5} unit="kA²" tolerance={0.01}
-          hints={['W = ∫₀^A kx dx = k[x²/2]₀^A']}
-          problemText="Spring F=kx compressed to x=A. Find work in units of kA²."
-          solution={<>W = k·A²/2 = <strong>0.5 kA²</strong></>}>
-          Find the work done compressing a spring (F = kx) from x = 0 to x = A. Express as a multiple of kA².
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={6} unit="J" tolerance={0.02}
+          hints={[
+            'The force changes along the way, so integrate F over x.',
+            'Integrate each term separately: x becomes x²/2 and x³ becomes x⁴/4.',
+          ]}
+          problemText="A stiffening spring pulls back with force F = kx + βx³, where k = 200 N/m and β = 5000 N/m³. Find the work needed to stretch it from x = 0 to x = 0.20 m."
+          solution={<>W = kx²/2 + βx⁴/4 = 200(0.20)²/2 + 5000(0.20)⁴/4 = 4.0 + 2.0 = <strong>6.0 J</strong></>}>
+          A stiffening spring pulls back with force F = kx + βx³, where k = 200 N/m and β = 5000 N/m³. Find the work needed to stretch it from x = 0 to x = 0.20 m.
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={0.0833} unit="ML²" tolerance={0.02}
-          hints={['I = (M/L)∫x²dx from −L/2 to L/2. Result is ML²/12.']}
-          problemText="Moment of inertia of thin rod about center. Find I in units of ML²."
-          solution={<>I = ML²/12 ≈ <strong>0.0833 ML²</strong></>}>
-          A uniform rod (mass M, length L) rotates about its center. Find its moment of inertia I.
+          answer={0.5} unit="ML²" tolerance={0.02}
+          hints={[
+            'Use dm = cx dx. You need two integrals: one for the mass and one for the moment of inertia.',
+            'M = ∫ cx dx and I = ∫ x²(cx) dx, both from 0 to L. Then eliminate c.',
+          ]}
+          problemText="A rod of mass M and length L is heavier toward one end: its density is λ(x) = cx, where x is measured from the light end. Find its moment of inertia about the light end, as a multiple of ML²."
+          solution={<>M = cL²/2, so c = 2M/L². I = cL⁴/4 = (2M/L²)(L⁴/4) = <strong>0.5 ML²</strong>. A uniform rod gives ML²/3 about its end. This one is larger because more of the mass is far from the axis.</>}>
+          A rod of mass M and length L is heavier toward one end: its density is λ(x) = cx, where x is measured from the light end. Find its moment of inertia about the light end, as a multiple of ML².
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

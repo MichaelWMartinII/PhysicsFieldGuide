@@ -140,11 +140,14 @@ export default function SolidStatePage() {
 
       <PracticeProblems section="SS.1–SS.4 Solid-State Physics">
         <InteractiveProblem n={1} difficulty="easy"
-          answer={1.1} unit="eV" tolerance={0.05}
-          hints={['Silicon band gap is a standard material property: E_g = 1.1 eV at room temperature.']}
-          problemText="What is the band gap of silicon (eV) at room temperature?"
-          solution={<>Silicon: E_g = <strong>1.1 eV</strong>. GaAs: 1.4 eV. Ge: 0.67 eV. SiO₂: 9 eV (insulator).</>}>
-          State the band gap of silicon at room temperature and classify it as a metal, semiconductor, or insulator.
+          answer={1130} unit="nm" tolerance={0.02}
+          hints={[
+            'A photon must carry at least the gap energy to lift an electron into the conduction band.',
+            'λ = hc/E with hc = 1240 eV·nm.',
+          ]}
+          problemText="Silicon has a band gap of 1.1 eV. What is the longest wavelength of light that a silicon solar cell can absorb?"
+          solution={<>λ = 1240/1.1 = <strong>1130 nm</strong>, in the infrared. Longer wavelengths pass straight through, so silicon looks opaque to your eye but clear to an infrared camera.</>}>
+          Silicon has a band gap of 1.1 eV. What is the longest wavelength of light that a silicon solar cell can absorb?
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"

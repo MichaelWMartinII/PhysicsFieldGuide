@@ -183,19 +183,25 @@ export default function SoundPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
-          answer={85.75} unit="Hz" tolerance={0.02}
-          hints={['For open-open tube: f = v/(2L).']}
-          problemText="Open organ pipe, L=2.0 m, v=343 m/s. Find fundamental frequency (Hz)."
-          solution={<>f₁ = 343/(2×2.0) = 343/4 = <strong>85.75 Hz</strong></>}>
-          An open organ pipe is 2.0 m long. Find its fundamental frequency. (v = 343 m/s)
+          answer={0.780} unit="m" tolerance={0.02}
+          hints={[
+            'One end is a displacement node and the other an antinode. What fraction of a wavelength fits between them?',
+            'A quarter wavelength fits, so f₁ = v/(4L).',
+          ]}
+          problemText="A pipe closed at one end has a lowest note of 110 Hz. How long is the pipe? (v = 343 m/s)"
+          solution={<>L = v/(4f₁) = 343/(4 × 110) = <strong>0.780 m</strong>. An open pipe would need to be twice as long for the same note.</>}>
+          A pipe closed at one end has a lowest note of 110 Hz. How long is the pipe? (v = 343 m/s)
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={89} unit="dB" tolerance={0.01}
-          hints={['β = 10 log(I/I₀). Inverse square: the intensity at 10 m is 1/100 of that at 1 m. Or subtract 20 dB.']}
-          problemText="Sound is 109 dB at 1 m from a speaker. What is it at 10 m?"
-          solution={<>I drops by factor 100 → β drops by 20 dB → 109 − 20 = <strong>89 dB</strong></>}>
-          A sound measures 109 dB at 1 m from a speaker. What does it measure at 10 m?
+          answer={80} unit="dB" tolerance={0.01}
+          hints={[
+            'Decibels do not add. Intensities do.',
+            'Ten violins give ten times the intensity of one.',
+          ]}
+          problemText="One violin sounds at 70 dB where you are sitting. Nine more violins join in, all equally loud and equally far from you. What is the sound level now?"
+          solution={<>The intensity is 10 times larger, so the level rises by 10 log₁₀(10) = 10 dB: 70 + 10 = <strong>80 dB</strong></>}>
+          One violin sounds at 70 dB where you are sitting. Nine more violins join in, all equally loud and equally far from you. What is the sound level now?
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

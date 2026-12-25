@@ -175,20 +175,26 @@ export default function InductionPage() {
       </WorkedExample>
 
       <PracticeProblems section="18.1–18.4 Electromagnetic Induction">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={37.7} unit="mV" tolerance={0.02}
-          hints={['ε = ΔΦ/Δt. First find ΔΦ = ΔB × A = ΔB × πr².']}
-          problemText="Loop r=10 cm, B increases 0.2→0.8 T in 0.5 s. Find induced EMF (mV)."
-          solution={<>A = π(0.1)² = 0.0314 m². ΔΦ = 0.6×0.0314 = 0.01885 Wb. ε = 0.01885/0.5 = <strong>37.7 mV</strong></>}>
-          A circular loop of radius 10 cm sits in a field that increases from 0.2 T to 0.8 T in 0.5 s. Find the induced EMF.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={1.51} unit="V" tolerance={0.02}
+          hints={[
+            'Flipping the coil reverses the flux through it. It does not just drop to zero.',
+            'The change in flux is 2BA per turn. Multiply by N and divide by the time.',
+          ]}
+          problemText="A flat coil of 50 turns and radius 4.0 cm faces straight into a 0.30 T magnetic field. It is flipped over (turned through 180°) in 0.10 s. Find the size of the average induced EMF."
+          solution={<>A = π(0.040)² = 5.03×10⁻³ m². The flux goes from +BA to −BA, so ΔΦ = 2BA = 2(0.30)(5.03×10⁻³) = 3.02×10⁻³ Wb per turn. ε = NΔΦ/Δt = 50(3.02×10⁻³)/0.10 = <strong>1.51 V</strong></>}>
+          A flat coil of 50 turns and radius 4.0 cm faces straight into a 0.30 T magnetic field. It is flipped over (turned through 180°) in 0.10 s. Find the size of the average induced EMF.
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
-          answer={12} unit="V" tolerance={0.01}
-          hints={['V₂ = V₁ × N₂/N₁']}
-          problemText="Transformer: N₁=2000, N₂=100, V₁=240 V. Find V₂."
-          solution={<>V₂ = 240 × 100/2000 = <strong>12 V</strong></>}>
-          A transformer with 2000 primary and 100 secondary turns connects to 240 V. Find the secondary voltage.
+          answer={0.20} unit="A" tolerance={0.02}
+          hints={[
+            'An ideal transformer loses no energy, so power in equals power out.',
+            'I₁V₁ = I₂V₂.',
+          ]}
+          problemText="A doorbell transformer steps 120 V down to 16 V. While the bell rings it draws 1.5 A from the secondary. If the transformer is ideal, what current flows in the primary?"
+          solution={<>Power delivered = 16 V × 1.5 A = 24 W. I₁ = 24/120 = <strong>0.20 A</strong>. The voltage goes down by a factor of 7.5, so the current goes up by the same factor.</>}>
+          A doorbell transformer steps 120 V down to 16 V. While the bell rings it draws 1.5 A from the secondary. If the transformer is ideal, what current flows in the primary?
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"

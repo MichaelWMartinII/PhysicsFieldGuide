@@ -184,12 +184,15 @@ export default function HamiltonianPage() {
           A harmonic oscillator has spring constant k = 50 N/m and mass m = 2 kg. Find ω₀.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={1} unit="" tolerance={0.01}
-          hints={['Liouville\'s theorem: Hamiltonian flow preserves phase space volume. The Jacobian determinant = 1.']}
-          problemText="For the harmonic oscillator phase flow, what is the Jacobian determinant of the time-evolution map?"
-          solution={<>By Liouville&apos;s theorem, the Jacobian = <strong>1</strong> (volume-preserving flow)</>}>
-          State the Jacobian determinant of the time-evolution map for a Hamiltonian system, by Liouville's theorem.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={12} unit="×10⁻²⁴ kg·m/s" tolerance={0.02}
+          hints={[
+            'Which property of the region does Liouville’s theorem protect?',
+            'The area Δx Δp stays the same.',
+          ]}
+          problemText="A bunch of particles fills a rectangle in phase space with Δx = 2.0 mm and Δp = 3.0×10⁻²⁴ kg·m/s. Forces described by a Hamiltonian squeeze it to Δx = 0.50 mm. If it is a rectangle again, what is Δp now?"
+          solution={<>The area Δx Δp cannot change. Δx shrinks by a factor of 4, so Δp grows by 4: Δp = 4(3.0×10⁻²⁴) = <strong>12×10⁻²⁴ kg·m/s</strong>. Focusing a particle beam in position always spreads it in momentum.</>}>
+          A bunch of particles fills a rectangle in phase space with Δx = 2.0 mm and Δp = 3.0×10⁻²⁴ kg·m/s. Forces described by a Hamiltonian squeeze it to Δx = 0.50 mm. If it is a rectangle again, what is Δp now?
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

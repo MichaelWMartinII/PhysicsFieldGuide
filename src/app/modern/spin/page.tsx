@@ -143,12 +143,15 @@ export default function SpinPage() {
       </Definition>
 
       <PracticeProblems section="SP.1–SP.4 Spin and Angular Momentum">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={0.5} unit="" tolerance={0.02}
-          hints={['Eigenstates of Sx: |+x⟩ = (|↑⟩+|↓⟩)/√2. P(+x) = |⟨+x|↑⟩|².']}
-          problemText="Electron in state |↑⟩ (spin-up along z). Probability of measuring +ℏ/2 along x?"
-          solution={<>|⟨+x|↑⟩|² = |1/√2|² = <strong>0.5</strong></>}>
-          An electron is in state |↑⟩. Find the probability of obtaining +ℏ/2 in an x-direction spin measurement.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={0.75} unit="" tolerance={0.02}
+          hints={[
+            'Along the tilted axis the state is cos(θ/2)|↑⟩ + sin(θ/2)|↓⟩, up to a phase.',
+            'Note the half angle: use 30°, not 60°.',
+          ]}
+          problemText="An electron’s spin points along an axis tilted 60° from the z-axis. Find the probability of measuring +ℏ/2 along z."
+          solution={<>P = cos²(θ/2) = cos² 30° = <strong>0.75</strong>. At θ = 90° the same formula gives 1/2, the result in the example.</>}>
+          An electron’s spin points along an axis tilted 60° from the z-axis. Find the probability of measuring +ℏ/2 along z.
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"

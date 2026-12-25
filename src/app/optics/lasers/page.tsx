@@ -162,12 +162,15 @@ export default function LasersPage() {
           A He-Ne laser has cavity length L = 0.30 m. What is the spacing between adjacent longitudinal modes?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={0.0167} unit="m⁻¹" tolerance={0.05}
-          hints={['Threshold: R₁R₂ e^(2gL) = 1. g = ln(1/R₁R₂)/(2L). R₁=1, R₂=0.99.']}
-          problemText="Cavity L=0.30 m, R₁=1.0, R₂=0.99. Find threshold gain g (m⁻¹)."
-          solution={<>g = ln(1/0.99)/(2×0.30) = 0.01005/0.60 = <strong>0.0167 m⁻¹</strong></>}>
-          A He-Ne laser (L = 0.30 m, R₁ = 1.0, R₂ = 0.99) reaches threshold. Find the minimum gain coefficient g (m⁻¹).
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={22.8} unit="cm⁻¹" tolerance={0.03}
+          hints={[
+            'At threshold, the gain over one round trip exactly makes up for the light lost at both ends.',
+            'Both reflectivities are 0.32. Work with L = 0.050 cm to get the answer in cm⁻¹.',
+          ]}
+          problemText="A diode laser cavity is only 0.50 mm long, and its two bare cleaved ends each reflect 32% of the light. Ignoring other losses, find the threshold gain coefficient."
+          solution={<>g = ln(1/(R₁R₂))/(2L) = ln(1/0.32²)/(2 × 0.050 cm) = 2.28/0.10 = <strong>22.8 cm⁻¹</strong>. That is more than 100,000 times the He-Ne value in the example. Semiconductors can supply it, which is why diode lasers work without good mirrors.</>}>
+          A diode laser cavity is only 0.50 mm long, and its two bare cleaved ends each reflect 32% of the light. Ignoring other losses, find the threshold gain coefficient.
         </InteractiveProblem>
 
         <Problem n={3} difficulty="medium"

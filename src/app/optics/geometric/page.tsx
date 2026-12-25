@@ -162,20 +162,26 @@ export default function GeometricOpticsPage() {
       </Definition>
 
       <PracticeProblems section="19.1–19.3 Geometric Optics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={27.7} unit="°" tolerance={0.015}
-          hints={['Snell\'s law: sin θ₂ = n₁ sin θ₁ / n₂ = sin(45°)/1.52']}
-          problemText="Light in air hits glass (n=1.52) at 45°. Find the refraction angle (degrees)."
-          solution={<>sin θ₂ = sin45°/1.52 = 0.465 → θ₂ = arcsin(0.465) = <strong>27.7°</strong></>}>
-          A ray in air strikes glass (n = 1.52) at an angle of incidence of 45°. Find the refracted angle.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={61.1} unit="°" tolerance={0.015}
+          hints={[
+            'Neither side is air here, so both indices appear in Snell’s law.',
+            'The ray goes into the lower index, so expect it to bend away from the normal.',
+          ]}
+          problemText="A light ray travels up through a glass block (n = 1.52) and meets water (n = 1.33) lying on top of it, at 50° to the normal. At what angle to the normal does it travel in the water?"
+          solution={<>sin θ₂ = n₁ sin θ₁/n₂ = 1.52 × sin 50°/1.33 = 0.875. θ₂ = <strong>61.1°</strong></>}>
+          A light ray travels up through a glass block (n = 1.52) and meets water (n = 1.33) lying on top of it, at 50° to the normal. At what angle to the normal does it travel in the water?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={30} unit="cm" tolerance={0.02}
-          hints={['1/d_i = 1/f − 1/d_o = 1/20 − 1/60. Find a common denominator.']}
-          problemText="Lens f=20 cm, object at 60 cm. Find image distance di (cm)."
-          solution={<><InlineMath latex="1/d_i = 1/20 - 1/60 = 2/60" />. <InlineMath latex="d_i =" /> <strong>30 cm</strong></>}>
-          A converging lens (f = 20 cm) has an object 60 cm away. Find the image distance.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={16} unit="cm" tolerance={0.02}
+          hints={[
+            'The size ratio is the ratio of the distances. For a real image, d_i = 3d_o.',
+            'Put d_i = 3d_o into the thin lens equation and solve for d_o.',
+          ]}
+          problemText="A converging lens has f = 12 cm. How far from the lens must an object be placed to form a real image three times its size?"
+          solution={<>With d_i = 3d_o: 1/d_o + 1/(3d_o) = 4/(3d_o) = 1/12. So d_o = 4(12)/3 = <strong>16 cm</strong>, and the image forms at 48 cm.</>}>
+          A converging lens has f = 12 cm. How far from the lens must an object be placed to form a real image three times its size?
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"

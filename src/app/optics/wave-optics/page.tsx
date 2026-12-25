@@ -169,20 +169,26 @@ export default function WaveOpticsPage() {
       </Definition>
 
       <PracticeProblems section="20.1–20.4 Wave Optics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={2.83} unit="mm" tolerance={0.02}
-          hints={['Δy = λL/d. Keep units consistent — convert nm and mm to meters.']}
-          problemText="λ=589 nm, d=0.25 mm, L=1.2 m. Find fringe spacing Δy (mm)."
-          solution={<>Δy = (589×10⁻⁹ × 1.2)/(0.25×10⁻³) = <strong>2.83 mm</strong></>}>
-          Light of 589 nm passes through two slits 0.25 mm apart, screen at 1.2 m. Find the fringe spacing.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={580} unit="nm" tolerance={0.015}
+          hints={[
+            'Count the gaps between the fringes, not the fringes themselves.',
+            'Once you have the spacing Δy, rearrange Δy = λL/d for λ.',
+          ]}
+          problemText="Light of unknown wavelength passes through two slits 0.40 mm apart. On a screen 2.0 m away, the first and eleventh bright fringes in a row are 2.9 cm apart. Find the wavelength."
+          solution={<>Eleven fringes have ten gaps, so Δy = 29/10 = 2.9 mm. λ = Δy · d/L = (2.9×10⁻³)(0.40×10⁻³)/2.0 = 5.8×10⁻⁷ m = <strong>580 nm</strong></>}>
+          Light of unknown wavelength passes through two slits 0.40 mm apart. On a screen 2.0 m away, the first and eleventh bright fringes in a row are 2.9 cm apart. Find the wavelength.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={3.35e-4} unit="rad" tolerance={0.05}
-          hints={['θ_min = 1.22λ/D. Diameter = 2 mm = 0.002 m.']}
-          problemText="Pupil D=2 mm, λ=550 nm. Find angular resolution θ_min (rad)."
-          solution={<>θ_min = 1.22×550×10⁻⁹/0.002 = <strong>3.35×10⁻⁴ rad</strong></>}>
-          Find the diffraction-limited angular resolution of a 2 mm pupil at λ = 550 nm.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={10.4} unit="km" tolerance={0.03}
+          hints={[
+            'Find the smallest angle a 5.0 mm opening can resolve.',
+            'For small angles, angle = separation/distance.',
+          ]}
+          problemText="A car’s headlights are 1.4 m apart. At night your pupil opens to 5.0 mm. If diffraction were the only limit, how far away could you still see two separate lights? (Use λ = 550 nm.)"
+          solution={<>θ_min = 1.22(550×10⁻⁹)/(5.0×10⁻³) = 1.34×10⁻⁴ rad. Distance = 1.4/(1.34×10⁻⁴) = 1.04×10⁴ m = <strong>10.4 km</strong>. Real eyes do worse at night, because a wide pupil also lets in the blur from flaws in the eye’s lens.</>}>
+          A car’s headlights are 1.4 m apart. At night your pupil opens to 5.0 mm. If diffraction were the only limit, how far away could you still see two separate lights? (Use λ = 550 nm.)
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"

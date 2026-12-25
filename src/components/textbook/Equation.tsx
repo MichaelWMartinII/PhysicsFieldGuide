@@ -195,7 +195,7 @@ const units = [
   'fm', 'pm', 'nm', 'μm', 'mm', 'cm', 'km', 'Å', 'pc', 'kpc', 'Mpc', 'AU', 'ly',
   'fs', 'ps', 'ns', 'μs', 'ms', 'min', 'yr', 'Myr', 'Gyr', 'kg', 'mol',
   'Pa', 'kPa', 'MPa', 'GPa', 'atm', 'bar', 'pN', 'nN', 'kN', 'mJ', 'kJ', 'MJ', 'GJ', 'TJ', 'PJ', 'kWh', 'erg',
-  'mW', 'kW', 'MW', 'GW', 'mV', 'kV', 'mA', 'μA', 'μF', 'nF', 'pF', 'mH', 'kΩ', 'MΩ',
+  'mW', 'kW', 'MW', 'GW', 'mV', 'kV', 'mA', 'μC', 'nC', 'μW', 'μV', 'μA', 'μF', 'nF', 'pF', 'mH', 'kΩ', 'MΩ',
   'nT', 'μT', 'mT', 'nK', 'μK', 'mK', 'rad', 'rpm', 'dB', 'Bq', 'cal', 'kcal',
   'am', 'day', 'sr', 'lm', 'Wb', 'Ry', 'emu', 'mM', 'mS', 'mPa', 'bp', 'PeV', 'EeV',
 ];

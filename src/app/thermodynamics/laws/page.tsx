@@ -269,12 +269,15 @@ export default function LawsPage() {
       </Definition>
 
       <PracticeProblems section="14.1–14.5 Laws of Thermodynamics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={65.6} unit="%" tolerance={0.02}
-          hints={['η = 1 − T_c/T_h. Convert to kelvin first.']}
-          problemText="A heat engine operates between 580°C and 20°C. What is its maximum (Carnot) efficiency?"
-          solution={<>T_h = 853 K, T_c = 293 K. η = 1 − 293/853 = <strong>65.6%</strong></>}>
-          A heat engine operates between 580°C and 20°C. What is its maximum possible efficiency?
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={480} unit="J" tolerance={0.02}
+          hints={[
+            'No engine beats a Carnot engine running between the same two temperatures.',
+            'Find the Carnot efficiency, then apply it to the 1200 J taken in.',
+          ]}
+          problemText="An inventor claims an engine that takes 1200 J per cycle from a source at 500 K, dumps waste heat at 300 K, and delivers 540 J of work. What is the most work any engine could deliver under those conditions?"
+          solution={<>η_max = 1 − 300/500 = 40%. W_max = 0.40 × 1200 = <strong>480 J</strong>. The claimed 540 J is 45%, so the engine would break the second law.</>}>
+          An inventor claims an engine that takes 1200 J per cycle from a source at 500 K, dumps waste heat at 300 K, and delivers 540 J of work. What is the most work any engine could deliver under those conditions?
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
@@ -286,11 +289,14 @@ export default function LawsPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={0.25} unit="J/K" tolerance={0.02}
-          hints={['ΔS_total = Q/T_cold − Q/T_hot. Q = 100 J flows from hot to cold.']}
-          problemText="100 J of heat flows irreversibly from 400 K to 200 K. Find ΔS_universe (in J/K)."
-          solution={<>ΔS = 100/200 − 100/400 = 0.500 − 0.250 = <strong>0.250 J/K</strong></>}>
-          100 J of heat flows irreversibly from a 400 K reservoir to a 200 K reservoir. What is the total entropy change of the universe?
+          answer={41.7} unit="J/K" tolerance={0.03}
+          hints={[
+            'Find the heat absorbed by the ice first. The room loses the same amount.',
+            'The ice gains Q/273 and the room loses Q/293. Keep four digits, because the two are close.',
+          ]}
+          problemText="A 0.50 kg block of ice at 0°C melts completely in a room at 20°C, leaving water at 0°C. Find the total entropy change of the ice and the room. (L_f = 3.34×10⁵ J/kg)"
+          solution={<>Q = mL_f = 0.50(3.34×10⁵) = 1.67×10⁵ J. The ice gains 1.67×10⁵/273 = 611.7 J/K. The room loses 1.67×10⁵/293 = 570.0 J/K. The total is 611.7 − 570.0 = <strong>+41.7 J/K</strong>, which is positive, as the second law requires.</>}>
+          A 0.50 kg block of ice at 0°C melts completely in a room at 20°C, leaving water at 0°C. Find the total entropy change of the ice and the room. (L_f = 3.34×10⁵ J/kg)
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

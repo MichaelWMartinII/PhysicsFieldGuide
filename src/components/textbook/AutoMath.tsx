@@ -70,6 +70,8 @@ function swallowsProse(raw: string) {
   if (/[.!?]\s+[A-Z]/u.test(text)) return true;
   // So does a dash, a semicolon or a colon ("Ohm's law: V = IR"), or a full stop before a symbol.
   if (/—|[;.]\s|\S:\s/u.test(text)) return true;
+  // "A 5.0 μF capacitor": the article is a word, not a symbol. Nor does a formula run past a question mark.
+  if (/^[Aa]\s+[+−-]?\d|\?\s/u.test(text)) return true;
   const words = (text.match(/[A-Za-z]+/gu) ?? []).filter((w) => !mathWords.has(w));
   // Any ordinary word of four or more letters (lowercase or Capitalised) is
   // prose, not a symbol; so is a small function word anywhere in the window.

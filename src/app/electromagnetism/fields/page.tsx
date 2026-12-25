@@ -168,14 +168,14 @@ export default function ElectricFieldsPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={4} difficulty="medium"
-          answer={2.4} unit="N" tolerance={0.02}
+          answer={0.30} unit="m" tolerance={0.02}
           hints={[
-            'Coulomb\'s law: F = k|q₁q₂|/r². Watch sign conventions — magnitude only.',
-            'F = (8.99×10⁹)(3×10⁻⁶)(2×10⁻⁶)/(0.15)²',
+            'The force and both charges are known, so rearrange Coulomb’s law for r.',
+            'r² = k|q₁q₂|/F. Remember the square root at the end.',
           ]}
-          problemText="q₁ = +3 μC and q₂ = −2 μC are 15 cm apart. Find the magnitude of the force between them."
-          solution={<>F = k|q₁q₂|/r² = (8.99×10⁹)(3×10⁻⁶)(2×10⁻⁶)/(0.15)² = 53.94×10⁻³/0.0225 = <strong>2.40 N</strong></>}>
-          Charges q₁ = +3.0 μC and q₂ = −2.0 μC are separated by 15 cm. Find the magnitude of the electrostatic force.
+          problemText="A +6.0 μC charge and a +1.5 μC charge repel each other with a force of 0.90 N. How far apart are they?"
+          solution={<>r² = k|q₁q₂|/F = (8.99×10⁹)(6.0×10⁻⁶)(1.5×10⁻⁶)/0.90 = 0.0899 m². r = √0.0899 = <strong>0.30 m</strong></>}>
+          A +6.0 μC charge and a +1.5 μC charge repel each other with a force of 0.90 N. How far apart are they?
         </InteractiveProblem>
 
         <Problem n={5} difficulty="hard"

@@ -155,19 +155,27 @@ export default function GroupTheoryPage() {
 
       <PracticeProblems section="GT.1–GT.4 Group Theory">
         <InteractiveProblem n={1} difficulty="easy"
-          answer={6} unit="" tolerance={0.01}
-          hints={['Order of C₃ᵥ = number of elements: E, C₃, C₃², σ_v, σ_v\', σ_v\'\'.']}
-          problemText="What is the order (number of elements) of the group C₃ᵥ (ammonia symmetry group)?"
-          solution={<>C₃ᵥ = {'{'}E, C₃, C₃², σ_v, σ_v&apos;, σ_v&apos;&apos;{'}'} → order = <strong>6</strong></>}>
-          State the order of the group C₃ᵥ and list its elements.
+          ask="the number of elements"
+          answer={8} unit="" tolerance={0.01}
+          hints={[
+            'Include the identity among the rotations.',
+            'A square has four rotations. How many mirror lines does it have?',
+          ]}
+          problemText="How many elements are in the symmetry group of a square, counting both rotations and reflections? List them."
+          solution={<>Four rotations (0°, 90°, 180°, 270°) and four reflections (two through the midpoints of opposite sides, two through opposite corners) give <strong>8</strong> elements. This group is called D₄, or C₄ᵥ.</>}>
+          How many elements are in the symmetry group of a square, counting both rotations and reflections? List them.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={3} unit="" tolerance={0.01}
-          hints={['Number of irreps = number of conjugacy classes. C₃ᵥ has 3 classes: E, 2C₃, 3σ_v.']}
-          problemText="How many irreducible representations does C₃ᵥ have?"
-          solution={<>3 conjugacy classes → <strong>3</strong> irreducible representations (A₁, A₂, E)</>}>
-          How many irreducible representations does C₃ᵥ have, and what are their names?
+        <InteractiveProblem n={2} difficulty="medium"
+          ask="the number of irreps"
+          answer={5} unit="" tolerance={0.01}
+          hints={[
+            'The number of irreps equals the number of conjugacy classes, so sort the 8 elements into classes.',
+            'The 90° and 270° rotations share a class. The two kinds of reflection do not.',
+          ]}
+          problemText="How many irreducible representations does the symmetry group of a square have? What are their dimensions?"
+          solution={<>The classes are: the identity, the 180° rotation, the pair of 90° and 270° rotations, the two side reflections, and the two corner reflections. That makes <strong>5</strong> irreps. Their squared dimensions must add up to 8, and the only way is 1 + 1 + 1 + 1 + 4, so there are four of dimension 1 and one of dimension 2.</>}>
+          How many irreducible representations does the symmetry group of a square have? What are their dimensions?
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

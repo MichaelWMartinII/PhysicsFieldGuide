@@ -137,12 +137,15 @@ export default function PerturbationPage() {
           A uniform perturbation H' = V₀ = 3 eV is added to the entire box. Find the first-order energy correction to the ground state.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={3} unit="eEa₀" tolerance={0.02}
-          hints={['Stark splitting of n=2: eigenvalues E¹ = ±3eEa₀. Splitting = 6eEa₀ total, each level shifts by ±3eEa₀.']}
-          problemText="Linear Stark effect for H n=2: matrix element ⟨200|eEz|210⟩ = −3eEa₀. Largest energy shift (in units of eEa₀)?"
-          solution={<>Eigenvalues of the 2×2 block: E¹ = ±3eEa₀. Largest shift = <strong>3eEa₀</strong> (in magnitude)</>}>
-          For the linear Stark effect in hydrogen n=2, the key matrix element is −3eEa₀. What is the magnitude of the largest first-order energy shift?
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={3.17} unit="meV" tolerance={0.02}
+          hints={[
+            'One level moves up by 3eEa₀ and one moves down by the same amount.',
+            'With E in V/m and a₀ in m, the product eEa₀ comes out directly in eV.',
+          ]}
+          problemText="Hydrogen in the n = 2 level sits in an electric field of 1.0×10⁷ V/m. Find the energy gap between the highest and lowest of the split levels, in meV. (a₀ = 5.29×10⁻¹¹ m)"
+          solution={<>The gap is 6eEa₀ = 6(1.0×10⁷)(5.29×10⁻¹¹) = 3.17×10⁻³ eV = <strong>3.17 meV</strong>. That is far larger than the 0.045 meV fine structure of the same level, so ignoring fine structure was justified.</>}>
+          Hydrogen in the n = 2 level sits in an electric field of 1.0×10⁷ V/m. Find the energy gap between the highest and lowest of the split levels, in meV. (a₀ = 5.29×10⁻¹¹ m)
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

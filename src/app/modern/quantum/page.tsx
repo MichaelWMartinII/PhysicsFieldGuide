@@ -195,20 +195,26 @@ export default function QuantumPage() {
           A photon has wavelength λ = 1020 nm. Find its energy in eV.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={0.1226} unit="nm" tolerance={0.02}
-          hints={['λ = h/p. Find p from K = eV = p²/2m.']}
-          problemText="Electron accelerated through 100 V. Find de Broglie wavelength (nm)."
-          solution={<>p = √(2 × 9.11×10⁻³¹ × 1.6×10⁻¹⁷) = 5.40×10⁻²⁴ kg·m/s. λ = 6.626×10⁻³⁴/5.40×10⁻²⁴ = <strong>0.1226 nm</strong></>}>
-          An electron is accelerated through 100 V. Find its de Broglie wavelength.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={25.3} unit="meV" tolerance={0.02}
+          hints={[
+            'Go from wavelength to momentum with p = h/λ.',
+            'Then K = p²/(2m). Convert from joules to eV, then to meV.',
+          ]}
+          problemText="Neutrons with a wavelength of 0.18 nm are used to study crystals. Find their kinetic energy in meV (thousandths of an eV). (m = 1.675×10⁻²⁷ kg)"
+          solution={<>p = 6.626×10⁻³⁴/(1.8×10⁻¹⁰) = 3.68×10⁻²⁴ kg·m/s. K = p²/(2m) = 4.05×10⁻²¹ J = 0.0253 eV = <strong>25.3 meV</strong>. That is about k_B T at room temperature, so these are called thermal neutrons.</>}>
+          Neutrons with a wavelength of 0.18 nm are used to study crystals. Find their kinetic energy in meV (thousandths of an eV). (m = 1.675×10⁻²⁷ kg)
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={0.96} unit="eV" tolerance={0.05}
-          hints={['Δp_min = ℏ/(2Δx). K = Δp²/(2m). Convert to eV.']}
-          problemText="Electron confined to Δx=0.1 nm. Find minimum kinetic energy (eV)."
-          solution={<>Δp = 1.055×10⁻³⁴/(2×10⁻¹⁰) = 5.28×10⁻²⁵ kg·m/s. K = (5.28×10⁻²⁵)²/(2×9.11×10⁻³¹) = 1.53×10⁻¹⁹ J = <strong>0.96 eV</strong></>}>
-          An electron is confined to Δx = 0.1 nm. Estimate its minimum kinetic energy from the uncertainty principle.
+          answer={3.09} unit="pm" tolerance={0.03}
+          hints={[
+            'Turn the energy into a momentum: p = √(2mK).',
+            'Treat that momentum as Δp and use Δx = ℏ/(2Δp).',
+          ]}
+          problemText="How tightly could you confine an electron before the uncertainty principle forces its kinetic energy up to about 1 keV? Give Δx in picometers."
+          solution={<>K = 1.6×10⁻¹⁶ J, so Δp = √(2 × 9.11×10⁻³¹ × 1.6×10⁻¹⁶) = 1.71×10⁻²³ kg·m/s. Δx = 1.055×10⁻³⁴/(2 × 1.71×10⁻²³) = 3.09×10⁻¹² m = <strong>3.09 pm</strong>, about 1/17 of the Bohr radius.</>}>
+          How tightly could you confine an electron before the uncertainty principle forces its kinetic energy up to about 1 keV? Give Δx in picometers.
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

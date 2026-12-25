@@ -142,20 +142,26 @@ export default function ProbabilityPage() {
       </Definition>
 
       <PracticeProblems section="PR.1–PR.4 Probability and Statistics">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={4.47} unit="%" tolerance={0.05}
-          hints={['Poisson: σ_N = √N. Relative uncertainty = 1/√N × 100%.']}
-          problemText="Geiger counter records N=500 counts total. Find the relative statistical uncertainty (%)."
-          solution={<>σ_N = √500 ≈ 22.4. Relative = 22.4/500 × 100% = 1/√500 × 100% ≈ <strong>4.47%</strong></>}>
-          A Geiger counter records 500 total counts. What is the relative statistical uncertainty on the count rate?
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={10} unit="minutes" tolerance={0.03}
+          hints={[
+            'The relative uncertainty of N counts is 1/√N.',
+            'Find the N that makes 1/√N = 0.02, then turn it into a time.',
+          ]}
+          problemText="A source gives about 250 counts per minute. How long must you count to know the rate to 2%?"
+          solution={<>N = 1/0.02² = 2500 counts. At 250 counts per minute that takes 2500/250 = <strong>10 minutes</strong></>}>
+          A source gives about 250 counts per minute. How long must you count to know the rate to 2%?
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={4.47} unit="counts/min" tolerance={0.05}
-          hints={['σ_λ = σ_N/T. σ_N = √(λT) = √500. T = 5 min.']}
-          problemText="Count rate λ=100 counts/min measured over T=5 min. Find σ_λ (counts/min)."
-          solution={<>N = λT = 500. σ_N = √500 ≈ 22.4. σ_λ = σ_N/T = 22.4/5 = <strong>4.47 counts/min</strong></>}>
-          A count rate of 100 counts/min is measured over T = 5 min. Find the uncertainty in the measured rate.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={3.61} unit="counts/min" tolerance={0.03}
+          hints={[
+            'The net count is a difference of two measurements, and each has its own uncertainty.',
+            'Independent uncertainties add in quadrature, even when you subtract the values.',
+          ]}
+          problemText="A sample gives 900 counts in 10 minutes. With the sample removed, the detector still records 400 background counts in 10 minutes. Find the uncertainty in the sample’s own count rate."
+          solution={<>Net counts = 900 − 400 = 500. σ = √(900 + 400) = 36.1 counts. Dividing by 10 minutes, the net rate is 50 ± <strong>3.61 counts/min</strong>. The background raises the uncertainty even after it is subtracted.</>}>
+          A sample gives 900 counts in 10 minutes. With the sample removed, the detector still records 400 background counts in 10 minutes. Find the uncertainty in the sample’s own count rate.
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

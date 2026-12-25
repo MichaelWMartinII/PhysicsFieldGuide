@@ -177,12 +177,15 @@ export default function DifferentialEquationsPage() {
       </Definition>
 
       <PracticeProblems section="26.1–26.5 Differential Equations">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={9950} unit="years" tolerance={0.02}
-          hints={['N = N₀ e^(−λt). λ = ln2/t₁/₂. Solve for t when N/N₀ = 0.30.']}
-          problemText="C-14 half-life 5730 yr. Sample has 30% remaining. Find age (years)."
-          solution={<>t = ln(0.30)/[−ln2/5730] = 1.204×8267 = <strong>9950 yr</strong></>}>
-          A sample retains 30% of its original C-14 (half-life 5730 years). Find its age.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={22.4} unit="minutes" tolerance={0.02}
+          hints={[
+            'The quantity that decays exponentially is the difference from room temperature, not the temperature itself.',
+            'The difference falls from 70 to 40 in 10 minutes. Use that to find k, then ask when it reaches 20.',
+          ]}
+          problemText="Coffee at 90°C is left in a 20°C room and cools to 60°C in 10 minutes. Using Newton’s law of cooling, how long after it was poured does it reach 40°C?"
+          solution={<>The difference from the room is 70e^(−kt). From 40 = 70e^(−10k), k = ln(70/40)/10 = 0.0560 per minute. It reaches 20 when t = ln(70/20)/k = 1.253/0.0560 = <strong>22.4 minutes</strong></>}>
+          Coffee at 90°C is left in a 20°C room and cools to 60°C in 10 minutes. Using Newton’s law of cooling, how long after it was poured does it reach 40°C?
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
@@ -194,11 +197,14 @@ export default function DifferentialEquationsPage() {
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={0.632} unit="" tolerance={0.01}
-          hints={['q(t) = Cε(1−e^(−t/RC)). At t=RC: q/Cε = 1−e^(−1).']}
-          problemText="RC circuit: at t=RC (one time constant), find q/Cε (fraction of max charge)."
-          solution={<>q/(Cε) = 1−e^(−1) = 1−0.368 = <strong>0.632</strong></>}>
-          At t = RC (one time constant), what fraction of the maximum charge has a capacitor accumulated?
+          answer={23} unit="s" tolerance={0.02}
+          hints={[
+            'Find the time constant RC first.',
+            'Set 1 − e^(−t/RC) equal to 0.90 and solve for t.',
+          ]}
+          problemText="A 5.0 μF capacitor charges from empty through a 2.0 MΩ resistor. How long does it take to reach 90% of its full charge?"
+          solution={<>RC = (2.0×10⁶)(5.0×10⁻⁶) = 10 s. e^(−t/RC) = 0.10, so t = RC ln 10 = 10 × 2.303 = <strong>23 s</strong>, or 2.3 time constants.</>}>
+          A 5.0 μF capacitor charges from empty through a 2.0 MΩ resistor. How long does it take to reach 90% of its full charge?
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"

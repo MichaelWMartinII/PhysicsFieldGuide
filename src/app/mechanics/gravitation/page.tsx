@@ -136,12 +136,15 @@ export default function GravitationPage() {
       </Definition>
 
       <PracticeProblems section="7.1–7.3 Gravitation">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={11.2} unit="km/s" tolerance={0.02}
-          hints={['v_esc = √(2GM/R). Use M_E=5.97×10²⁴ kg, R_E=6.37×10⁶ m, G=6.674×10⁻¹¹.']}
-          problemText="Find Earth's escape velocity (km/s)."
-          solution={<>v = √(2×6.674×10⁻¹¹×5.97×10²⁴/6.37×10⁶) = √(125.1×10⁶) = <strong>11.2 km/s</strong></>}>
-          Calculate the escape velocity from Earth's surface.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={17.6} unit="m/s" tolerance={0.02}
+          hints={[
+            'At equal density, mass grows as R³. What does that do to √(2GM/R)?',
+            'Escape velocity is proportional to R when the density is fixed.',
+          ]}
+          problemText="An asteroid is a sphere of radius 10 km with the same average density as Earth. Find its escape velocity. (R_E = 6370 km, Earth’s escape velocity is 11.2 km/s)"
+          solution={<>M is proportional to R³, so √(2GM/R) is proportional to R. v = 11,200 × 10/6370 = <strong>17.6 m/s</strong>. A thrown baseball could leave for good.</>}>
+          An asteroid is a sphere of radius 10 km with the same average density as Earth. Find its escape velocity. (R_E = 6370 km, Earth’s escape velocity is 11.2 km/s)
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"

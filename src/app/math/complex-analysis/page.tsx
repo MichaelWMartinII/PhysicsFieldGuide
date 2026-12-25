@@ -138,20 +138,26 @@ export default function ComplexAnalysisPage() {
       </Definition>
 
       <PracticeProblems section="CA.1–CA.4 Complex Analysis">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={2.221} unit="" tolerance={0.02}
-          hints={['∫_(−∞)^∞ dx/(1+x⁴) = π/√2. Compute π/√2.']}
-          problemText="Evaluate ∫₋∞^∞ dx/(1+x⁴) using residues. Give the numerical value."
-          solution={<>π/√2 = π/1.4142 = <strong>2.221</strong></>}>
-          Using the residue theorem, evaluate the integral <InlineMath latex="\int_{-\infty}^{\infty} \frac{dx}{1+x^4}" />.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={1.571} unit="" tolerance={0.02}
+          hints={[
+            'Close the contour in the upper half-plane. Only z = i is inside, and it is a second-order pole.',
+            'For a double pole the residue is the derivative of (z − i)²f(z) = 1/(z + i)², evaluated at z = i.',
+          ]}
+          problemText="Using the residue theorem, evaluate the integral of 1/(1+x²)² from −∞ to ∞."
+          solution={<>The residue is −2/(z + i)³ at z = i. Since (2i)³ = −8i, this equals −2/(−8i) = 1/(4i). The integral is 2πi × 1/(4i) = π/2 = <strong>1.571</strong></>}>
+          Using the residue theorem, evaluate <InlineMath latex="\int_{-\infty}^{\infty} \frac{dx}{(1+x^2)^2}" />.
         </InteractiveProblem>
 
-        <InteractiveProblem n={2} difficulty="easy"
-          answer={1.5708} unit="" tolerance={0.02}
-          hints={['∫₀^∞ sin(x)/x dx = π/2. Compute π/2 numerically.']}
-          problemText="∫₀^∞ sin(x)/x dx equals π/2. Give the numerical value."
-          solution={<>π/2 = <strong>1.5708</strong></>}>
-          State the value of the Dirichlet integral ∫₀^∞ sin(x)/x dx and give its numerical value.
+        <InteractiveProblem n={2} difficulty="medium"
+          answer={1.156} unit="" tolerance={0.02}
+          hints={[
+            'Replace cos x with the real part of e^(ix), which dies away in the upper half-plane.',
+            'The only pole inside is z = i. What is e^(iz) there?',
+          ]}
+          problemText="Evaluate the integral of cos(x)/(1+x²) from −∞ to ∞ by contour integration."
+          solution={<>Integrate e^(iz)/(1 + z²) around the upper half-plane. At z = i the residue is e⁻¹/(2i). The integral is 2πi × e⁻¹/(2i) = π/e = <strong>1.156</strong></>}>
+          Evaluate <InlineMath latex="\int_{-\infty}^{\infty} \frac{\cos x}{1+x^2}\,dx" /> by contour integration.
         </InteractiveProblem>
 
         <Problem n={3} difficulty="easy"

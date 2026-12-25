@@ -146,12 +146,15 @@ export default function GeneralRelativityPage() {
       </Definition>
 
       <PracticeProblems section="GR.1–GR.4 General Relativity">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={2.95} unit="km" tolerance={0.03}
-          hints={['r_s = 2GM/c². M_☉ = 1.99×10³⁰ kg, G = 6.674×10⁻¹¹, c = 3×10⁸ m/s.']}
-          problemText="Find the Schwarzschild radius r_s of the Sun (km). M_☉ = 2×10³⁰ kg."
-          solution={<>r_s = 2×6.674×10⁻¹¹×1.99×10³⁰/(3×10⁸)² = 2.656×10²⁰/9×10¹⁶ = 2951 m ≈ <strong>2.95 km</strong></>}>
-          Calculate the Schwarzschild radius of the Sun.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={50.7} unit="million M_☉" tolerance={0.03}
+          hints={[
+            'The Schwarzschild radius is directly proportional to mass.',
+            'Divide 1 AU by the 2.95 km that each solar mass contributes.',
+          ]}
+          problemText="How many solar masses must a black hole have for its Schwarzschild radius to equal the distance from Earth to the Sun? (1 AU = 1.496×10⁸ km, and r_s = 2.95 km for the Sun)"
+          solution={<>M = 1.496×10⁸/2.95 = 5.07×10⁷ M_☉ = <strong>50.7 million M_☉</strong>. The black hole at the center of our galaxy, at about 4 million M_☉, would fit well inside Mercury’s orbit.</>}>
+          How many solar masses must a black hole have for its Schwarzschild radius to equal the distance from Earth to the Sun? (1 AU = 1.496×10⁸ km, and r_s = 2.95 km for the Sun)
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"

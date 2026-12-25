@@ -182,28 +182,37 @@ export default function VectorsPage() {
       </Definition>
 
       <PracticeProblems section="24.1–24.4 Vectors">
-        <InteractiveProblem n={1} difficulty="easy"
-          answer={62.6} unit="N" tolerance={0.02}
-          hints={['Break into components, add components, find magnitude.']}
-          problemText="F₁=30N at 40°, F₂=50N at 120°. Find resultant magnitude (N)."
-          solution={<><InlineMath latex="F_x = -2.02\ \text{N},\ F_y = 62.58\ \text{N}" />. |F|=√(4.08+3916.3)≈<strong>62.6 N</strong></>}>
-          F₁ = 30 N at 40° and F₂ = 50 N at 120° (both above +x axis). Find the magnitude of the resultant.
+        <InteractiveProblem n={1} difficulty="medium"
+          answer={180} unit="km/h" tolerance={0.015}
+          hints={[
+            'The ground velocity is the vector sum of the air velocity and the wind.',
+            'Take east as x and north as y. The wind only affects y.',
+          ]}
+          problemText="A plane flies at 200 km/h relative to the air, heading 30° north of east. A 50 km/h wind blows toward the south. Find the plane’s speed over the ground."
+          solution={<>East: 200 cos 30° = 173.2 km/h. North: 200 sin 30° − 50 = 50 km/h. Speed = √(173.2² + 50²) = <strong>180 km/h</strong></>}>
+          A plane flies at 200 km/h relative to the air, heading 30° north of east. A 50 km/h wind blows toward the south. Find the plane’s speed over the ground.
         </InteractiveProblem>
 
         <InteractiveProblem n={2} difficulty="easy"
-          answer={7} unit="J" tolerance={0.01}
-          hints={['W = F·Δr = F_x Δx + F_y Δy']}
-          problemText="F=(3î+4ĵ)N, displacement=(5î−2ĵ)m. Find work W (J)."
-          solution={<>W = 3×5 + 4×(−2) = 15 − 8 = <strong>7 J</strong></>}>
-          Force <strong>F</strong> = (3î + 4ĵ) N acts over displacement (5î − 2ĵ) m. Find the work done.
+          answer={5} unit="N" tolerance={0.01}
+          hints={[
+            'No work means the force is perpendicular to the displacement.',
+            'Set the dot product equal to zero and solve for c.',
+          ]}
+          problemText="For what value of c does the force (3î − 2ĵ + ck̂) N do no work during the displacement (4î + ĵ − 2k̂) m?"
+          solution={<>W = (3)(4) + (−2)(1) + (c)(−2) = 10 − 2c. Setting this to zero gives c = <strong>5 N</strong></>}>
+          For what value of c does the force (3î − 2ĵ + ck̂) N do no work during the displacement (4î + ĵ − 2k̂) m?
         </InteractiveProblem>
 
         <InteractiveProblem n={3} difficulty="medium"
-          answer={12.12} unit="N·m" tolerance={0.02}
-          hints={['τ = r × F. Calculate each component separately.']}
-          problemText="r=(î−2ĵ+3k̂)m, F=(2î+3ĵ−k̂)N. Find |τ| (N·m)."
-          solution={<>τ=(−7î+7ĵ+7k̂). |τ|=7√3=<strong>12.12 N·m</strong></>}>
-          Find the magnitude of torque when <strong>r</strong> = (î−2ĵ+3k̂) m and <strong>F</strong> = (2î+3ĵ−k̂) N.
+          answer={3.5} unit="m²" tolerance={0.02}
+          hints={[
+            'Build two edge vectors that start from the same corner.',
+            'The cross product gives the area of the parallelogram. The triangle is half of it.',
+          ]}
+          problemText="Find the area of the triangle with corners at (1, 0, 0), (0, 2, 0) and (0, 0, 3), in meters."
+          solution={<>From the first corner, the edges are (−1, 2, 0) and (−1, 0, 3). Their cross product is (6, 3, 2), with length √(36 + 9 + 4) = 7. The triangle is half of that: <strong>3.5 m²</strong></>}>
+          Find the area of the triangle with corners at (1, 0, 0), (0, 2, 0) and (0, 0, 3), in meters.
         </InteractiveProblem>
 
         <Problem n={4} difficulty="medium"
