@@ -146,7 +146,7 @@ export default function SpecialFunctionsPage() {
 
       <p>
         The hydrogen radial wavefunctions are confluent hypergeometric functions:{' '}
-        <InlineMath latex="R_{nl} \propto L_{n-l-1}^{2l+1}(2r/na_0)" /> — associated Laguerre polynomials, multiplied by r^l e^(−r/na₀).
+        <InlineMath latex="R_{nl} \propto L_{n-l-1}^{2l+1}(2r/na_0)" /> — associated Laguerre polynomials, multiplied by <InlineMath latex="r^l e^{-r/(na_0)}" />.
       </p>
 
       <Definition number="SF.1" title="Common Traps">
@@ -183,7 +183,7 @@ export default function SpecialFunctionsPage() {
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Coherent states: |α⟩ = e^(-|α|²/2) Σ_(n=0 to ∞) α^n/√n! |n⟩. Eigenstate of â: â|α⟩ = α|α⟩. Mean photon number: ⟨n⟩ = |α|². Photon number distribution: P(n) = |⟨n|α⟩|² = e^(-|α|²)|α|^(2n)/n! — Poisson distribution! This is why a laser produces Poisson photon statistics: shot noise. Overcomplete: ∫|α⟩⟨α|d²α/π = 1 (resolution of identity). Non-orthogonal: ⟨α|β⟩ = e^(-|α-β|²/2) e^(i Im(α*β)). Time evolution: |α(t)⟩ = e^(-iωt/2)|α e^(-iωt)⟩ — coherent states maintain their form, just the amplitude rotates in phase space. Squeezed states: reduce ΔX below shot noise at expense of increasing ΔP. Min uncertainty: ΔX ΔP = ℏ/2, but can have ΔX = √(ℏ/2) × e^(-r) (squeezed) with ΔP = √(ℏ/2) × e^(+r). Used in gravitational wave detection (LIGO Advanced) to go beyond shot noise limit. Wigner function: W(α) = (2/π) Tr[ρ D(α) (−1)^n̂ D†(α)], where D(α) shifts phase space by α — quasi-probability distribution in phase space. For coherent state: Gaussian, positive. For Fock state |n⟩: oscillatory, partially negative (non-classical).</>}>
+          solution={<>Coherent states: |α⟩ = e^(-|α|²/2) Σ_(n=0 to ∞) α^n/√n! |n⟩. Eigenstate of â: â|α⟩ = α|α⟩. Mean photon number: ⟨n⟩ = |α|². Photon number distribution: P(n) = |⟨n|α⟩|² = e^(-|α|²)|α|^(2n)/n! — Poisson distribution! This is why a laser produces Poisson photon statistics: shot noise. Overcomplete: ∫|α⟩⟨α|d²α/π = 1 (resolution of identity). Non-orthogonal: ⟨α|β⟩ = e^(-|α-β|²/2) e^(i Im(α*β)). Time evolution: |α(t)⟩ = e^(-iωt/2)|α e^(-iωt)⟩ — coherent states maintain their form, just the amplitude rotates in phase space. Squeezed states: reduce ΔX below shot noise at expense of increasing ΔP. Min uncertainty: ΔX ΔP = ℏ/2, but can have ΔX = √(ℏ/2) × e^(-r) (squeezed) with ΔP = √(ℏ/2) × e^(+r). Used in gravitational wave detection (LIGO Advanced) to go beyond shot noise limit. Wigner function: W(α) = (2/π) Tr[ρ D(α) (−1)^(n̂) D†(α)], where D(α) shifts phase space by α — quasi-probability distribution in phase space. For coherent state: Gaussian, positive. For Fock state |n⟩: oscillatory, partially negative (non-classical).</>}>
           Define coherent states |α⟩ and show they are eigenstates of the annihilation operator. What is the photon number distribution and why does this imply Poisson shot noise? How does squeezing improve measurement beyond shot noise?
         </Problem>
       </PracticeProblems>

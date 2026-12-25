@@ -179,7 +179,7 @@ export default function HamiltonianPage() {
         <InteractiveProblem n={1} difficulty="easy"
           answer={5} unit="rad/s" tolerance={0.02}
           hints={['Harmonic oscillator: ω = √(k/m). k=50 N/m, m=2 kg.']}
-          problemText="Spring k=400 N/m, mass m=10 kg. Find natural frequency ω₀ (rad/s)."
+          problemText="Spring k = 50 N/m, mass m = 2 kg. Find natural frequency ω₀ (rad/s)."
           solution={<>ω₀ = √(50/2) = √25 = <strong>5.0 rad/s</strong></>}>
           A harmonic oscillator has spring constant k = 50 N/m and mass m = 2 kg. Find ω₀.
         </InteractiveProblem>

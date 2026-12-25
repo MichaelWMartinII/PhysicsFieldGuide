@@ -169,7 +169,7 @@ export default function PlasmaPage() {
       <p>
         <strong>Tokamak</strong> geometry: toroidal solenoid with poloidal field from plasma
         current → helical field lines. Plasma pressure balance: <InlineMath latex="\beta = nk_BT/(B^2/2\mu_0) \approx 5\text{–}10\%" />.
-        Confinement: <InlineMath latex="\tau_E \propto I_p^{0.9} R^{2}" /> (a fit to experiments with plasma current I_p and size R — the turbulence behind it is still not fully understood).
+        Confinement: <InlineMath latex="\tau_E \propto I_p^{0.9} R^{2}" /> (a fit to experiments with plasma current <InlineMath latex="I_p" /> and size R — the turbulence behind it is still not fully understood).
         ITER (under construction): designed to achieve <InlineMath latex="Q = P_{\text{fusion}}/P_{\text{heating}} \ge 10" /> (the tokamak record is 0.67, set by JET in 1997).
       </p>
 

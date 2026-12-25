@@ -144,7 +144,7 @@ export const equations: PhysicsEquation[] = [
     id: 'orbital-velocity',
     name: 'Circular Orbital Speed',
     latex: 'v_{\\rm orb} = \\sqrt{\\frac{GM}{r}}',
-    description: 'Speed for a circular orbit at radius r. Derived by setting gravitational force equal to centripetal acceleration.',
+    description: 'Speed for a circular orbit at radius r. Derived by setting gravity equal to the centripetal force the orbit needs.',
     sectionId: 'mechanics', section: 'Classical Mechanics', color: '#3b82f6', tags: ['gravitation'],
   },
   {
@@ -321,7 +321,7 @@ export const equations: PhysicsEquation[] = [
     id: 'em-wave-speed',
     name: 'Speed of Electromagnetic Wave',
     latex: 'c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 3\\times10^8\\,\\mathrm{m/s}',
-    description: 'Maxwell derived this from purely electrical constants, proving light is an electromagnetic wave.',
+    description: 'Maxwell derived this from purely electric and magnetic constants, strong evidence that light is an electromagnetic wave.',
     sectionId: 'em', section: 'Electromagnetism', color: '#a855f7', tags: ['Maxwell', 'em waves'],
   },
   {

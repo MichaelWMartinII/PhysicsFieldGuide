@@ -174,11 +174,11 @@ export default function HeatPage() {
         <InteractiveProblem n={3} difficulty="medium"
           answer={50} unit="°C" tolerance={0.02}
           hints={[
-            'Heat lost by hot water = heat gained by cold water: m₁c(T₁−Tf) = m₂c(Tf−T₂)',
-            'Masses cancel if you use weighted average: Tf = (m₁T₁ + m₂T₂)/(m₁+m₂)',
+            'Heat lost by hot water = heat gained by cold water: m₁c(T₁−T_f) = m₂c(T_f−T₂)',
+            'Masses cancel if you use weighted average: T_f = (m₁T₁ + m₂T₂)/(m₁+m₂)',
           ]}
           problemText="100 g of water at 80°C is mixed with 100 g at 20°C in an insulated container. Find the final temperature."
-          solution={<>Tf = (m₁T₁+m₂T₂)/(m₁+m₂) = (0.1×80+0.1×20)/0.2 = 10/0.2 = <strong>50°C</strong></>}>
+          solution={<>T_f = (m₁T₁+m₂T₂)/(m₁+m₂) = (0.1×80+0.1×20)/0.2 = 10/0.2 = <strong>50°C</strong></>}>
           100 g of water at 80°C is mixed with 100 g of water at 20°C. Find the final equilibrium temperature.
         </InteractiveProblem>
 

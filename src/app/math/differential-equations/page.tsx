@@ -207,7 +207,7 @@ export default function DifferentialEquationsPage() {
         </Problem>
 
         <Problem n={5} difficulty="hard"
-          solution={<>Resonance in a driven oscillator: X(ω) = F₀/√[(k−mω²)²+(bω)²]. Maximum when d(denom²)/dω = 0: derivative gives ω_res = √(k/m − b²/2m²) = √(ω₀² − 2γ²). For small damping (γ ≪ ω₀): ω_res ≈ ω₀ = √(k/m). There X_res ≈ F₀/(bω₀). Quality factor Q = mω₀/b = ω₀/(2γ) = peak frequency / bandwidth. High Q: sharp resonance (musical instruments, lasers, atomic transitions). Low Q: broad response (shock absorbers, mechanical filters). Half-power bandwidth: Δω = ω₀/Q.</>}>
+          solution={<>Resonance in a driven oscillator: X(ω) = F₀/√((k−mω²)²+(bω)²). Maximum when d(denom²)/dω = 0: derivative gives ω_res = √(k/m − b²/2m²) = √(ω₀² − 2γ²). For small damping (γ ≪ ω₀): ω_res ≈ ω₀ = √(k/m). There X_res ≈ F₀/(bω₀). Quality factor Q = mω₀/b = ω₀/(2γ) = peak frequency / bandwidth. High Q: sharp resonance (musical instruments, lasers, atomic transitions). Low Q: broad response (shock absorbers, mechanical filters). Half-power bandwidth: Δω = ω₀/Q.</>}>
           Derive the steady-state amplitude X(ω) for a driven oscillator mẍ+bẋ+kx = F₀cos(ωt). At what frequency is X maximum? Define the quality factor Q and explain its physical meaning.
         </Problem>
       </PracticeProblems>

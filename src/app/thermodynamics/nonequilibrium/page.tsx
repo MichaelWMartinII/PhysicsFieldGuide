@@ -103,7 +103,7 @@ export default function NonequilibriumPage() {
 
       <p>
         For systems driven out of equilibrium, exact relations hold between fluctuations
-        of the entropy production σ (in units of k_B) over a time interval τ:
+        of the entropy production σ (in units of <InlineMath latex="k_B" />) over a time interval τ:
       </p>
 
       <EqNumbered number="NE.5" latex="\frac{P(\sigma_\tau = A)}{P(\sigma_\tau = -A)} = e^{A} \qquad \text{(Crooks fluctuation theorem)}" />
@@ -137,7 +137,7 @@ export default function NonequilibriumPage() {
       <p>
         <strong>Trajectory entropy</strong>: <InlineMath latex="s(t) = -k_B \ln P(x(t), t)" />.{' '}
         <strong>Medium entropy</strong>: <InlineMath latex="\delta s_{\text{med}} = -\delta Q/T" /> (heat exchanged with bath).{' '}
-        <strong>Total entropy production</strong>: <InlineMath latex="\Delta s_{\text{tot}} = \Delta s + \Delta s_{\text{med}}" /> can be negative along a single trajectory; only its average must satisfy ⟨Δs_tot⟩ ≥ 0.
+        <strong>Total entropy production</strong>: <InlineMath latex="\Delta s_{\text{tot}} = \Delta s + \Delta s_{\text{med}}" /> can be negative along a single trajectory; only its average must satisfy <InlineMath latex="\langle\Delta s_{\text{tot}}\rangle \ge 0" />.
       </p>
 
       <p>

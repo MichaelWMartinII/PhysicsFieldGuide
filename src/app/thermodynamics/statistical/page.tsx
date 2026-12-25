@@ -111,7 +111,7 @@ export default function StatisticalPage() {
         </span>
         A monatomic ideal gas has 3 translational DOF → ⟨E⟩ = 3/2 k_B T per particle.
         A diatomic molecule has 3 translational + 2 rotational = 5 DOF → ⟨E⟩ = 5/2 k_B T.
-        This gives Cv = (f/2)Nk_B, where f is the number of active quadratic modes.
+        This gives C_v = (f/2)Nk_B, where f is the number of active quadratic modes.
       </Theorem>
 
       <p>
@@ -162,9 +162,9 @@ export default function StatisticalPage() {
         <InteractiveProblem n={1}
           ask="C_v for one mole" difficulty="easy"
           answer={12.47} unit="J/(mol·K)" tolerance={0.02}
-          hints={['Equipartition: ½k_B T per degree of freedom. Monatomic gas has 3 translational DOF. Cv = dU/dT.']}
+          hints={['Equipartition: ½k_B T per degree of freedom. Monatomic gas has 3 translational DOF. C_v = dU/dT.']}
           problemText="Using equipartition, find Cv (in J/(mol·K)) for a monatomic ideal gas (1 mole)."
-          solution={<>U = 3/2 nRT. Cv = dU/dT = 3/2 R = 3/2 × 8.314 = <strong>12.47 J/(mol·K)</strong>.</>}>
+          solution={<>U = 3/2 nRT. C_v = dU/dT = 3/2 R = 3/2 × 8.314 = <strong>12.47 J/(mol·K)</strong>.</>}>
           Using equipartition, derive the heat capacity Cv of a monatomic ideal gas. Express in terms of N, k_B and as a number for one mole.
         </InteractiveProblem>
 
@@ -179,7 +179,7 @@ export default function StatisticalPage() {
         </Problem>
 
         <Problem n={4} difficulty="hard"
-          solution={<>Degenerate Fermi gas at T=0: E_F = (ℏ²/2m)(3π²n)^{2/3} where n = N/V. All states with ε &lt; E_F are filled. Total energy: U₀ = 3/5 NE_F. Pressure: P = 2/3 U₀/V = 2/5 nE_F (degeneracy pressure — exists even at T=0). For electrons in Cu: n=8.49×10²⁸ m⁻³ → E_F = 7.0 eV ≫ k_B T at room temperature. Low-T heat capacity: Cv = π²Nk_B²T/(2E_F) — linear in T, much smaller than classical 3/2 Nk_B. This explains why electrons barely contribute to specific heat despite being the conductors.</>}>
+          solution={<>Degenerate Fermi gas at T=0: E_F = (ℏ²/2m)(3π²n)^{2/3} where n = N/V. All states with ε &lt; E_F are filled. Total energy: U₀ = 3/5 NE_F. Pressure: P = 2/3 U₀/V = 2/5 nE_F (degeneracy pressure — exists even at T=0). For electrons in Cu: n=8.49×10²⁸ m⁻³ → E_F = 7.0 eV ≫ k_B T at room temperature. Low-T heat capacity: C_v = π²Nk_B²T/(2E_F) — linear in T, much smaller than classical 3/2 Nk_B. This explains why electrons barely contribute to specific heat despite being the conductors.</>}>
           Calculate the Fermi energy E_F for a free electron gas with density n. Find the total ground-state energy and the degeneracy pressure. Why is Cv of electrons linear in T rather than constant?
         </Problem>
       </PracticeProblems>

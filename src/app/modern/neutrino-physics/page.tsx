@@ -81,7 +81,7 @@ export default function NeutrinoPhysicsPage() {
         <Step label="Setup:">Cosmic ray pions decay: π → μ + ν_μ, μ → e + ν_e + ν_μ. Expected ratio R = ν_μ/ν_e ≈ 2. Observed: R was lower and strongly L-dependent (upward = longer path through Earth, L ~ 10,000 km vs. downward L ~ 15 km). ν_e shows no deficit; ν_μ shows strong deficit for upward-going — ν_μ oscillating to ν_τ (ν_τ undetected at Super-K at that energy).</Step>
         <Step label="L/E analysis:">Plot survival probability P(ν_μ → ν_μ) = 1 − sin²(2θ)sin²(1.27 Δm²[eV²] L[km]/E[GeV]) vs L/E. SK data: dip at L/E ~ 500 km/GeV. P_min ≈ 0: maximal mixing sin²(2θ) ≈ 1 → θ ≈ 45°.</Step>
         <Step label="Mass squared difference:">At minimum: 1.27 Δm² × 500 = π/2 → Δm² = π/(2 × 1.27 × 500) ≈ 2.5×10⁻³ eV². More precisely from fit: Δm²(23) ≈ 2.4×10⁻³ eV², sin²(2θ_23) &gt; 0.99 (nearly maximal). Normal ordering: m₃ &gt; m₂ &gt; m₁; inverted: m₃ &lt; m₁ &lt; m₂.</Step>
-        <Step label="Implications:">Δm²(23) = 2.4×10⁻³ eV² implies m₃ ≥ √Δm² ≈ 0.05 eV (at least one mass eigenstate ≥ 50 meV). Solar mixing: Δm²(12) = 7.5×10⁻⁵ eV², θ₁₂ ≈ 34°. Absolute masses unknown; upper bound from cosmology: Σm_ν &lt; 0.12 eV (Planck 2018). KATRIN experiment: m(ν_e) &lt; 0.45 eV directly.</Step>
+        <Step label="Implications:">Δm²(23) = 2.4×10⁻³ eV² implies m₃ ≥ √(Δm²) ≈ 0.05 eV (at least one mass eigenstate ≥ 50 meV). Solar mixing: Δm²(12) = 7.5×10⁻⁵ eV², θ₁₂ ≈ 34°. Absolute masses unknown; upper bound from cosmology: Σm_ν &lt; 0.12 eV (Planck 2018). KATRIN experiment: m(ν_e) &lt; 0.45 eV directly.</Step>
       </WorkedExample>
 
       <h2>NU.3 Neutrino Mass Mechanisms</h2>

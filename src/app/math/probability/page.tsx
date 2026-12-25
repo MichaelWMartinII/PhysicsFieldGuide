@@ -169,7 +169,7 @@ export default function ProbabilityPage() {
         </Problem>
 
         <Problem n={5} difficulty="medium"
-          solution={<>Gaussian error propagation for g = 4π²L/T²: σ_g² = (∂g/∂L)² σ_L² + (∂g/∂T)² σ_T². Since ∂g/∂L = g/L and ∂g/∂T = −2g/T, (σ_g/g)² = (σ_L/L)² + (2σ_T/T)². For L=1.000 m, T=2.007 s: g = 4π²×1.000/2.007² = 9.801 m/s². Relative uncertainty = √[(0.001/1.000)² + (2×0.002/2.007)²] = 0.00223, so σ_g = 0.0219 m/s². Final: g = 9.801 ± 0.022 m/s², before systematic corrections such as finite amplitude and air resistance.</>}>
+          solution={<>Gaussian error propagation for g = 4π²L/T²: σ_g² = (∂g/∂L)² σ_L² + (∂g/∂T)² σ_T². Since ∂g/∂L = g/L and ∂g/∂T = −2g/T, (σ_g/g)² = (σ_L/L)² + (2σ_T/T)². For L=1.000 m, T=2.007 s: g = 4π²×1.000/2.007² = 9.801 m/s². Relative uncertainty = √((0.001/1.000)² + (2×0.002/2.007)²) = 0.00223, so σ_g = 0.0219 m/s². Final: g = 9.801 ± 0.022 m/s², before systematic corrections such as finite amplitude and air resistance.</>}>
           Propagate errors for the pendulum measurement g = 4π²L/T²: length L = 1.000 ± 0.001 m, period T = 2.007 ± 0.002 s. What is σ_g?
         </Problem>
 

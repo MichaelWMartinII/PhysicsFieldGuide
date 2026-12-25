@@ -58,7 +58,7 @@ export default function VariationalPage() {
         <Step label="Time functional:">dt = ds/v where v = √(2gy) (energy conservation from rest). ds = √(1+y&apos;²) dx. <InlineMath latex="T = \int_0^{x_1} \sqrt{\dfrac{1 + y'^2}{2gy}}\, dx" />. Minimize T.</Step>
         <Step label="F has no x:">Use Beltrami: F − y&apos; ∂F/∂y&apos; = const. F = √((1+y&apos;²)/(2gy)). ∂F/∂y&apos; = y&apos;/√(2gy(1+y&apos;²)). Beltrami: 1/√(2gy(1+y&apos;²)) = 1/√(2g c²) (constant).</Step>
         <Step label="Simplify:">y(1+y&apos;²) = c² = const. Parametric solution: x = c²(θ − sinθ)/2, y = c²(1 − cosθ)/2. This is a cycloid — traced by a point on the rim of a rolling circle of radius R = c²/2.</Step>
-        <Step label="Result:">The fastest path is NOT the straight line, NOT the circular arc, but the cycloid. Johann Bernoulli (1696) — first solved by Newton, Leibniz, l'Hôpital, and Bernoulli using different methods. The brachistochrone is also the tautochrone (period independent of starting point).</Step>
+        <Step label="Result:">The fastest path is NOT the straight line, NOT the circular arc, but the cycloid. Johann Bernoulli posed the problem in 1696; he, his brother Jakob, Newton, Leibniz and l'Hôpital all solved it. The brachistochrone is also the tautochrone (period independent of starting point).</Step>
       </WorkedExample>
 
       <h2>VM.2 Functional Derivatives</h2>

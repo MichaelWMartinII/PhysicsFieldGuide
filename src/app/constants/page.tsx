@@ -36,7 +36,7 @@ export default function ConstantsPage() {
           Physical Constants
         </h1>
         <p style={{ margin: 0, fontSize: '0.95rem', color: 'var(--muted)', fontFamily: 'var(--sans)', maxWidth: '56ch', lineHeight: 1.5 }}>
-          CODATA 2018 recommended values. Constants marked <em>exact</em> were fixed by the 2019 SI redefinition.
+          CODATA 2022 recommended values. Constants marked <em>exact</em> were fixed by the 2019 SI redefinition.
         </p>
 
         {/* Category filter */}

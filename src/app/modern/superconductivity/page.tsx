@@ -90,7 +90,7 @@ export default function SuperconductivityPage() {
         <Step label="Gap from Tc:">Δ(0) = 1.76 k_B T_c = 1.76 × (8.617×10⁻⁵ eV/K)(1.2 K) = 1.76 × 1.03×10⁻⁴ eV = 1.82×10⁻⁴ eV = 0.18 meV. This matches tunneling spectroscopy measurements on Al junctions.</Step>
         <Step label="Coupling constant N(0)V:">From T_c = 1.13 Θ_D exp(−1/(N(0)V)): N(0)V = 1/ln(1.13 Θ_D/T_c) = 1/ln(1.13 × 428/1.2) = 1/ln(402.8) = 1/5.999 ≈ 0.167. This is weak coupling (N(0)V ≪ 1) — BCS applies well.</Step>
         <Step label="Coherence length:">ξ₀ = ℏv_F/(πΔ) — the characteristic size of a Cooper pair. For Al: v_F = 2.03×10⁶ m/s. ξ₀ = (1.055×10⁻³⁴ × 2.03×10⁶)/(π × 1.82×10⁻⁴ × 1.6×10⁻¹⁹) = 2.14×10⁻²⁸/9.15×10⁻²³ ≈ 2.3×10⁻⁶ m = 2300 nm. This is much larger than the lattice spacing — Cooper pairs are highly overlapping, not tightly bound molecules.</Step>
-        <Step label="GL ratio:">λ_L/ξ₀ ≈ 50nm/2300nm ≈ 0.022 ≪ 1/√2 ≈ 0.707. Al is a Type I superconductor (Ginzburg-Landau parameter κ = λ/ξ &lt; 1/√2). For κ &gt; 1/√2 (Type II): Abrikosov vortex lattice forms above H_c1.</Step>
+        <Step label="GL ratio:">λ_L/ξ₀ ≈ 50/2300 ≈ 0.022 ≪ 1/√2 ≈ 0.707. Al is a Type I superconductor (Ginzburg-Landau parameter κ = λ/ξ &lt; 1/√2). For κ &gt; 1/√2 (Type II): Abrikosov vortex lattice forms above H_c1.</Step>
       </WorkedExample>
 
       <h2>SC.3 Josephson Effect</h2>

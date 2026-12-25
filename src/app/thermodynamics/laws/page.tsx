@@ -271,7 +271,7 @@ export default function LawsPage() {
       <PracticeProblems section="14.1–14.5 Laws of Thermodynamics">
         <InteractiveProblem n={1} difficulty="easy"
           answer={65.6} unit="%" tolerance={0.02}
-          hints={['η = 1 − Tc/Th. Convert to kelvin first.']}
+          hints={['η = 1 − T_c/T_h. Convert to kelvin first.']}
           problemText="A heat engine operates between 580°C and 20°C. What is its maximum (Carnot) efficiency?"
           solution={<>T_h = 853 K, T_c = 293 K. η = 1 − 293/853 = <strong>65.6%</strong></>}>
           A heat engine operates between 580°C and 20°C. What is its maximum possible efficiency?
@@ -279,8 +279,8 @@ export default function LawsPage() {
 
         <InteractiveProblem n={2} difficulty="easy"
           answer={400} unit="K" tolerance={0.01}
-          hints={['η = 1 − Tc/Th → Th = Tc/(1−η).']}
-          problemText="A Carnot engine has efficiency 25% and cold reservoir at 300 K. Find Th."
+          hints={['η = 1 − T_c/T_h → T_h = T_c/(1−η).']}
+          problemText="A Carnot engine has efficiency 25% and cold reservoir at 300 K. Find T_h."
           solution={<>T_h = T_c/(1−η) = 300/(1−0.25) = 300/0.75 = <strong>400 K</strong></>}>
           A Carnot engine rejects heat to a 300 K reservoir and has efficiency 25%. What is T_h?
         </InteractiveProblem>

@@ -156,7 +156,7 @@ export const fieldNotes: Record<string, FieldNote> = {
   '/modern/relativity': {
     year: '1905',
     title: "Einstein's clock problem",
-    body: 'Special relativity grew from taking Maxwell’s equations and synchronized clocks seriously. Space and time had to bend to keep light speed fixed.',
+    body: 'Special relativity grew from taking Maxwell’s equations and synchronized clocks seriously. Space and time had to stretch and shrink to keep light speed fixed.',
     ...source('Albert Einstein, "On the Electrodynamics of Moving Bodies."', 'https://einsteinpapers.press.princeton.edu/vol2-trans/154'),
   },
   '/modern/quantum': {
@@ -466,7 +466,7 @@ export const fieldNotes: Record<string, FieldNote> = {
     ...source('Santa Fe Institute complex systems histories; P. W. Anderson, "More Is Different."', 'https://doi.org/10.1126/science.177.4047.393'),
   },
   '/math/probability': {
-    year: '1700s',
+    year: '1654',
     title: 'From games to gases',
     body: 'Probability began in gambling problems and became essential for thermodynamics, measurement, quantum theory, and inference from noisy data.',
     ...source('Pascal-Fermat correspondence; Laplace, Theorie analytique des probabilites.'),
