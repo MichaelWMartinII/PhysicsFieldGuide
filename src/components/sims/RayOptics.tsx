@@ -256,13 +256,13 @@ export default function RayOptics() {
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
                 <span>Incident angle θ₁</span><span style={{ color: 'var(--text)' }}>{angle}°</span>
               </div>
-              <input type="range" min={5} max={85} step={1} value={angle} onChange={e => setAngle(+e.target.value)} />
+              <input type="range" aria-label="Incident angle θ₁" min={5} max={85} step={1} value={angle} onChange={e => setAngle(+e.target.value)} />
             </div>
             <div className="rounded border p-3" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
                 <span>Index n₂</span><span style={{ color: 'var(--text)' }}>{n2.toFixed(2)}</span>
               </div>
-              <input type="range" min={1.0} max={2.5} step={0.05} value={n2} onChange={e => setN2(+e.target.value)} />
+              <input type="range" aria-label="Index n₂" min={1.0} max={2.5} step={0.05} value={n2} onChange={e => setN2(+e.target.value)} />
             </div>
           </>
         )}
@@ -271,7 +271,7 @@ export default function RayOptics() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Focal length f</span><span style={{ color: 'var(--text)' }}>{focalLen > 0 ? '+' : ''}{focalLen} px</span>
             </div>
-            <input type="range" min={40} max={150} step={10} value={focalLen} onChange={e => setFocalLen(+e.target.value)} />
+            <input type="range" aria-label="Focal length f" min={40} max={150} step={10} value={focalLen} onChange={e => setFocalLen(+e.target.value)} />
           </div>
         )}
       </div>

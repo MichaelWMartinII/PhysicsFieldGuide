@@ -211,7 +211,7 @@ export default function Orbit3D() {
               <span>{label}</span>
               <span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
-            <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
+            <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
           </div>
         ))}
       </div>

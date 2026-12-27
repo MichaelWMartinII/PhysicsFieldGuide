@@ -127,7 +127,7 @@ export default function WaveInterference() {
               <span>Phase difference Δφ</span>
               <span className="text-emerald-400 font-medium">{phaseDeg}°</span>
             </div>
-            <input type="range" min={0} max={2 * Math.PI} step={0.05} value={phase}
+            <input type="range" aria-label="Phase difference Δφ" min={0} max={2 * Math.PI} step={0.05} value={phase}
               onChange={(e) => setPhase(+e.target.value)} />
           </div>
           <div className="flex gap-2 pt-1">
@@ -164,7 +164,7 @@ function Slider({ label, value, min, max, step, display, onChange }: {
       <div className="flex justify-between text-xs text-slate-400 mb-1">
         <span>{label}</span><span className="text-emerald-400 font-medium">{display}</span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
+      <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
     </div>
   );
 }

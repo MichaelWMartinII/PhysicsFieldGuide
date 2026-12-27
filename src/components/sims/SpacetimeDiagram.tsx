@@ -145,7 +145,7 @@ export default function SpacetimeDiagram() {
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
             <span>Frame velocity β = v/c</span><span style={{ color: 'var(--text)' }}>{beta}c</span>
           </div>
-          <input type="range" min={0} max={0.95} step={0.05} value={beta} onChange={e => setBeta(+e.target.value)} />
+          <input type="range" aria-label="Frame velocity β = v/c" min={0} max={0.95} step={0.05} value={beta} onChange={e => setBeta(+e.target.value)} />
         </div>
       </div>
       <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>

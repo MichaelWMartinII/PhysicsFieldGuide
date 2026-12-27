@@ -222,7 +222,7 @@ export default function MagneticField() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Current I</span><span style={{ color: 'var(--text)' }}>{current} A</span>
             </div>
-            <input type="range" min={1} max={20} step={1} value={current} onChange={e => setCurrent(+e.target.value)} />
+            <input type="range" aria-label="Current I" min={1} max={20} step={1} value={current} onChange={e => setCurrent(+e.target.value)} />
           </div>
         )}
         {config === 'lorentz' && (
@@ -230,7 +230,7 @@ export default function MagneticField() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>Charge sign</span><span style={{ color: 'var(--text)' }}>{charge > 0 ? '+q' : '−q'}</span>
             </div>
-            <input type="range" min={-1} max={1} step={2} value={charge} onChange={e => setCharge(+e.target.value)} />
+            <input type="range" aria-label="Charge sign" min={-1} max={1} step={2} value={charge} onChange={e => setCharge(+e.target.value)} />
           </div>
         )}
       </div>

@@ -240,7 +240,7 @@ function Slider({ label, value, min, max, step, display, color, onChange }: {
       <div className="flex justify-between text-xs text-slate-400 mb-1">
         <span>{label}</span><span className="font-medium" style={{ color }}>{display}</span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
+      <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
     </div>
   );
 }

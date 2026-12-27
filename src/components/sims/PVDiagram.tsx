@@ -164,12 +164,12 @@ export default function PVDiagram() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem' }}>
               <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
             </div>
-            <input type="range" min={min} max={max} step={step} value={value} onChange={e => set(+e.target.value)} />
+            <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={e => set(+e.target.value)} />
           </div>
         ))}
         <div className="rounded border p-3 flex items-center justify-center" style={{ background: 'var(--surface)', borderColor: 'var(--border)' }}>
           <button onClick={() => setRunning(r => !r)} style={{ fontFamily: 'var(--sans)', fontSize: '0.82rem', padding: '0.3rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 4, color: 'var(--text)', cursor: 'pointer' }}>
-            {running ? '⏸ Pause' : '▶ Play'}
+            {running ? 'Pause' : 'Play'}
           </button>
         </div>
       </div>

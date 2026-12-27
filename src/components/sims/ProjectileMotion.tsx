@@ -215,14 +215,14 @@ export default function ProjectileMotion() {
             <div className="flex justify-between text-xs text-slate-400 mb-1">
               <span>Launch angle</span><span className="text-blue-300 font-medium">{angle}°</span>
             </div>
-            <input type="range" min={1} max={89} value={angle}
+            <input type="range" aria-label="Launch angle" min={1} max={89} value={angle}
               onChange={(e) => { setAngle(+e.target.value); }} />
           </div>
           <div>
             <div className="flex justify-between text-xs text-slate-400 mb-1">
               <span>Initial speed</span><span className="text-blue-300 font-medium">{v0} m/s</span>
             </div>
-            <input type="range" min={5} max={50} value={v0}
+            <input type="range" aria-label="Initial speed" min={5} max={50} value={v0}
               onChange={(e) => { setV0(+e.target.value); }} />
           </div>
           <div>

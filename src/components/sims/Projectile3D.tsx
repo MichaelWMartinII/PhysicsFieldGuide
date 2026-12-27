@@ -228,7 +228,7 @@ export default function Projectile3D() {
               <div className="flex justify-between text-xs text-slate-400 mb-1">
                 <span>{label}</span><span className="font-medium" style={{ color: '#fbbf24' }}>{display}</span>
               </div>
-              <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
+              <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
             </div>
           ))}
         </div>
@@ -242,7 +242,7 @@ export default function Projectile3D() {
               <div className="flex justify-between text-xs text-slate-400 mb-1">
                 <span>{label}</span><span className="font-medium" style={{ color: '#3b82f6' }}>{display}</span>
               </div>
-              <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
+              <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
             </div>
           ))}
         </div>
@@ -253,7 +253,7 @@ export default function Projectile3D() {
           className="px-6 py-2 rounded-lg text-sm font-semibold"
           style={{ background: '#1e3a5f', color: '#fbbf24', border: '1px solid #fbbf24' }}
         >
-          🚀 Launch
+          Launch
         </button>
         <button
           onClick={() => { setRunning(false); runningRef.current = false; resetBall(); }}

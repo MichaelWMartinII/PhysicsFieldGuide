@@ -150,7 +150,7 @@ export default function FourierSim() {
         </div>
         <div className="rounded border p-2" style={{ background: 'var(--surface)', borderColor: 'var(--border)', fontFamily: 'var(--sans)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>Terms: {nTerms}</span>
-          <input type="range" min={1} max={25} step={1} value={nTerms} onChange={e => setNTerms(+e.target.value)} style={{ width: 120 }} />
+          <input type="range" aria-label="Number of terms" min={1} max={25} step={1} value={nTerms} onChange={e => setNTerms(+e.target.value)} style={{ width: 120 }} />
         </div>
       </div>
       <div style={{ marginTop: '0.4rem', fontSize: '0.72rem', color: 'var(--muted)', textAlign: 'center', fontFamily: 'var(--sans)' }}>

@@ -167,7 +167,7 @@ export default function WaveSurface3D() {
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.3rem', fontFamily: 'var(--sans)' }}>
                 <span>{label}</span><span style={{ color: 'var(--text)' }}>{display}</span>
               </div>
-              <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
+              <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
             </div>
           ))}
         </div>

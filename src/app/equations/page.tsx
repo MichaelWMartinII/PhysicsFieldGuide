@@ -73,6 +73,7 @@ export default function EquationsPage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', marginTop: '1rem', alignItems: 'center' }}>
           <input
             type="search"
+            aria-label="Search equations"
             placeholder="Search equations…"
             value={query}
             onChange={e => setQuery(e.target.value)}

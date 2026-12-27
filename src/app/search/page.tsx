@@ -96,9 +96,7 @@ export default function SearchPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
       {/* Header / search box */}
       <div className="page-header" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)', marginBottom: '0.5rem' }}>
-          Search
-        </div>
+        <h1 style={{ margin: '0 0 0.9rem', fontWeight: 700, color: 'var(--text-heading)' }}>Search</h1>
         <div style={{ position: 'relative', maxWidth: '560px' }}>
           <span style={{
             position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)',
@@ -109,6 +107,7 @@ export default function SearchPage() {
           <input
             ref={inputRef}
             type="search"
+            aria-label="Search the guide"
             placeholder="Search chapters, constants, equations…"
             value={query}
             onChange={e => setQuery(e.target.value)}

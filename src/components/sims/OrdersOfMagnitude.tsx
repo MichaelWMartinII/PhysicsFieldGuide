@@ -178,7 +178,7 @@ export default function OrdersOfMagnitude() {
     <div>
       <canvas ref={canvasRef} width={W} height={H} style={{ width: '100%', borderRadius: 6, display: 'block', cursor: 'ew-resize' }} />
       <div style={{ marginTop: '0.5rem' }}>
-        <input type="range" min={LOG_MIN + 4} max={LOG_MAX - 4} step={0.1} value={logPos}
+        <input type="range" aria-label="Length scale" min={LOG_MIN + 4} max={LOG_MAX - 4} step={0.1} value={logPos}
           onChange={e => setLogPos(+e.target.value)} style={{ width: '100%' }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--sans)', fontSize: '0.7rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
           <span>10⁻³² m (near Planck)</span>
