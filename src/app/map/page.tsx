@@ -123,7 +123,7 @@ export default function MapPage() {
   }
 
   return (
-    <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'var(--bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: '5rem' }}>
       <div className="page-header" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
         <div style={{ fontFamily: 'var(--sans)', fontSize: '0.84rem', fontWeight: 700, color: 'var(--muted)', marginBottom: '0.3rem' }}>
           Reference
