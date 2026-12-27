@@ -1,9 +1,20 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { AutoMath } from './AutoMath';
 import { askTutor, TUTOR_OFFLINE, type TutorMessage as Message } from '@/lib/tutor';
 
+
+/** The words of a rendered passage, with each formula as its LaTeX source. */
+function readText(element: HTMLElement | null) {
+  if (!element) return '';
+  const copy = element.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll('.katex').forEach((formula) => {
+    formula.replaceWith(formula.querySelector('annotation')?.textContent ?? formula.textContent ?? '');
+  });
+  return (copy.textContent ?? '').trim();
+}
 
 const DIFF_LABEL: Record<string, string> = {
   easy: 'Straightforward',
@@ -39,18 +50,24 @@ export function InteractiveProblem({
   const [chatMessages, setChatMessages] = useState<Message[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
+  const solutionRef = useRef<HTMLDivElement>(null);
   const chatBottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chatMessages]);
 
-  function check() {
+  /** null when the box holds no number. */
+  function isRight() {
     const val = parseFloat(input);
-    if (isNaN(val)) return;
-    const err = Math.abs((val - answer) / answer);
+    return isNaN(val) ? null : Math.abs((val - answer) / answer) <= tolerance;
+  }
+
+  function check() {
+    const right = isRight();
+    if (right === null) return;
     setAttempts((a) => a + 1);
-    if (err <= tolerance) {
+    if (right) {
       setStatus('correct');
       setSolutionOpen(true);
     } else {
@@ -74,7 +91,19 @@ export function InteractiveProblem({
 
     try {
       await askTutor(
-        { problem: problemText, attempt: input || null, unit, messages: [...chatMessages, userMsg] },
+        {
+          problem: ask ? `${problemText}\nThe answer box asks for: ${ask}` : problemText,
+          attempt: input || null,
+          unit,
+          reference: {
+            answer: `${answer} ${unit}`.trim(),
+            correct: isRight(),
+            hints,
+            solution: readText(solutionRef.current),
+            solutionShown: solutionOpen,
+          },
+          messages: [...chatMessages, userMsg],
+        },
         show,
       );
     } catch {
@@ -82,6 +111,12 @@ export function InteractiveProblem({
     } finally {
       setChatLoading(false);
     }
+  }
+
+  function toggleChat() {
+    // The tutor reads the solution off the page, so it has to be there before the first message goes.
+    flushSync(() => setChatOpen((open) => !open));
+    if (!chatMessages.length) sendChat('I need help with this problem. Can you give me a starting point?');
   }
 
   return (
@@ -175,7 +210,7 @@ export function InteractiveProblem({
           </button>
         )}
         <button
-          onClick={() => { setChatOpen((v) => !v); if (!chatMessages.length) sendChat('I need help with this problem. Can you give me a starting point?'); }}
+          onClick={toggleChat}
           style={{ color: chatOpen ? 'var(--ex-accent)' : 'var(--muted)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline', textUnderlineOffset: '2px' }}
         >
           {chatOpen ? 'Close AI tutor' : 'Ask AI tutor'}
@@ -192,7 +227,9 @@ export function InteractiveProblem({
       </div>
 
       {/* Solution */}
-      {solutionOpen && <div className="tb-solution"><AutoMath>{solution}</AutoMath></div>}
+      {(solutionOpen || chatOpen) && (
+        <div ref={solutionRef} className="tb-solution" hidden={!solutionOpen}><AutoMath>{solution}</AutoMath></div>
+      )}
 
       {/* AI chat */}
       {chatOpen && (

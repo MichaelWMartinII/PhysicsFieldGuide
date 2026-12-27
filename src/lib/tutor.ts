@@ -6,10 +6,23 @@ export const TUTOR_OFFLINE =
 
 export interface TutorMessage { role: 'user' | 'assistant'; content: string; }
 
+/** What the book knows about an exercise, so the tutor doesn't have to work it out. */
+export interface TutorReference {
+  answer: string;
+  /** Whether the answer box is right, or null if it's empty. */
+  correct: boolean | null;
+  hints: string[];
+  solution: string;
+  /** Whether the student has already seen the solution. */
+  solutionShown: boolean;
+}
+
 interface TutorRequest {
   problem: string;
   attempt: string | null;
   unit: string;
+  /** Left out for a general question. */
+  reference?: TutorReference;
   messages: TutorMessage[];
 }
 
