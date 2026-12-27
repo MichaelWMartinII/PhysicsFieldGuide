@@ -9,6 +9,7 @@ import AISidebar from '@/components/AISidebar';
 import ChapterFrame from '@/components/ChapterFrame';
 import { themeScript } from '@/lib/theme';
 import SearchShortcut from '@/components/SearchShortcut';
+import Signature from '@/components/Signature';
 import { ChapterFieldNote, ChapterNavigation } from '@/components/textbook';
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ChapterFrame>{children}</ChapterFrame>
           <ChapterFieldNote />
           <ChapterNavigation />
+          <Signature />
         </main>
         <AISidebar />
         <SearchShortcut />
